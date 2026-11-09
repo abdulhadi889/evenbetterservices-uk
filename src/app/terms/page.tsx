@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 const clauses = [
   {
     title: "Informational site",
-    body: `This website provides general information about ${site.name} and our services. Content is supplied without warranty and may change without notice.`,
+    body: `This website provides general information about ${site.name} and our services.`,
   },
   {
     title: "Delivery contracts",
-    body: "Project work is governed by separate written agreements, statements of work, and commercial terms agreed with your organisation. Nothing on this website forms a contract for delivery on its own.",
+    body: "Project work is governed by separate written agreements. Nothing on this website forms a contract for delivery on its own.",
   },
   {
     title: "Acceptable use",
-    body: "You may not misuse the site, attempt to disrupt our systems, or submit unlawful or abusive content through our forms.",
+    body: "You may not misuse the site, disrupt our systems, or submit unlawful content through our forms.",
   },
   {
     title: "Contact",
@@ -33,26 +33,26 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Legal"
         title="Terms of use"
-        description="Basic terms for using evenbetterservices.uk."
+        description="Basic terms for using this website."
         compact
       />
-      <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="space-y-10">
+      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <div className="space-y-8">
           {clauses.map((clause, i) => (
             <Reveal key={clause.title} delay={i * 0.05}>
-              <article className="border-t border-white/10 pt-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-metal">
+              <article className="border-t border-white/[0.06] pt-7">
+                <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.18em] text-metal">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-white">
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-ink-text">
                   {clause.title}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+                <p className="mt-3 text-base font-light leading-relaxed text-muted">
                   {clause.title === "Contact" ? (
                     <>
                       Questions about these terms:{" "}
                       <a
-                        className="font-semibold text-metal underline decoration-green/40 underline-offset-4"
+                        className="font-medium text-metal underline decoration-green/40 underline-offset-4"
                         href={`mailto:${site.email}`}
                       >
                         {site.email}

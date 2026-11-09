@@ -3,7 +3,7 @@ type Props = {
   size?: number;
 };
 
-/** Wordmark companion — soft metallic EB monogram. */
+/** Warm bronze monogram mark. */
 export function BrandMark({ className = "", size = 28 }: Props) {
   return (
     <svg
@@ -15,20 +15,29 @@ export function BrandMark({ className = "", size = 28 }: Props) {
       className={className}
     >
       <defs>
-        <linearGradient id="eb-metal" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#d2d6db" />
-          <stop offset="0.45" stopColor="#7fa894" />
-          <stop offset="1" stopColor="#a7aeb6" />
+        <linearGradient id="eb-bronze" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#f0e6d8" />
+          <stop offset="0.4" stopColor="#c9a87a" />
+          <stop offset="1" stopColor="#8a6540" />
         </linearGradient>
-        <linearGradient id="eb-fill" x1="8" y1="8" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#1c222b" />
-          <stop offset="1" stopColor="#12161c" />
+        <linearGradient id="eb-fill" x1="8" y1="6" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#26221c" />
+          <stop offset="1" stopColor="#15120f" />
         </linearGradient>
       </defs>
-      <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="url(#eb-fill)" stroke="url(#eb-metal)" strokeWidth="1.2" />
+      <rect
+        x="1.25"
+        y="1.25"
+        width="29.5"
+        height="29.5"
+        rx="9"
+        fill="url(#eb-fill)"
+        stroke="url(#eb-bronze)"
+        strokeWidth="1.1"
+      />
       <path
-        d="M10.2 22V10h7.1c2.35 0 3.85 1.25 3.85 3.15 0 1.35-.75 2.4-2.05 2.85v.1c1.55.35 2.55 1.5 2.55 3.15 0 2.15-1.65 3.65-4.2 3.65H10.2Zm2.55-7.35h4.15c1.2 0 1.9-.55 1.9-1.5s-.7-1.45-1.9-1.45h-4.15v2.95Zm0 5.05h4.55c1.35 0 2.1-.6 2.1-1.6s-.75-1.55-2.1-1.55h-4.55v3.15Z"
-        fill="url(#eb-metal)"
+        d="M10.1 22.2V9.8h7.3c2.45 0 4 1.3 4 3.25 0 1.4-.8 2.45-2.15 2.9v.1c1.6.35 2.65 1.55 2.65 3.25 0 2.2-1.7 3.8-4.4 3.8H10.1Zm2.65-7.55h4.25c1.25 0 2-.55 2-1.55s-.75-1.5-2-1.5h-4.25v3.05Zm0 5.2h4.7c1.4 0 2.2-.65 2.2-1.65s-.8-1.6-2.2-1.6h-4.7v3.25Z"
+        fill="url(#eb-bronze)"
       />
     </svg>
   );

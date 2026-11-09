@@ -60,7 +60,7 @@ export function HeroCanvas() {
     const torus = new THREE.Mesh(
       new THREE.TorusKnotGeometry(0.85, 0.28, 180, 24),
       new THREE.MeshStandardMaterial({
-        color: new THREE.Color("#5c8a74"),
+        color: new THREE.Color("#a67c52"),
         metalness: 0.55,
         roughness: 0.28,
         emissive: new THREE.Color("#0b3d2a"),
@@ -71,7 +71,7 @@ export function HeroCanvas() {
 
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(1.55, 0.015, 16, 120),
-      new THREE.MeshBasicMaterial({ color: "#7fa894", transparent: true, opacity: 0.32 }),
+      new THREE.MeshBasicMaterial({ color: "#c9a87a", transparent: true, opacity: 0.28 }),
     );
     ring.rotation.x = Math.PI / 2.4;
     group.add(ring);
@@ -165,7 +165,7 @@ export function HeroCanvas() {
         className="pointer-events-none absolute inset-0 -z-0"
         style={{
           background:
-            "radial-gradient(ellipse 42% 48% at 78% 42%, rgba(92,138,116,0.22), transparent 60%), radial-gradient(circle at 70% 35%, rgba(167,174,182,0.1), transparent 45%)",
+            "radial-gradient(ellipse 42% 48% at 78% 42%, rgba(166,124,82,0.28), transparent 60%), radial-gradient(circle at 70% 35%, rgba(201,168,122,0.14), transparent 45%)",
         }}
       />
     );

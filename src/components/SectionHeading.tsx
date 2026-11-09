@@ -16,7 +16,7 @@ export function SectionHeading({
     <div className="max-w-2xl">
       {eyebrow ? (
         <p
-          className={`font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] ${
+          className={`font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.24em] ${
             dark ? "text-metal" : "text-green"
           }`}
         >
@@ -24,14 +24,16 @@ export function SectionHeading({
         </p>
       ) : null}
       <h2
-        className={`mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl ${
-          dark ? "text-white" : "text-navy"
+        className={`mt-3 font-[family-name:var(--font-display)] text-4xl tracking-tight sm:text-5xl ${
+          dark ? "text-ink-text" : "text-navy"
         }`}
       >
         {title}
       </h2>
       {description ? (
-        <p className="mt-2 text-sm text-muted sm:text-base">{description}</p>
+        <p className="mt-3 text-sm font-light leading-relaxed text-muted sm:text-base">
+          {description}
+        </p>
       ) : null}
     </div>
   );

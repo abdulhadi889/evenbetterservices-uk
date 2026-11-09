@@ -25,17 +25,19 @@ export function CtaBand({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 55% 90% at 100% 50%, rgba(92,138,116,0.12), transparent 55%), linear-gradient(120deg, #0a0c0f, #151a21 55%, #0a0c0f)",
+            "radial-gradient(ellipse 55% 90% at 100% 50%, rgba(166,124,82,0.14), transparent 55%), linear-gradient(120deg, #100e0c, #1c1915 55%, #100e0c)",
         }}
       />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-5 py-14 sm:px-8 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
         <Reveal>
           <div className="max-w-xl">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight text-ink-text sm:text-5xl">
               {title}
             </h2>
             {description ? (
-              <p className="mt-2 text-sm text-muted sm:text-base">{description}</p>
+              <p className="mt-2 text-sm font-light text-muted sm:text-base">
+                {description}
+              </p>
             ) : null}
           </div>
         </Reveal>
@@ -43,7 +45,7 @@ export function CtaBand({
           <div className="flex flex-wrap gap-3">
             <Link
               href={primaryHref}
-              className="rounded-full bg-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-bright"
+              className="rounded-full bg-green px-6 py-3 text-sm font-semibold text-ink transition hover:bg-green-bright"
             >
               {primaryLabel}
             </Link>

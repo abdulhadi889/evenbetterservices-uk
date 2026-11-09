@@ -21,7 +21,7 @@ export const services: Service[] = [
       "Dashboards that show time saved and exception rates",
     ],
     idealFor: "Operations, shared services, and customer support leaders",
-    accent: "#6d8f7f",
+    accent: "#a67c52",
   },
   {
     slug: "computer-vision",
@@ -35,7 +35,7 @@ export const services: Service[] = [
       "API or edge runtime with monitoring and drift alerts",
     ],
     idealFor: "Manufacturing, logistics, facilities, and field operations",
-    accent: "#7a8f9a",
+    accent: "#b8956a",
   },
   {
     slug: "ai-ml-development",
@@ -49,7 +49,7 @@ export const services: Service[] = [
       "Serving layer with versioning and rollback",
     ],
     idealFor: "Product, data, and transformation teams",
-    accent: "#8a9b8c",
+    accent: "#c9a87a",
   },
   {
     slug: "web-mobile-app-development",
@@ -63,7 +63,7 @@ export const services: Service[] = [
       "CI/CD, observability, and handover docs",
     ],
     idealFor: "Founders, digital product owners, and HR/ops platforms",
-    accent: "#9a8f7e",
+    accent: "#8f6a45",
   },
   {
     slug: "iot-product-development",
@@ -77,7 +77,7 @@ export const services: Service[] = [
       "Pilot programmes with field feedback loops",
     ],
     idealFor: "Hardware startups and industrial innovators",
-    accent: "#6e8a9a",
+    accent: "#d4b896",
   },
   {
     slug: "shopify-development",
@@ -91,7 +91,7 @@ export const services: Service[] = [
       "Performance and conversion hardening",
     ],
     idealFor: "Retail and DTC brands selling at volume",
-    accent: "#84967f",
+    accent: "#9a7348",
   },
   {
     slug: "ai-agent-development",
@@ -105,7 +105,7 @@ export const services: Service[] = [
       "Deployed assistants with logging and escalation paths",
     ],
     idealFor: "Knowledge-heavy teams and service organisations",
-    accent: "#8f9aa3",
+    accent: "#c4b5a0",
   },
   {
     slug: "iot-dashboard-development",
@@ -119,7 +119,7 @@ export const services: Service[] = [
       "Alerting rules and exportable reporting",
     ],
     idealFor: "Facilities, energy, and fleet operators",
-    accent: "#758f86",
+    accent: "#b08d57",
   },
   {
     slug: "edge-ai-development",
@@ -133,7 +133,7 @@ export const services: Service[] = [
       "Hybrid cloud sync where it adds value",
     ],
     idealFor: "Sites with privacy, offline, or low-latency needs",
-    accent: "#8a9488",
+    accent: "#e0d4c4",
   },
   {
     slug: "firmware-development",
@@ -147,7 +147,7 @@ export const services: Service[] = [
       "Test harnesses and production flashing guidance",
     ],
     idealFor: "IoT and hardware product companies",
-    accent: "#7d8b94",
+    accent: "#8a6540",
   },
 ];
 

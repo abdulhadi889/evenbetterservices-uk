@@ -16,15 +16,15 @@ const sections = [
   },
   {
     title: "How we use it",
-    body: "Submissions are processed on our servers, stored for follow-up, and may be emailed to our team. We do not sell your personal data. We retain enquiry records only as long as needed for business follow-up and legitimate interest.",
+    body: "Submissions are processed on our servers, stored for follow-up, and may be emailed to our team. We do not sell your personal data.",
   },
   {
     title: "Infrastructure",
-    body: "This site may use essential hosting and analytics infrastructure provided by our deployment platform. Access is limited to people who need it to operate the service.",
+    body: "This site may use essential hosting infrastructure. Access is limited to people who need it to operate the service.",
   },
   {
     title: "Your questions",
-    body: `For privacy questions, email ${site.email}. We will respond as promptly as we can.`,
+    body: `For privacy questions, email ${site.email}.`,
   },
 ];
 
@@ -34,31 +34,31 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Legal"
         title="Privacy"
-        description="How we handle information you share through this website."
+        description="How we handle information you share."
         compact
       />
-      <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-        <Stagger className="space-y-10" stagger={0.08}>
+      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <Stagger className="space-y-8" stagger={0.06}>
           {sections.map((section, i) => (
             <Reveal key={section.title} delay={i * 0.04}>
-              <article className="border-t border-white/10 pt-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-metal">
+              <article className="border-t border-white/[0.06] pt-7">
+                <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.18em] text-metal">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-white">
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-ink-text">
                   {section.title}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+                <p className="mt-3 text-base font-light leading-relaxed text-muted">
                   {section.body.includes(site.email) ? (
                     <>
                       For privacy questions, email{" "}
                       <a
-                        className="font-semibold text-metal underline decoration-green/40 underline-offset-4"
+                        className="font-medium text-metal underline decoration-green/40 underline-offset-4"
                         href={`mailto:${site.email}`}
                       >
                         {site.email}
                       </a>
-                      . We will respond as promptly as we can.
+                      .
                     </>
                   ) : (
                     section.body

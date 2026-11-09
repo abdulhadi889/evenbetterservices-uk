@@ -7,7 +7,7 @@ import { submitContact } from "@/app/actions/contact";
 import { services } from "@/content/services";
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-white/10 bg-ink-elevated px-4 py-3.5 text-white outline-none transition placeholder:text-white/35 focus:border-green focus:bg-panel";
+  "mt-2 w-full rounded-xl border border-white/[0.08] bg-ink-elevated px-4 py-3.5 text-ink-text outline-none transition placeholder:text-muted/60 focus:border-green focus:bg-panel";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -38,13 +38,13 @@ export function ContactForm() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-2xl border border-green/30 bg-panel p-7 sm:p-10"
       >
-        <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-metal">
+        <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
           Confirmed
         </p>
-        <p className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-white">
+        <p className="mt-3 font-[family-name:var(--font-display)] text-3xl text-ink-text">
           Enquiry received
         </p>
-        <p className="mt-4 max-w-md text-muted">
+        <p className="mt-4 max-w-md font-light text-muted">
           Thanks — we typically reply within one working day.
           {success.emailed
             ? " Your message has been emailed to our team."
@@ -60,14 +60,14 @@ export function ContactForm() {
   return (
     <form
       action={onSubmit}
-      className="relative space-y-5 rounded-2xl border border-white/10 bg-panel p-6 sm:p-9"
+      className="relative space-y-5 rounded-2xl border border-white/[0.07] bg-panel p-6 sm:p-9"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-metal to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-green to-transparent"
       />
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-white/90">
+        <label className="block text-sm font-medium text-ink-text">
           Full name
           <input
             required
@@ -77,7 +77,7 @@ export function ContactForm() {
             placeholder="Alex Morgan"
           />
         </label>
-        <label className="block text-sm font-medium text-white/90">
+        <label className="block text-sm font-medium text-ink-text">
           Work email
           <input
             required
@@ -89,7 +89,7 @@ export function ContactForm() {
           />
         </label>
       </div>
-      <label className="block text-sm font-medium text-white/90">
+      <label className="block text-sm font-medium text-ink-text">
         Organisation
         <input
           name="organisation"
@@ -98,7 +98,7 @@ export function ContactForm() {
           placeholder="Acme Ltd"
         />
       </label>
-      <label className="block text-sm font-medium text-white/90">
+      <label className="block text-sm font-medium text-ink-text">
         Service interest
         <select name="service" className={fieldClass} defaultValue={defaultService}>
           <option value="">General enquiry</option>
@@ -109,7 +109,7 @@ export function ContactForm() {
           ))}
         </select>
       </label>
-      <label className="block text-sm font-medium text-white/90">
+      <label className="block text-sm font-medium text-ink-text">
         Message
         <textarea
           required
@@ -131,7 +131,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-green px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-green-bright disabled:cursor-wait disabled:opacity-70"
+        className="w-full rounded-full bg-green px-6 py-3.5 text-sm font-semibold tracking-wide text-ink transition hover:bg-green-bright disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? "Sending…" : "Send enquiry"}
       </button>

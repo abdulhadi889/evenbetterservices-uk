@@ -12,25 +12,25 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
       {items.map((faq, index) => {
         const isOpen = open === index;
         return (
-          <div key={faq.question} className="border-t border-white/10">
+          <div key={faq.question} className="border-t border-white/[0.06] first:border-0">
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : index)}
-              className="flex w-full items-start justify-between gap-6 py-7 text-left"
+              className="flex w-full items-start justify-between gap-6 py-6 text-left"
             >
-              <span className="flex gap-5">
-                <span className="service-index pt-1 font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.16em] text-metal">
+              <span className="flex gap-4">
+                <span className="service-index pt-1 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.16em] text-metal">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-[family-name:var(--font-display)] text-xl font-bold text-ink-text sm:text-2xl">
+                <span className="font-[family-name:var(--font-display)] text-xl tracking-tight text-ink-text sm:text-2xl">
                   {faq.question}
                 </span>
               </span>
               <motion.span
                 animate={{ rotate: isOpen ? 45 : 0 }}
                 transition={{ duration: 0.25 }}
-                className="mt-1 shrink-0 text-2xl leading-none text-metal"
+                className="mt-1 shrink-0 text-xl leading-none text-metal"
                 aria-hidden
               >
                 +
@@ -46,7 +46,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pb-8 pl-12 text-base leading-relaxed text-muted sm:pl-14 sm:text-lg">
+                  <p className="max-w-2xl pb-7 pl-11 text-base font-light leading-relaxed text-muted sm:pl-12">
                     {faq.answer}
                   </p>
                 </motion.div>

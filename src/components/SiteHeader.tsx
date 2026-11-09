@@ -36,7 +36,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-ink-text sm:text-xl"
+          className="inline-flex items-center gap-2.5 font-[family-name:var(--font-display)] text-xl tracking-tight text-ink-text sm:text-2xl"
         >
           <BrandMark size={28} />
           <span className="hidden sm:inline">{site.name}</span>
@@ -70,7 +70,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden rounded-full bg-green px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-bright sm:inline-flex"
+            className="hidden rounded-full bg-green px-4 py-2 text-sm font-semibold text-ink transition hover:bg-green-bright sm:inline-flex"
           >
             Talk to us
           </Link>
@@ -115,7 +115,7 @@ export function SiteHeader() {
               ))}
               <Link
                 href="/contact"
-                className="mt-2 rounded-full bg-green px-4 py-3 text-center text-sm font-semibold text-white"
+                className="mt-2 rounded-full bg-green px-4 py-3 text-center text-sm font-semibold text-ink"
               >
                 Talk to us
               </Link>

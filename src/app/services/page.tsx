@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { ServicesCatalog } from "@/components/ServicesCatalog";
+import { VisualPanel } from "@/components/VisualPanel";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -20,16 +21,21 @@ export default function ServicesPage() {
         description="Expand a row for outcomes."
         compact
       >
-        <Link
-          href="/contact"
-          className="inline-flex rounded-full bg-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-bright"
-        >
-          Request a scope
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Button href="/contact">Request a scope</Button>
+          <Button href="/faqs" variant="secondary">
+            FAQs
+          </Button>
+        </div>
       </PageHero>
 
       <section className="relative border-t border-white/[0.06]">
-        <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+          <VisualPanel
+            label="Capabilities"
+            title="Pick one — or combine."
+            className="min-h-[240px] lg:sticky lg:top-28"
+          />
           <ServicesCatalog services={services} />
         </div>
       </section>

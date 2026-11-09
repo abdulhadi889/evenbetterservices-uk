@@ -6,7 +6,7 @@ import { useState } from "react";
 import type { Service } from "@/content/services";
 import { ServiceLogo } from "@/components/ServiceIcon";
 
-/** Professional catalogue for /services — expand detail. Distinct from Home bento. */
+/** /services catalogue — numbered expand rows. Distinct from Home bento. */
 export function ServicesCatalog({ services }: { services: Service[] }) {
   const [open, setOpen] = useState<string | null>(services[0]?.slug ?? null);
 
@@ -21,8 +21,8 @@ export function ServicesCatalog({ services }: { services: Service[] }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.4, delay: (index % 5) * 0.035 }}
-            className={`group relative border-b border-white/[0.06] last:border-0 ${
-              isOpen ? "bg-panel/60" : "hover:bg-panel/35"
+            className={`group relative border-b border-white/[0.05] last:border-0 ${
+              isOpen ? "bg-panel/70" : "hover:bg-panel/40"
             }`}
             onMouseEnter={() => setOpen(service.slug)}
             onMouseLeave={() =>
@@ -32,7 +32,7 @@ export function ServicesCatalog({ services }: { services: Service[] }) {
             <div
               aria-hidden
               className={`pointer-events-none absolute inset-y-0 left-0 w-[2px] transition-opacity duration-300 ${
-                isOpen ? "opacity-100" : "opacity-0 group-hover:opacity-70"
+                isOpen ? "opacity-100" : "opacity-0 group-hover:opacity-60"
               }`}
               style={{ background: service.accent }}
             />
@@ -42,17 +42,17 @@ export function ServicesCatalog({ services }: { services: Service[] }) {
               onClick={() =>
                 setOpen((cur) => (cur === service.slug ? null : service.slug))
               }
-              className="flex w-full items-center gap-3.5 px-4 py-5 text-left sm:gap-5 sm:px-6 sm:py-5"
+              className="flex w-full items-center gap-3.5 px-4 py-5 text-left sm:gap-5 sm:px-6"
             >
-              <span className="service-index w-8 shrink-0 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.12em] text-metal/70 sm:w-10 sm:text-sm">
+              <span className="service-index w-8 shrink-0 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.12em] text-muted sm:w-10 sm:text-sm">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <ServiceLogo slug={service.slug} accent={service.accent} />
               <span className="min-w-0 flex-1">
-                <span className="block font-[family-name:var(--font-display)] text-base font-bold tracking-tight text-ink-text sm:text-lg">
+                <span className="block font-[family-name:var(--font-display)] text-xl tracking-tight text-ink-text sm:text-2xl">
                   {service.name}
                 </span>
-                <span className="mt-0.5 block truncate text-sm text-muted">
+                <span className="mt-0.5 block truncate text-sm font-light text-muted">
                   {service.short}
                 </span>
               </span>
@@ -81,8 +81,8 @@ export function ServicesCatalog({ services }: { services: Service[] }) {
                       {service.outcomes.map((item) => (
                         <li
                           key={item}
-                          className="border-l pl-3 text-sm text-muted"
-                          style={{ borderColor: `${service.accent}66` }}
+                          className="border-l pl-3 text-sm font-light text-muted"
+                          style={{ borderColor: `${service.accent}77` }}
                         >
                           {item}
                         </li>
@@ -91,13 +91,13 @@ export function ServicesCatalog({ services }: { services: Service[] }) {
                     <div className="flex flex-wrap items-start gap-2.5 sm:flex-col sm:items-end">
                       <Link
                         href={`/services/${service.slug}`}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-ink-text transition hover:border-metal/30 hover:text-metal-soft"
+                        className="rounded-full border border-white/10 bg-white/[0.02] px-4 py-2 text-sm font-medium text-ink-text transition hover:border-metal/35 hover:text-metal-soft"
                       >
                         Details
                       </Link>
                       <Link
                         href={`/contact?service=${encodeURIComponent(service.name)}`}
-                        className="rounded-full bg-green px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-bright"
+                        className="rounded-full bg-green px-4 py-2 text-sm font-semibold text-ink transition hover:bg-green-bright"
                       >
                         Enquire
                       </Link>
