@@ -36,7 +36,7 @@ export default function HomePage() {
           </TextReveal>
           <Reveal delay={0.12}>
             <p className="mt-6 max-w-lg text-lg font-light leading-relaxed text-muted sm:text-xl">
-              {site.tagline}.
+              {site.tagline}
             </p>
           </Reveal>
           <Reveal delay={0.22}>
