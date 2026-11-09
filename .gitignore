@@ -23,6 +23,9 @@
 # misc
 .DS_Store
 *.pem
+.data/
+
+# contact form local store
 
 # debug
 npm-debug.log*
