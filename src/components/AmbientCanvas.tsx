@@ -1,21 +1,48 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 /** Lightweight particle field for inner-page heroes. */
 export function AmbientCanvas({ accent = "#2bb673" }: { accent?: string }) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const w = mount.clientWidth;
-    const h = mount.clientHeight;
+    const w = Math.max(mount.clientWidth, 1);
+    const h = Math.max(mount.clientHeight, 1);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    try {
+      const probe = document.createElement("canvas");
+      const gl =
+        probe.getContext("webgl2") ||
+        probe.getContext("webgl") ||
+        probe.getContext("experimental-webgl");
+      if (!gl) {
+        setFallback(true);
+        return;
+      }
+    } catch {
+      setFallback(true);
+      return;
+    }
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        failIfMajorPerformanceCaveat: false,
+      });
+    } catch {
+      setFallback(true);
+      return;
+    }
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h);
     renderer.setClearColor(0x000000, 0);
@@ -57,8 +84,8 @@ export function AmbientCanvas({ accent = "#2bb673" }: { accent?: string }) {
     let frame = 0;
     let raf = 0;
     const onResize = () => {
-      const nw = mount.clientWidth;
-      const nh = mount.clientHeight;
+      const nw = Math.max(mount.clientWidth, 1);
+      const nh = Math.max(mount.clientHeight, 1);
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
@@ -73,7 +100,13 @@ export function AmbientCanvas({ accent = "#2bb673" }: { accent?: string }) {
         ring.rotation.z += 0.003;
         ring.position.y = Math.sin(frame * 0.01) * 0.12;
       }
-      renderer.render(scene, camera);
+      try {
+        renderer.render(scene, camera);
+      } catch {
+        cancelAnimationFrame(raf);
+        setFallback(true);
+        return;
+      }
       raf = requestAnimationFrame(animate);
     };
     animate();
@@ -91,6 +124,18 @@ export function AmbientCanvas({ accent = "#2bb673" }: { accent?: string }) {
       }
     };
   }, [accent]);
+
+  if (fallback) {
+    return (
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-0 opacity-70"
+        style={{
+          background: `radial-gradient(ellipse 45% 50% at 85% 30%, ${accent}55, transparent 60%)`,
+        }}
+      />
+    );
+  }
 
   return (
     <div

@@ -1,20 +1,49 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 export function HeroCanvas() {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const width = mount.clientWidth;
-    const height = mount.clientHeight;
+    const width = Math.max(mount.clientWidth, 1);
+    const height = Math.max(mount.clientHeight, 1);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // Probe before constructing Three — VM desktops often block WebGL and throw.
+    try {
+      const probe = document.createElement("canvas");
+      const gl =
+        probe.getContext("webgl2") ||
+        probe.getContext("webgl") ||
+        probe.getContext("experimental-webgl");
+      if (!gl) {
+        setFallback(true);
+        return;
+      }
+    } catch {
+      setFallback(true);
+      return;
+    }
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+        failIfMajorPerformanceCaveat: false,
+      });
+    } catch {
+      setFallback(true);
+      return;
+    }
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
@@ -25,7 +54,6 @@ export function HeroCanvas() {
     camera.position.set(0, 0.15, 4.2);
 
     const group = new THREE.Group();
-    // Keep the sculpture on the right so brand copy stays readable.
     group.position.x = width < 900 ? 0.15 : 1.15;
     scene.add(group);
 
@@ -86,8 +114,8 @@ export function HeroCanvas() {
     let raf = 0;
     const onResize = () => {
       if (!mount) return;
-      const w = mount.clientWidth;
-      const h = mount.clientHeight;
+      const w = Math.max(mount.clientWidth, 1);
+      const h = Math.max(mount.clientHeight, 1);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -103,7 +131,13 @@ export function HeroCanvas() {
         particles.rotation.y -= 0.0012;
         group.position.y = Math.sin(frame * 0.012) * 0.08;
       }
-      renderer.render(scene, camera);
+      try {
+        renderer.render(scene, camera);
+      } catch {
+        cancelAnimationFrame(raf);
+        setFallback(true);
+        return;
+      }
       raf = requestAnimationFrame(animate);
     };
     animate();
@@ -123,6 +157,19 @@ export function HeroCanvas() {
       }
     };
   }, []);
+
+  if (fallback) {
+    return (
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 42% 48% at 78% 42%, rgba(43,182,115,0.35), transparent 60%), radial-gradient(circle at 70% 35%, rgba(61,214,140,0.18), transparent 45%)",
+        }}
+      />
+    );
+  }
 
   return (
     <div
