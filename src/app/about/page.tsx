@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
+import { Stagger } from "@/components/Stagger";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -9,24 +11,81 @@ export const metadata: Metadata = {
   description: `Learn how ${site.name} delivers AI, software, and IoT systems for UK employers.`,
 };
 
+const values = [
+  {
+    n: "01",
+    title: "Outcomes over theatre",
+    copy: "Demos are cheap. Production systems that survive Monday morning are the point.",
+  },
+  {
+    n: "02",
+    title: "Architecture you can hire against",
+    copy: "We leave codebases your next engineer can extend — not a private dialect.",
+  },
+  {
+    n: "03",
+    title: "Security by default",
+    copy: "Least privilege, audit trails, and clear IP assignment before the interesting work starts.",
+  },
+  {
+    n: "04",
+    title: "Handover that respects your team",
+    copy: "Docs, runbooks, and walkthroughs so ownership lands cleanly inside your organisation.",
+  },
+];
+
+const pillars = [
+  { label: "Base", value: "Greater Manchester" },
+  { label: "Reach", value: "UK + remote" },
+  { label: "Focus", value: "Production delivery" },
+  { label: "Stack", value: "AI · Apps · IoT" },
+];
+
 export default function AboutPage() {
   return (
     <div className="atmosphere">
       <PageHero
         eyebrow="About Us"
         title="A delivery studio for employers who need technology that holds up."
-        description="Even Better Services exists to turn ambitious digital briefs into working systems — with clear ownership, sober timelines, and craft."
-      />
+        description="Even Better Services turns ambitious digital briefs into working systems — with clear ownership, sober timelines, and craft."
+      >
+        <Link
+          href="/contact"
+          className="inline-flex rounded-full bg-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-bright"
+        >
+          Work with us
+        </Link>
+      </PageHero>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="border-b border-line bg-ink text-white">
+        <Stagger className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+          {pillars.map((item) => (
+            <div key={item.label} style={{ opacity: 0 }}>
+              <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
+                {item.label}
+              </p>
+              <p className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </Stagger>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <Reveal>
-            <div className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green">
+              Who we are
+            </p>
+            <p className="prose-pull mt-5 text-3xl text-navy sm:text-4xl">
+              We partner with employers who have outgrown experiments.
+            </p>
+            <div className="mt-8 space-y-5 text-base leading-relaxed text-muted sm:text-lg">
               <p>
-                We partner with employers who have outgrown experiments. Whether you need
-                AI automation across operations, a vision system on the factory floor, a
-                Shopify rebuild, or firmware for a connected product, we bring the same
-                standard: ship something people can rely on.
+                Whether you need AI automation across operations, a vision system on the
+                factory floor, a Shopify rebuild, or firmware for a connected product, we
+                bring the same standard: ship something people can rely on.
               </p>
               <p>
                 Based in Greater Manchester, we work across the UK and with remote teams
@@ -41,45 +100,73 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <aside className="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-                What we value
+            <div className="relative overflow-hidden border border-line bg-white/70 p-8 sm:p-10">
+              <div
+                aria-hidden
+                className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-30"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(43,182,115,0.45), transparent 70%)",
+                }}
+              />
+              <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                Sister brand
               </p>
-              <ul className="mt-5 space-y-4 text-navy">
-                {[
-                  "Outcomes over theatre",
-                  "Architecture you can hire against",
-                  "Security and auditability by default",
-                  "Handover that respects your team",
-                ].map((item) => (
-                  <li key={item} className="border-b border-line pb-4 font-medium">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+              <p className="mt-4 font-[family-name:var(--font-display)] text-2xl font-bold text-navy">
+                Positive Futures Training
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                CPD and e-learning at evenbettertraining.co.uk — complementary to our
+                technology delivery work.
+              </p>
+              <a
+                href={site.sister.href}
+                className="mt-6 inline-flex text-sm font-semibold text-navy underline decoration-green/40 underline-offset-4 hover:decoration-green"
+              >
+                Visit sister site
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="border-y border-line bg-mist/40">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <section className="border-y border-line bg-mist/50">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <Reveal>
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold text-navy sm:text-4xl">
-              Ready to talk?
-            </h2>
-            <p className="mt-4 max-w-xl text-muted">
-              Email {site.email} or send a structured enquiry via Contacts.
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green">
+              What we value
             </p>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-navy-soft"
-            >
-              Contacts
-            </Link>
+            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-navy sm:text-5xl">
+              Principles that shape every engagement.
+            </h2>
           </Reveal>
+          <Stagger className="mt-14 grid gap-8 md:grid-cols-2" stagger={0.1}>
+            {values.map((item) => (
+              <article
+                key={item.n}
+                className="border-t border-line pt-6"
+                style={{ opacity: 0 }}
+              >
+                <p className="font-[family-name:var(--font-mono)] text-sm font-semibold tracking-[0.16em] text-green">
+                  {item.n}
+                </p>
+                <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-navy">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-muted">{item.copy}</p>
+              </article>
+            ))}
+          </Stagger>
         </div>
       </section>
+
+      <CtaBand
+        title="Ready to talk?"
+        description={`Email ${site.email} or send a structured enquiry via Contacts.`}
+        primaryLabel="Contacts"
+        secondaryHref="/services"
+        secondaryLabel="Our Services"
+      />
     </div>
   );
 }
