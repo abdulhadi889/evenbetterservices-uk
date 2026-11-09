@@ -60,7 +60,7 @@ export default function AboutPage() {
       <section className="border-b border-line bg-ink text-white">
         <Stagger className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
           {pillars.map((item) => (
-            <div key={item.label} style={{ opacity: 0 }}>
+            <div key={item.label}>
               <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
                 {item.label}
               </p>
@@ -142,11 +142,7 @@ export default function AboutPage() {
           </Reveal>
           <Stagger className="mt-14 grid gap-8 md:grid-cols-2" stagger={0.1}>
             {values.map((item) => (
-              <article
-                key={item.n}
-                className="border-t border-line pt-6"
-                style={{ opacity: 0 }}
-              >
+              <article key={item.n} className="border-t border-line pt-6">
                 <p className="font-[family-name:var(--font-mono)] text-sm font-semibold tracking-[0.16em] text-green">
                   {item.n}
                 </p>

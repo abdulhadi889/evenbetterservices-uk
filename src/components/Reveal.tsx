@@ -20,6 +20,12 @@ export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) 
     const el = ref.current;
     if (!el) return;
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      gsap.set(el, { autoAlpha: 1, y: 0 });
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
@@ -35,15 +41,29 @@ export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) 
             start: "top 88%",
             once: true,
           },
+          // Fail open if ScrollTrigger never fires (off-screen quirks).
+          onComplete: () => {
+            gsap.set(el, { clearProps: "opacity,visibility,transform" });
+          },
         },
       );
     }, el);
 
-    return () => ctx.revert();
+    const safety = window.setTimeout(() => {
+      if (getComputedStyle(el).opacity === "0") {
+        gsap.set(el, { autoAlpha: 1, y: 0 });
+      }
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(safety);
+      ctx.revert();
+    };
   }, [delay, y]);
 
+  // Visible by default so SSR / no-JS / failed hydration never blank the page.
   return (
-    <div ref={ref} className={className} style={{ opacity: 0 }}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

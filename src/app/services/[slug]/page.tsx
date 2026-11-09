@@ -127,11 +127,7 @@ export default async function ServiceDetailPage({
           </Reveal>
           <Stagger className="mt-10 grid gap-8 md:grid-cols-3" stagger={0.1}>
             {phases.map((phase) => (
-              <article
-                key={phase.n}
-                className="border-t border-line pt-6"
-                style={{ opacity: 0 }}
-              >
+              <article key={phase.n} className="border-t border-line pt-6">
                 <p className="font-[family-name:var(--font-mono)] text-sm font-semibold text-green">
                   {phase.n}
                 </p>
@@ -156,7 +152,6 @@ export default async function ServiceDetailPage({
                 key={item.slug}
                 href={`/services/${item.slug}`}
                 className="hover-lift border border-transparent border-t-line bg-white/50 p-5 pt-6 transition hover:border-green/30 hover:bg-white"
-                style={{ opacity: 0 }}
               >
                 <span
                   className="mb-4 block h-1 w-10"

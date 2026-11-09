@@ -51,7 +51,7 @@ export default function ContactPage() {
             </Reveal>
             <Stagger className="mt-10 space-y-6" stagger={0.08}>
               {facts.map((fact) => (
-                <div key={fact.label} className="border-t border-line pt-5" style={{ opacity: 0 }}>
+                <div key={fact.label} className="border-t border-line pt-5">
                   <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                     {fact.label}
                   </p>

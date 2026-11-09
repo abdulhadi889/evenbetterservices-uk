@@ -29,10 +29,16 @@ export function Stagger({
     const targets = el.querySelectorAll(selector);
     if (!targets.length) return;
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      gsap.set(targets, { autoAlpha: 1, y: 0 });
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         targets,
-        { autoAlpha: 0, y: 32 },
+        { autoAlpha: 0, y: 28 },
         {
           autoAlpha: 1,
           y: 0,
@@ -48,7 +54,18 @@ export function Stagger({
       );
     }, el);
 
-    return () => ctx.revert();
+    const safety = window.setTimeout(() => {
+      targets.forEach((node) => {
+        if (getComputedStyle(node as Element).opacity === "0") {
+          gsap.set(node, { autoAlpha: 1, y: 0 });
+        }
+      });
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(safety);
+      ctx.revert();
+    };
   }, [selector, stagger]);
 
   return (
