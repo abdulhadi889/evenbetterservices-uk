@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { BrandMark } from "@/components/BrandMark";
 import { nav, site } from "@/content/site";
 
 export function SiteHeader() {
@@ -28,19 +29,21 @@ export function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         solid
-          ? "border-b border-white/10 bg-ink/90 backdrop-blur-xl"
+          ? "border-b border-white/[0.07] bg-ink/90 backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <Link
           href="/"
-          className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-white sm:text-xl"
+          className="inline-flex items-center gap-2.5 font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-ink-text sm:text-xl"
         >
-          {site.name}
+          <BrandMark size={28} />
+          <span className="hidden sm:inline">{site.name}</span>
+          <span className="sm:hidden">EBS</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm text-white/75 lg:flex">
+        <nav className="hidden items-center gap-7 text-sm text-muted lg:flex">
           {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -48,15 +51,15 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative transition hover:text-white ${
-                  active ? "text-white" : ""
+                className={`relative transition hover:text-ink-text ${
+                  active ? "text-ink-text" : ""
                 }`}
               >
                 {item.label}
                 {active ? (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute -bottom-1 left-0 h-px w-full bg-green-bright"
+                    className="absolute -bottom-1 left-0 h-px w-full bg-metal"
                   />
                 ) : null}
               </Link>

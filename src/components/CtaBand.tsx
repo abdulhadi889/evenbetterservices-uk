@@ -25,7 +25,7 @@ export function CtaBand({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 55% 90% at 100% 50%, rgba(43,182,115,0.22), transparent 55%), linear-gradient(120deg, #050a12, #0d1b2e 55%, #050a12)",
+            "radial-gradient(ellipse 55% 90% at 100% 50%, rgba(92,138,116,0.12), transparent 55%), linear-gradient(120deg, #0a0c0f, #151a21 55%, #0a0c0f)",
         }}
       />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-5 py-14 sm:px-8 sm:py-16 lg:flex-row lg:items-end lg:justify-between">

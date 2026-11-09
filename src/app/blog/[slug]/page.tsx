@@ -46,7 +46,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.14em] text-green-bright"
+                className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.14em] text-metal"
               >
                 {tag}
               </span>
@@ -63,7 +63,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 key={paragraph.slice(0, 24)}
                 className={
                   i === 0
-                    ? "first-letter:float-left first-letter:mr-3 first-letter:font-[family-name:var(--font-display)] first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-green-bright sm:first-letter:text-6xl"
+                    ? "first-letter:float-left first-letter:mr-3 first-letter:font-[family-name:var(--font-display)] first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-metal sm:first-letter:text-6xl"
                     : undefined
                 }
               >
@@ -77,7 +77,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
             <Link
               href="/blog"
-              className="text-sm font-semibold text-green-bright hover:text-white"
+              className="text-sm font-semibold text-metal hover:text-white"
             >
               ← Back to Blogs
             </Link>

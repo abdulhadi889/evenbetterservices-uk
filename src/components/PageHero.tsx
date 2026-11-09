@@ -18,7 +18,7 @@ export function PageHero({
   title,
   description,
   children,
-  accent = "#2bb673",
+  accent = "#5c8a74",
   compact = false,
 }: Props) {
   return (
@@ -32,7 +32,7 @@ export function PageHero({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(31,170,108,0.28), transparent 55%), radial-gradient(ellipse 40% 45% at 8% 85%, rgba(12,28,52,0.95), transparent 60%), linear-gradient(165deg, #060d16 0%, #0b1f3a 48%, #07111f 100%)",
+            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(92,138,116,0.14), transparent 55%), radial-gradient(ellipse 40% 45% at 8% 85%, rgba(20,24,30,0.95), transparent 60%), linear-gradient(165deg, #0a0c0f 0%, #12161c 48%, #0a0c0f 100%)",
         }}
       />
       <div
@@ -56,7 +56,7 @@ export function PageHero({
           <TextReveal
             as="p"
             delay={0.05}
-            className="font-[family-name:var(--font-display)] text-sm font-semibold uppercase tracking-[0.24em] text-green-bright"
+            className="font-[family-name:var(--font-display)] text-sm font-semibold uppercase tracking-[0.24em] text-metal"
           >
             {eyebrow}
           </TextReveal>

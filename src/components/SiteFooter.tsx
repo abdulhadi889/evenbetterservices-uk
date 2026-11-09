@@ -1,20 +1,22 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { nav, site } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-ink text-white">
+    <footer className="border-t border-white/[0.07] bg-ink text-ink-text">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xl font-bold">
+          <p className="inline-flex items-center gap-2.5 font-[family-name:var(--font-display)] text-xl font-bold">
+            <BrandMark size={26} />
             {site.name}
           </p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/65">
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
             {site.tagline}
           </p>
           <a
             href={`mailto:${site.email}`}
-            className="mt-5 inline-block text-sm font-semibold text-green-bright hover:text-white"
+            className="mt-5 inline-block text-sm font-semibold text-metal hover:text-metal-soft"
           >
             {site.email}
           </a>

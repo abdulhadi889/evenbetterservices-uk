@@ -19,18 +19,18 @@ export default function HomePage() {
         <HeroCanvas />
         <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-20 pt-36 sm:px-8 sm:pb-28 lg:justify-center lg:pb-24">
           <Reveal>
-            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.22em] text-green-bright">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.22em] text-metal">
               For employers
             </p>
           </Reveal>
           <TextReveal
             as="h1"
-            className="mt-5 max-w-4xl font-[family-name:var(--font-display)] text-5xl font-bold leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl"
+            className="mt-5 max-w-4xl font-[family-name:var(--font-display)] text-5xl font-bold leading-[0.95] tracking-tight text-ink-text sm:text-7xl lg:text-8xl"
           >
             {site.name}
           </TextReveal>
           <Reveal delay={0.15}>
-            <p className="mt-5 max-w-md text-lg text-white/70 sm:text-xl">
+            <p className="mt-5 max-w-md text-lg text-muted sm:text-xl">
               {site.tagline}.
             </p>
           </Reveal>
@@ -38,13 +38,13 @@ export default function HomePage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="rounded-full bg-green px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_rgba(31,170,108,0.35)] transition hover:bg-green-bright"
+                className="rounded-full bg-green px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-green-bright"
               >
                 Talk to us
               </Link>
               <Link
                 href="/services"
-                className="rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"
+                className="rounded-full border border-white/12 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-ink-text backdrop-blur transition hover:border-metal/30 hover:bg-white/[0.06]"
               >
                 Services
               </Link>
@@ -53,14 +53,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-t border-white/10 bg-ink">
+      <section className="relative border-t border-white/[0.06] bg-ink">
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-          <SectionHeading eyebrow="Capabilities" title="Ten services." />
+          <SectionHeading eyebrow="Capabilities" title="What we deliver." />
           <HomeServiceBento services={services} />
           <div className="mt-8">
             <Link
               href="/services"
-              className="text-sm font-semibold text-green-bright hover:text-white"
+              className="text-sm font-semibold text-metal hover:text-metal-soft"
             >
               Full catalogue →
             </Link>
@@ -80,7 +80,7 @@ export default function HomePage() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-white/10 bg-panel p-5 transition hover:border-green/40"
+                  className="rounded-2xl border border-white/[0.07] bg-panel p-5 transition hover:border-metal/25"
                 >
                   <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
                     {item.title}
@@ -99,7 +99,7 @@ export default function HomePage() {
             <SectionHeading eyebrow="Insights" title="From the field." />
             <Link
               href="/blog"
-              className="shrink-0 text-sm font-semibold text-green-bright hover:text-white"
+              className="shrink-0 text-sm font-semibold text-metal hover:text-metal-soft"
             >
               All →
             </Link>
@@ -109,12 +109,12 @@ export default function HomePage() {
               <Reveal key={post.slug} delay={i * 0.06}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group block rounded-2xl border border-white/10 bg-panel p-5 transition hover:-translate-y-1 hover:border-green/40"
+                  className="group block rounded-2xl border border-white/[0.07] bg-panel p-5 transition hover:-translate-y-1 hover:border-metal/25"
                 >
                   <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-muted">
                     {post.date}
                   </p>
-                  <h3 className="mt-3 font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-white transition group-hover:text-green-bright">
+                  <h3 className="mt-3 font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-ink-text transition group-hover:text-metal-soft">
                     {post.title}
                   </h3>
                 </Link>

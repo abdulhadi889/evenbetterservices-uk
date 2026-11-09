@@ -37,12 +37,12 @@ export default function BlogPage() {
                   {formatPostDate(post.date)}
                 </time>
                 <div>
-                  <h2 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-white transition group-hover:text-green-bright">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-white transition group-hover:text-metal">
                     {post.title}
                   </h2>
                   <p className="mt-1 line-clamp-1 text-sm text-muted">{post.excerpt}</p>
                 </div>
-                <span className="hidden text-sm font-semibold text-green-bright sm:inline">
+                <span className="hidden text-sm font-semibold text-metal sm:inline">
                   Read →
                 </span>
               </Link>

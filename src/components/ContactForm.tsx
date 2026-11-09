@@ -38,7 +38,7 @@ export function ContactForm() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-2xl border border-green/30 bg-panel p-7 sm:p-10"
       >
-        <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
+        <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-metal">
           Confirmed
         </p>
         <p className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-white">
@@ -64,7 +64,7 @@ export function ContactForm() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-green-bright to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-metal to-transparent"
       />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-sm font-medium text-white/90">

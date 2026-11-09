@@ -60,7 +60,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <Reveal>
-            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-metal">
               Who we are
             </p>
             <p className="prose-pull mt-4 text-2xl text-white sm:text-3xl">
@@ -80,7 +80,7 @@ export default function AboutPage() {
               </p>
               <a
                 href={site.sister.href}
-                className="mt-5 inline-flex text-sm font-semibold text-green-bright hover:text-white"
+                className="mt-5 inline-flex text-sm font-semibold text-metal hover:text-white"
               >
                 Visit →
               </a>
@@ -92,7 +92,7 @@ export default function AboutPage() {
       <section className="border-y border-white/10 bg-ink-elevated">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <Reveal>
-            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-metal">
               Principles
             </p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -105,7 +105,7 @@ export default function AboutPage() {
                 key={item.n}
                 className="rounded-2xl border border-white/10 bg-panel p-5 transition hover:border-green/40"
               >
-                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.16em] text-green-bright">
+                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.16em] text-metal">
                   {item.n}
                 </p>
                 <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold text-white">

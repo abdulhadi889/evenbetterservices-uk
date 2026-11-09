@@ -20,17 +20,17 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
               className="flex w-full items-start justify-between gap-6 py-7 text-left"
             >
               <span className="flex gap-5">
-                <span className="service-index pt-1 font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.16em] text-green-bright">
+                <span className="service-index pt-1 font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.16em] text-metal">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-[family-name:var(--font-display)] text-xl font-bold text-white sm:text-2xl">
+                <span className="font-[family-name:var(--font-display)] text-xl font-bold text-ink-text sm:text-2xl">
                   {faq.question}
                 </span>
               </span>
               <motion.span
                 animate={{ rotate: isOpen ? 45 : 0 }}
                 transition={{ duration: 0.25 }}
-                className="mt-1 shrink-0 text-2xl leading-none text-green-bright"
+                className="mt-1 shrink-0 text-2xl leading-none text-metal"
                 aria-hidden
               >
                 +

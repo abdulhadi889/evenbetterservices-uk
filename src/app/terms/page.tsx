@@ -41,7 +41,7 @@ export default function TermsPage() {
           {clauses.map((clause, i) => (
             <Reveal key={clause.title} delay={i * 0.05}>
               <article className="border-t border-white/10 pt-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-green-bright">
+                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-metal">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-white">
@@ -52,7 +52,7 @@ export default function TermsPage() {
                     <>
                       Questions about these terms:{" "}
                       <a
-                        className="font-semibold text-green-bright underline decoration-green/40 underline-offset-4"
+                        className="font-semibold text-metal underline decoration-green/40 underline-offset-4"
                         href={`mailto:${site.email}`}
                       >
                         {site.email}

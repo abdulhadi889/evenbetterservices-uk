@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { ServiceIcon } from "@/components/ServiceIcon";
+import { ServiceLogo } from "@/components/ServiceIcon";
 import { Stagger } from "@/components/Stagger";
 import { getService, serviceSlugs, services } from "@/content/services";
 import { site } from "@/content/site";
@@ -54,7 +54,7 @@ export default async function ServiceDetailPage({
         <div className="flex flex-wrap items-center gap-4">
           <Link
             href={`/contact?service=${encodeURIComponent(service.name)}`}
-            className="inline-flex rounded-full bg-green px-6 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(31,170,108,0.3)] transition hover:bg-green-bright"
+            className="inline-flex rounded-full bg-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-bright"
           >
             Request this service
           </Link>
@@ -67,7 +67,7 @@ export default async function ServiceDetailPage({
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
           <Reveal>
-            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-metal">
               Overview
             </p>
             <p className="mt-4 text-lg leading-relaxed text-white/85 sm:text-xl">
@@ -104,7 +104,7 @@ export default async function ServiceDetailPage({
 
         <div className="mt-16">
           <Reveal>
-            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-metal">
               Delivery
             </p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
@@ -117,7 +117,7 @@ export default async function ServiceDetailPage({
                 key={phase.n}
                 className="rounded-2xl border border-white/10 bg-panel p-5 transition hover:border-green/40"
               >
-                <p className="font-[family-name:var(--font-mono)] text-sm font-semibold text-green-bright">
+                <p className="font-[family-name:var(--font-mono)] text-sm font-semibold text-metal">
                   {phase.n}
                 </p>
                 <h3 className="mt-2 font-[family-name:var(--font-display)] text-lg font-bold text-white">
@@ -140,16 +140,11 @@ export default async function ServiceDetailPage({
               <Link
                 key={item.slug}
                 href={`/services/${item.slug}`}
-                className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-panel p-4 transition hover:border-green/40"
+                className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-panel p-4 transition hover:border-metal/25"
               >
-                <span
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-ink-elevated"
-                  style={{ color: item.accent }}
-                >
-                  <ServiceIcon slug={item.slug} />
-                </span>
+                <ServiceLogo slug={item.slug} accent={item.accent} size="sm" />
                 <span>
-                  <span className="block font-[family-name:var(--font-display)] text-sm font-bold text-white group-hover:text-green-bright">
+                  <span className="block font-[family-name:var(--font-display)] text-sm font-bold text-ink-text group-hover:text-metal-soft">
                     {item.name}
                   </span>
                   <span className="mt-0.5 block line-clamp-1 text-xs text-muted">
