@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: `Frequently asked questions about working with ${site.name}.`,
+  description: `FAQs about working with ${site.name}.`,
 };
 
 export default function FaqsPage() {
@@ -16,15 +16,12 @@ export default function FaqsPage() {
     <div className="bg-ink">
       <PageHero
         eyebrow="FAQs"
-        title="Straight answers for busy buyers."
-        description="A short briefing on how we work, where we are based, and what happens after you get in touch."
-      >
-        <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.18em] text-white/55">
-          {faqs.length} QUESTIONS
-        </p>
-      </PageHero>
+        title="Straight answers."
+        description={`${faqs.length} questions buyers ask first.`}
+        compact
+      />
 
-      <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <Reveal>
           <FaqAccordion items={faqs} />
         </Reveal>
@@ -32,10 +29,10 @@ export default function FaqsPage() {
 
       <CtaBand
         title="Still unsure?"
-        description="Send a note — we will point you to the right service."
-        primaryLabel="Contacts"
+        description="Send a note."
+        primaryLabel="Contact"
         secondaryHref="/services"
-        secondaryLabel="Browse services"
+        secondaryLabel="Services"
       />
     </div>
   );

@@ -28,19 +28,14 @@ export function CtaBand({
             "radial-gradient(ellipse 55% 90% at 100% 50%, rgba(43,182,115,0.22), transparent 55%), linear-gradient(120deg, #050a12, #0d1b2e 55%, #050a12)",
         }}
       />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-5 py-20 sm:px-8 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-5 py-14 sm:px-8 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
         <Reveal>
-          <div className="max-w-2xl">
-            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
-              Next step
-            </p>
-            <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <div className="max-w-xl">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {title}
             </h2>
             {description ? (
-              <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-                {description}
-              </p>
+              <p className="mt-2 text-sm text-muted sm:text-base">{description}</p>
             ) : null}
           </div>
         </Reveal>

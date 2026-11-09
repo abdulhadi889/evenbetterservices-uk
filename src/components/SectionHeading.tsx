@@ -24,20 +24,14 @@ export function SectionHeading({
         </p>
       ) : null}
       <h2
-        className={`mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-5xl ${
+        className={`mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl ${
           dark ? "text-white" : "text-navy"
         }`}
       >
         {title}
       </h2>
       {description ? (
-        <p
-          className={`mt-4 text-base leading-relaxed sm:text-lg ${
-            dark ? "text-muted" : "text-muted"
-          }`}
-        >
-          {description}
-        </p>
+        <p className="mt-2 text-sm text-muted sm:text-base">{description}</p>
       ) : null}
     </div>
   );
