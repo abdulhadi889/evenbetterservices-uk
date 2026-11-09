@@ -22,13 +22,7 @@ export function SiteHeader() {
     setOpen(false);
   }, [pathname]);
 
-  const onDarkHero =
-    pathname === "/" ||
-    pathname.startsWith("/services") ||
-    pathname === "/about" ||
-    pathname === "/contact";
-
-  const solid = scrolled || open || !onDarkHero;
+  const solid = scrolled || open;
 
   return (
     <header

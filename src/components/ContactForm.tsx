@@ -7,7 +7,7 @@ import { submitContact } from "@/app/actions/contact";
 import { services } from "@/content/services";
 
 const fieldClass =
-  "mt-2 w-full border border-line bg-paper/90 px-4 py-3.5 outline-none transition focus:border-green focus:bg-white";
+  "mt-2 w-full rounded-xl border border-white/10 bg-ink-elevated px-4 py-3.5 text-white outline-none transition placeholder:text-white/35 focus:border-green focus:bg-panel";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -36,12 +36,12 @@ export function ContactForm() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden border border-green/25 bg-gradient-to-br from-green/15 via-white to-mist p-7 sm:p-10"
+        className="relative overflow-hidden rounded-2xl border border-green/30 bg-panel p-7 sm:p-10"
       >
-        <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green">
+        <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
           Confirmed
         </p>
-        <p className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-navy">
+        <p className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-white">
           Enquiry received
         </p>
         <p className="mt-4 max-w-md text-muted">
@@ -60,14 +60,14 @@ export function ContactForm() {
   return (
     <form
       action={onSubmit}
-      className="relative space-y-5 border border-line/80 bg-white/85 p-6 shadow-[0_24px_80px_-40px_rgba(11,31,58,0.35)] backdrop-blur sm:p-9"
+      className="relative space-y-5 rounded-2xl border border-white/10 bg-panel p-6 sm:p-9"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-green to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-green-bright to-transparent"
       />
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-navy">
+        <label className="block text-sm font-medium text-white/90">
           Full name
           <input
             required
@@ -77,7 +77,7 @@ export function ContactForm() {
             placeholder="Alex Morgan"
           />
         </label>
-        <label className="block text-sm font-medium text-navy">
+        <label className="block text-sm font-medium text-white/90">
           Work email
           <input
             required
@@ -89,7 +89,7 @@ export function ContactForm() {
           />
         </label>
       </div>
-      <label className="block text-sm font-medium text-navy">
+      <label className="block text-sm font-medium text-white/90">
         Organisation
         <input
           name="organisation"
@@ -98,7 +98,7 @@ export function ContactForm() {
           placeholder="Acme Ltd"
         />
       </label>
-      <label className="block text-sm font-medium text-navy">
+      <label className="block text-sm font-medium text-white/90">
         Service interest
         <select name="service" className={fieldClass} defaultValue={defaultService}>
           <option value="">General enquiry</option>
@@ -109,7 +109,7 @@ export function ContactForm() {
           ))}
         </select>
       </label>
-      <label className="block text-sm font-medium text-navy">
+      <label className="block text-sm font-medium text-white/90">
         Message
         <textarea
           required
@@ -127,11 +127,11 @@ export function ContactForm() {
         className="hidden"
         aria-hidden
       />
-      {error ? <p className="text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="text-sm text-red-400">{error}</p> : null}
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-navy px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-navy-soft disabled:cursor-wait disabled:opacity-70"
+        className="w-full rounded-full bg-green px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-green-bright disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? "Sending…" : "Send enquiry"}
       </button>

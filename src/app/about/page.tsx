@@ -43,7 +43,7 @@ const pillars = [
 
 export default function AboutPage() {
   return (
-    <div className="atmosphere">
+    <div className="bg-ink">
       <PageHero
         eyebrow="About Us"
         title="A delivery studio for employers who need technology that holds up."
@@ -57,7 +57,7 @@ export default function AboutPage() {
         </Link>
       </PageHero>
 
-      <section className="border-b border-line bg-ink text-white">
+      <section className="border-y border-white/10 bg-ink-elevated text-white">
         <Stagger className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
           {pillars.map((item) => (
             <div key={item.label}>
@@ -75,10 +75,10 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <Reveal>
-            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
               Who we are
             </p>
-            <p className="prose-pull mt-5 text-3xl text-navy sm:text-4xl">
+            <p className="prose-pull mt-5 text-3xl text-white sm:text-4xl">
               We partner with employers who have outgrown experiments.
             </p>
             <div className="mt-8 space-y-5 text-base leading-relaxed text-muted sm:text-lg">
@@ -100,10 +100,10 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="relative overflow-hidden border border-line bg-white/70 p-8 sm:p-10">
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-panel p-8 sm:p-10">
               <div
                 aria-hidden
-                className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-30"
+                className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-40"
                 style={{
                   background:
                     "radial-gradient(circle, rgba(43,182,115,0.45), transparent 70%)",
@@ -112,7 +112,7 @@ export default function AboutPage() {
               <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-muted">
                 Sister brand
               </p>
-              <p className="mt-4 font-[family-name:var(--font-display)] text-2xl font-bold text-navy">
+              <p className="mt-4 font-[family-name:var(--font-display)] text-2xl font-bold text-white">
                 Positive Futures Training
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -121,32 +121,35 @@ export default function AboutPage() {
               </p>
               <a
                 href={site.sister.href}
-                className="mt-6 inline-flex text-sm font-semibold text-navy underline decoration-green/40 underline-offset-4 hover:decoration-green"
+                className="mt-6 inline-flex text-sm font-semibold text-green-bright hover:text-white"
               >
-                Visit sister site
+                Visit sister site →
               </a>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="border-y border-line bg-mist/50">
+      <section className="border-y border-white/10 bg-ink-elevated">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <Reveal>
-            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
               What we value
             </p>
-            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-navy sm:text-5xl">
+            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-5xl">
               Principles that shape every engagement.
             </h2>
           </Reveal>
-          <Stagger className="mt-14 grid gap-8 md:grid-cols-2" stagger={0.1}>
+          <Stagger className="mt-14 grid gap-4 md:grid-cols-2" stagger={0.1}>
             {values.map((item) => (
-              <article key={item.n} className="border-t border-line pt-6">
-                <p className="font-[family-name:var(--font-mono)] text-sm font-semibold tracking-[0.16em] text-green">
+              <article
+                key={item.n}
+                className="rounded-2xl border border-white/10 bg-panel p-6 transition hover:border-green/40"
+              >
+                <p className="font-[family-name:var(--font-mono)] text-sm font-semibold tracking-[0.16em] text-green-bright">
                   {item.n}
                 </p>
-                <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-navy">
+                <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-white">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-muted">{item.copy}</p>

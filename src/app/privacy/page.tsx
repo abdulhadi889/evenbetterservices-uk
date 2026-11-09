@@ -30,7 +30,7 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div className="atmosphere">
+    <div className="bg-ink">
       <PageHero
         eyebrow="Legal"
         title="Privacy"
@@ -41,11 +41,11 @@ export default function PrivacyPage() {
         <Stagger className="space-y-10" stagger={0.08}>
           {sections.map((section, i) => (
             <Reveal key={section.title} delay={i * 0.04}>
-              <article className="border-t border-line pt-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-green">
+              <article className="border-t border-white/10 pt-8">
+                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-green-bright">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-navy">
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-white">
                   {section.title}
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
@@ -53,7 +53,7 @@ export default function PrivacyPage() {
                     <>
                       For privacy questions, email{" "}
                       <a
-                        className="font-semibold text-navy underline decoration-green/40 underline-offset-4"
+                        className="font-semibold text-green-bright underline decoration-green/40 underline-offset-4"
                         href={`mailto:${site.email}`}
                       >
                         {site.email}

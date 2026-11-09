@@ -29,7 +29,7 @@ const clauses = [
 
 export default function TermsPage() {
   return (
-    <div className="atmosphere">
+    <div className="bg-ink">
       <PageHero
         eyebrow="Legal"
         title="Terms of use"
@@ -40,11 +40,11 @@ export default function TermsPage() {
         <div className="space-y-10">
           {clauses.map((clause, i) => (
             <Reveal key={clause.title} delay={i * 0.05}>
-              <article className="border-t border-line pt-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-green">
+              <article className="border-t border-white/10 pt-8">
+                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-green-bright">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-navy">
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-white">
                   {clause.title}
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
@@ -52,7 +52,7 @@ export default function TermsPage() {
                     <>
                       Questions about these terms:{" "}
                       <a
-                        className="font-semibold text-navy underline decoration-green/40 underline-offset-4"
+                        className="font-semibold text-green-bright underline decoration-green/40 underline-offset-4"
                         href={`mailto:${site.email}`}
                       >
                         {site.email}

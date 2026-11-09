@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 function FormFallback() {
   return (
-    <div className="border border-line bg-white/80 p-6 sm:p-8">
+    <div className="rounded-2xl border border-white/10 bg-panel p-6 sm:p-8">
       <p className="text-sm text-muted">Loading form…</p>
     </div>
   );
@@ -27,7 +27,7 @@ const facts = [
 
 export default function ContactPage() {
   return (
-    <div className="atmosphere">
+    <div className="bg-ink">
       <PageHero
         eyebrow="Contacts"
         title="Tell us what you need to build."
@@ -38,10 +38,10 @@ export default function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
           <div>
             <Reveal>
-              <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green">
+              <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-green-bright">
                 Reach us
               </p>
-              <p className="prose-pull mt-4 text-3xl text-navy sm:text-4xl">
+              <p className="prose-pull mt-4 text-3xl text-white sm:text-4xl">
                 A real server path — not a fragile mailto form.
               </p>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-muted sm:text-base">
@@ -51,19 +51,19 @@ export default function ContactPage() {
             </Reveal>
             <Stagger className="mt-10 space-y-6" stagger={0.08}>
               {facts.map((fact) => (
-                <div key={fact.label} className="border-t border-line pt-5">
+                <div key={fact.label} className="border-t border-white/10 pt-5">
                   <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                     {fact.label}
                   </p>
                   {fact.href ? (
                     <a
                       href={fact.href}
-                      className="mt-2 inline-block text-lg font-semibold text-navy underline decoration-green/40 underline-offset-4"
+                      className="mt-2 inline-block text-lg font-semibold text-white underline decoration-green/40 underline-offset-4 hover:decoration-green-bright"
                     >
                       {fact.value}
                     </a>
                   ) : (
-                    <p className="mt-2 text-lg font-semibold text-navy">{fact.value}</p>
+                    <p className="mt-2 text-lg font-semibold text-white">{fact.value}</p>
                   )}
                 </div>
               ))}

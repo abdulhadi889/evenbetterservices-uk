@@ -9,14 +9,14 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  tone = "light",
+  tone = "dark",
 }: Props) {
   const dark = tone === "dark";
   return (
     <div className="max-w-2xl">
       {eyebrow ? (
         <p
-          className={`text-sm font-semibold uppercase tracking-[0.18em] ${
+          className={`font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] ${
             dark ? "text-green-bright" : "text-green"
           }`}
         >
@@ -33,7 +33,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={`mt-4 text-base leading-relaxed sm:text-lg ${
-            dark ? "text-white/70" : "text-muted"
+            dark ? "text-muted" : "text-muted"
           }`}
         >
           {description}

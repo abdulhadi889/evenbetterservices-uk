@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function FaqsPage() {
   return (
-    <div className="atmosphere">
+    <div className="bg-ink">
       <PageHero
         eyebrow="FAQs"
         title="Straight answers for busy buyers."

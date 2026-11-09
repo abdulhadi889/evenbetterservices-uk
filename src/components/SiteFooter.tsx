@@ -3,7 +3,7 @@ import { nav, site } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-ink text-white">
+    <footer className="border-t border-white/10 bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="font-[family-name:var(--font-display)] text-xl font-bold">
