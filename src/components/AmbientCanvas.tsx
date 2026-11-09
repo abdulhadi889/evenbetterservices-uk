@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 /** Lightweight particle field for inner-page heroes. */
-export function AmbientCanvas({ accent = "#a67c52" }: { accent?: string }) {
+export function AmbientCanvas({ accent = "#2ec4b6" }: { accent?: string }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [fallback, setFallback] = useState(false);
 

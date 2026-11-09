@@ -46,7 +46,7 @@ export default function AboutPage() {
         ]}
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <section className="mx-auto max-w-6xl px-5 dense-section sm:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           <Reveal>
             <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
@@ -75,7 +75,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-y border-white/[0.06] bg-ink-elevated">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5 dense-section sm:px-8">
           <Reveal>
             <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
               Principles

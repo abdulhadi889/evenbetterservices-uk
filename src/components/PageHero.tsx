@@ -18,13 +18,13 @@ export function PageHero({
   title,
   description,
   children,
-  accent = "#a67c52",
+  accent = "#2ec4b6",
   compact = false,
 }: Props) {
   return (
     <section
-      className={`relative isolate overflow-hidden bg-ink text-white ${
-        compact ? "pt-28 sm:pt-32" : "min-h-[58svh] pt-28 sm:min-h-[64svh] sm:pt-32"
+      className={`relative isolate overflow-hidden bg-ink text-ink-text ${
+        compact ? "pt-24 sm:pt-28" : "min-h-[52svh] pt-24 sm:min-h-[58svh] sm:pt-28"
       }`}
     >
       <div
@@ -32,7 +32,7 @@ export function PageHero({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(166,124,82,0.16), transparent 55%), radial-gradient(ellipse 40% 45% at 8% 85%, rgba(23,20,17,0.95), transparent 60%), linear-gradient(165deg, #100e0c 0%, #1c1915 48%, #100e0c 100%)",
+            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(46,196,182,0.2), transparent 55%), radial-gradient(ellipse 40% 45% at 8% 85%, rgba(10,20,40,0.95), transparent 60%), linear-gradient(165deg, #03070c 0%, #0a1420 48%, #03070c 100%)",
         }}
       />
       <div
@@ -56,7 +56,7 @@ export function PageHero({
           <TextReveal
             as="p"
             delay={0.05}
-            className="font-[family-name:var(--font-display)] text-sm font-semibold uppercase tracking-[0.24em] text-metal"
+            className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.24em] text-green-bright"
           >
             {eyebrow}
           </TextReveal>
@@ -64,7 +64,7 @@ export function PageHero({
         <TextReveal
           as="h1"
           delay={0.12}
-          className="mt-5 max-w-4xl font-[family-name:var(--font-display)] text-[2.6rem] font-normal leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
+          className="mt-4 max-w-4xl font-[family-name:var(--font-display)] text-[2.4rem] font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl"
         >
           {title}
         </TextReveal>

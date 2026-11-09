@@ -17,14 +17,14 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={`font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.24em] ${
-            dark ? "text-metal" : "text-green"
+            dark ? "text-green-bright" : "text-green"
           }`}
         >
           {eyebrow}
         </p>
       ) : null}
       <h2
-        className={`mt-3 font-[family-name:var(--font-display)] text-4xl tracking-tight sm:text-5xl ${
+        className={`mt-2 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight sm:text-5xl ${
           dark ? "text-ink-text" : "text-navy"
         }`}
       >

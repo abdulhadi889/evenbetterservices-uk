@@ -1,59 +1,50 @@
 type Props = {
   label?: string;
   title?: string;
-  tone?: "bronze" | "graphite";
+  tone?: "cyan" | "graphite";
   className?: string;
 };
 
-/** Atmospheric visual block — premium stand-in for photography. */
 export function VisualPanel({
   label,
   title,
-  tone = "bronze",
+  tone = "cyan",
   className = "",
 }: Props) {
-  const warm = tone === "bronze";
+  const cyan = tone === "cyan";
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-white/[0.07] ${className}`}
+      className={`relative overflow-hidden rounded-3xl border border-white/[0.07] ${className}`}
       style={{
-        background: warm
-          ? "radial-gradient(ellipse 80% 70% at 70% 20%, rgba(166,124,82,0.28), transparent 55%), radial-gradient(ellipse 60% 50% at 15% 80%, rgba(196,181,160,0.1), transparent 50%), linear-gradient(145deg, #1f1b17, #15120f)"
-          : "radial-gradient(ellipse 70% 60% at 80% 30%, rgba(196,181,160,0.08), transparent 50%), linear-gradient(160deg, #1c1915, #100e0c)",
+        background: cyan
+          ? "radial-gradient(ellipse 80% 70% at 75% 15%, rgba(46,196,182,0.28), transparent 55%), radial-gradient(ellipse 50% 45% at 10% 85%, rgba(59,130,246,0.16), transparent 50%), linear-gradient(145deg, #0c1522, #03070c)"
+          : "radial-gradient(ellipse 70% 60% at 80% 30%, rgba(139,163,184,0.1), transparent 50%), linear-gradient(160deg, #0a1420, #03070c)",
       }}
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
+        className="pointer-events-none absolute inset-0 opacity-[0.12]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(243,236,228,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(243,236,228,0.12) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          maskImage: "linear-gradient(to bottom, black 30%, transparent)",
+            "linear-gradient(rgba(234,242,248,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(234,242,248,0.14) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+          maskImage: "linear-gradient(to bottom, black 35%, transparent)",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-10 top-8 h-40 w-40 rounded-full blur-3xl"
-        style={{ background: warm ? "rgba(201,168,122,0.25)" : "rgba(196,181,160,0.12)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-6 left-6 h-24 w-24 rounded-full border border-metal/20"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-10 left-10 h-16 w-16 rounded-full border border-green/25"
+        className="pointer-events-none absolute -right-8 top-6 h-44 w-44 rounded-full blur-3xl"
+        style={{ background: cyan ? "rgba(46,196,182,0.28)" : "rgba(139,163,184,0.14)" }}
       />
       {(label || title) && (
-        <div className="relative flex h-full min-h-[220px] flex-col justify-end p-6 sm:min-h-[280px] sm:p-8">
+        <div className="relative flex h-full min-h-[200px] flex-col justify-end p-6 sm:min-h-[240px] sm:p-7">
           {label ? (
-            <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.2em] text-metal">
+            <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.2em] text-green-bright">
               {label}
             </p>
           ) : null}
           {title ? (
-            <p className="mt-2 font-[family-name:var(--font-display)] text-2xl text-ink-text sm:text-3xl">
+            <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-ink-text sm:text-3xl">
               {title}
             </p>
           ) : null}

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
+import { HeroAtmosphere } from "@/components/HeroAtmosphere";
 import { PageHero } from "@/components/PageHero";
-import { ServicesCatalog } from "@/components/ServicesCatalog";
-import { VisualPanel } from "@/components/VisualPanel";
+import { SkillsShowcase } from "@/components/SkillsShowcase";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -15,28 +15,27 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="bg-ink">
-      <PageHero
-        eyebrow="Our Services"
-        title="The catalogue."
-        description="Expand a row for outcomes."
-        compact
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button href="/contact">Request a scope</Button>
-          <Button href="/faqs" variant="secondary">
-            FAQs
-          </Button>
-        </div>
-      </PageHero>
+      <div className="relative overflow-hidden">
+        <HeroAtmosphere />
+        <PageHero
+          eyebrow="Our Services"
+          title="The catalogue."
+          description="Depth on every capability — logos, outcomes, next steps."
+          compact
+        >
+          <div className="flex flex-wrap gap-3">
+            <Button href="/contact">Request a scope</Button>
+            <Button href="/faqs" variant="secondary">
+              FAQs
+            </Button>
+          </div>
+        </PageHero>
+      </div>
 
       <section className="relative border-t border-white/[0.06]">
-        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-          <VisualPanel
-            label="Capabilities"
-            title="Pick one — or combine."
-            className="min-h-[240px] lg:sticky lg:top-28"
-          />
-          <ServicesCatalog services={services} />
+        <div className="pointer-events-none absolute inset-0 mesh-glow" aria-hidden />
+        <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+          <SkillsShowcase services={services} />
         </div>
       </section>
 

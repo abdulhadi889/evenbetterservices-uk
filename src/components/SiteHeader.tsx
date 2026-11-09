@@ -59,7 +59,7 @@ export function SiteHeader() {
                 {active ? (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute -bottom-1 left-0 h-px w-full bg-metal"
+                    className="absolute -bottom-1 left-0 h-px w-full bg-green-bright"
                   />
                 ) : null}
               </Link>
