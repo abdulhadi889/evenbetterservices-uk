@@ -10,6 +10,10 @@ export const site = {
     "Your trusted multi-service provider based in the North West of England.",
   description:
     "Even Better Services brings together training, care advice, business growth, holidays, staffing and utilities — supporting families, individuals and businesses across the United Kingdom.",
+  sister: {
+    label: "Positive Futures Training",
+    href: "https://evenbettertraining.co.uk",
+  },
   social: {
     facebook: "https://www.facebook.com/",
     instagram: "https://www.instagram.com/",

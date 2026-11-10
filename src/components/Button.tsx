@@ -1,17 +1,18 @@
 import Link from "next/link";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
-  primary: "btn-primary",
+  primary:
+    "rounded-full bg-green px-6 py-3 text-sm font-semibold tracking-wide text-ink transition hover:bg-green-bright",
   secondary:
-    "inline-flex items-center justify-center rounded-lg border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy transition hover:border-teal hover:text-teal",
+    "rounded-full border border-green/35 bg-white/[0.02] px-6 py-3 text-sm font-semibold tracking-wide text-ink-text transition hover:border-green/60 hover:bg-white/[0.05]",
   ghost:
-    "inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-teal",
+    "inline-flex items-center gap-1.5 text-sm font-semibold tracking-wide text-green-bright transition hover:text-metal-soft",
 };
 
-type LinkProps = {
+type Props = {
   href: string;
   children: ReactNode;
   variant?: Variant;
@@ -23,32 +24,10 @@ export function Button({
   children,
   variant = "primary",
   className = "",
-}: LinkProps) {
+}: Props) {
   return (
     <Link href={href} className={`${styles[variant]} ${className}`.trim()}>
       {children}
     </Link>
-  );
-}
-
-type NativeButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: Variant;
-  children: ReactNode;
-};
-
-export function ActionButton({
-  children,
-  variant = "primary",
-  className = "",
-  ...props
-}: NativeButtonProps) {
-  return (
-    <button
-      type="submit"
-      className={`${styles[variant]} disabled:cursor-not-allowed disabled:opacity-60 ${className}`.trim()}
-      {...props}
-    >
-      {children}
-    </button>
   );
 }

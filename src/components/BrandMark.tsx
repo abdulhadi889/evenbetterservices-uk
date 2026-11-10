@@ -1,87 +1,44 @@
 type Props = {
   className?: string;
   size?: number;
-  variant?: "color" | "mono";
 };
 
-/** Globe + orbital lines mark from the official brand package. */
-export function BrandMark({ className = "", size = 36, variant = "color" }: Props) {
-  const stroke = variant === "mono" ? "#0A2540" : "#20B2AA";
-  const navy = "#0A2540";
-  const id = variant === "mono" ? "eb-mono" : "eb-color";
-
+/** Ice-cyan monogram mark. */
+export function BrandMark({ className = "", size = 28 }: Props) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 64 64"
+      viewBox="0 0 32 32"
       fill="none"
       aria-hidden
       className={className}
     >
       <defs>
-        <linearGradient id={`${id}-fill`} x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#20B2AA" stopOpacity={variant === "mono" ? 0.12 : 0.35} />
-          <stop offset="1" stopColor={navy} stopOpacity={variant === "mono" ? 0.2 : 0.9} />
+        <linearGradient id="eb-cyan" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#eaf2f8" />
+          <stop offset="0.4" stopColor="#5eead4" />
+          <stop offset="1" stopColor="#2ec4b6" />
+        </linearGradient>
+        <linearGradient id="eb-fill" x1="8" y1="6" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#101c2c" />
+          <stop offset="1" stopColor="#070d14" />
         </linearGradient>
       </defs>
-      <circle
-        cx="32"
-        cy="32"
-        r="22"
-        fill={`url(#${id}-fill)`}
-        stroke={stroke}
-        strokeWidth="1.6"
-      />
-      <ellipse cx="32" cy="32" rx="10" ry="22" stroke={stroke} strokeWidth="1.2" opacity="0.8" />
-      <ellipse cx="32" cy="32" rx="22" ry="8.5" stroke={navy} strokeWidth="1.3" opacity="0.75" />
-      <ellipse
-        cx="32"
-        cy="32"
-        rx="28"
-        ry="11"
-        stroke={stroke}
-        strokeWidth="1.5"
-        opacity="0.9"
-        transform="rotate(-28 32 32)"
-      />
-      <ellipse
-        cx="32"
-        cy="32"
-        rx="24"
-        ry="9"
-        stroke={variant === "mono" ? navy : "#26C6C6"}
+      <rect
+        x="1.25"
+        y="1.25"
+        width="29.5"
+        height="29.5"
+        rx="9"
+        fill="url(#eb-fill)"
+        stroke="url(#eb-cyan)"
         strokeWidth="1.1"
-        opacity="0.55"
-        transform="rotate(40 32 32)"
+      />
+      <path
+        d="M10.1 22.2V9.8h7.3c2.45 0 4 1.3 4 3.25 0 1.4-.8 2.45-2.15 2.9v.1c1.6.35 2.65 1.55 2.65 3.25 0 2.2-1.7 3.8-4.4 3.8H10.1Zm2.65-7.55h4.25c1.25 0 2-.55 2-1.55s-.75-1.5-2-1.5h-4.25v3.05Zm0 5.2h4.7c1.4 0 2.2-.65 2.2-1.65s-.8-1.6-2.2-1.6h-4.7v3.25Z"
+        fill="url(#eb-cyan)"
       />
     </svg>
-  );
-}
-
-type WordmarkProps = {
-  className?: string;
-  compact?: boolean;
-  /** Use on dark backgrounds such as the footer. */
-  onDark?: boolean;
-};
-
-export function BrandWordmark({
-  className = "",
-  compact = false,
-  onDark = false,
-}: WordmarkProps) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`.trim()}>
-      <BrandMark size={compact ? 30 : 36} />
-      <span className="leading-tight">
-        <span className="block text-[15px] font-bold text-teal sm:text-base">Even Better</span>
-        <span
-          className={`block text-[15px] font-bold sm:text-base ${onDark ? "text-white" : "text-navy"}`}
-        >
-          Services
-        </span>
-      </span>
-    </span>
   );
 }

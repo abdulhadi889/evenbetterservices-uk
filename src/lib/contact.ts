@@ -6,6 +6,7 @@ export type ContactPayload = {
   name: string;
   email: string;
   phone?: string;
+  organisation?: string;
   service?: string;
   message: string;
 };
@@ -22,6 +23,7 @@ export function parseContactForm(formData: FormData): ContactPayload | { error: 
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
   const phone = String(formData.get("phone") ?? "").trim();
+  const organisation = String(formData.get("organisation") ?? "").trim();
   const service = String(formData.get("service") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
   const honeypot = String(formData.get("company_website") ?? "").trim();
@@ -43,6 +45,7 @@ export function parseContactForm(formData: FormData): ContactPayload | { error: 
     name,
     email,
     phone: phone || undefined,
+    organisation: organisation || undefined,
     service: service || undefined,
     message,
   };
@@ -85,7 +88,8 @@ async function sendEmail(payload: ContactPayload, id: string): Promise<boolean> 
         `Name: ${payload.name}`,
         `Email: ${payload.email}`,
         `Phone: ${payload.phone || "—"}`,
-        `Service Interest: ${payload.service || "—"}`,
+        `Organisation: ${payload.organisation || "—"}`,
+        `Service: ${payload.service || "—"}`,
         "",
         payload.message,
       ].join("\n"),
@@ -110,6 +114,7 @@ export async function handleContactSubmission(
     await persistSubmission(payload, id);
   } catch (err) {
     console.error("[contact] persist failed", err);
+    // Still continue — logging to console is the fallback store
     console.info("[contact] submission", id, payload);
   }
 

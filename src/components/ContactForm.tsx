@@ -1,20 +1,22 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { submitContact } from "@/app/actions/contact";
-import { ActionButton } from "@/components/Button";
 import { serviceInterestOptions } from "@/content/services";
 
 const fieldClass =
-  "mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 text-[var(--text)] outline-none transition placeholder:text-muted/70 focus:border-teal focus:ring-2 focus:ring-teal/20";
+  "mt-2 w-full rounded-xl border border-white/[0.08] bg-ink-elevated px-4 py-3.5 text-ink-text outline-none transition placeholder:text-muted/60 focus:border-green focus:bg-panel";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
   const defaultService = searchParams.get("service") ?? "";
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<{ id: string } | null>(null);
+  const [success, setSuccess] = useState<{ id: string; emailed: boolean } | null>(
+    null,
+  );
 
   function onSubmit(formData: FormData) {
     setError(null);
@@ -25,44 +27,54 @@ export function ContactForm() {
         setError(result.error);
         return;
       }
-      setSuccess({ id: result.id });
+      setSuccess({ id: result.id, emailed: result.emailed });
     });
   }
 
   if (success) {
     return (
-      <div
-        role="status"
-        className="rounded-2xl border border-teal/30 bg-teal/5 p-7 sm:p-9"
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative overflow-hidden rounded-2xl border border-green/30 bg-panel p-7 sm:p-10"
       >
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal">
+        <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
+          Confirmed
+        </p>
+        <p className="mt-3 font-[family-name:var(--font-display)] text-3xl text-ink-text">
           Message sent
         </p>
-        <h3 className="mt-3 text-2xl font-bold text-navy">Thank you</h3>
-        <p className="mt-3 text-[var(--text)]">
-          Your message has been received. We will get back to you as soon as possible.
+        <p className="mt-4 max-w-md font-light text-muted">
+          Thank you — we have received your message and will get back to you soon.
+          {success.emailed ? " Your enquiry has been emailed to our team." : null}
         </p>
-        <p className="mt-5 text-xs text-muted">Reference: {success.id}</p>
-      </div>
+        <p className="mt-6 font-[family-name:var(--font-mono)] text-xs text-muted">
+          Reference: {success.id}
+        </p>
+      </motion.div>
     );
   }
 
   return (
-    <form action={onSubmit} className="relative space-y-5 rounded-2xl border border-line bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,0.08)] sm:p-8">
-      {/* Honeypot anti-spam field */}
-      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-        <label>
-          Company website
-          <input tabIndex={-1} autoComplete="off" name="company_website" />
-        </label>
-      </div>
-
-      <label className="relative block text-sm font-medium text-navy">
+    <form
+      action={onSubmit}
+      className="relative space-y-5 rounded-2xl border border-white/[0.07] bg-panel p-6 sm:p-9"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-green to-transparent"
+      />
+      <label className="block text-sm font-medium text-ink-text">
         Name
-        <input required name="name" autoComplete="name" className={fieldClass} placeholder="Your name" />
+        <input
+          required
+          name="name"
+          autoComplete="name"
+          className={fieldClass}
+          placeholder="Your name"
+        />
       </label>
-
-      <label className="block text-sm font-medium text-navy">
+      <label className="block text-sm font-medium text-ink-text">
         Email
         <input
           required
@@ -73,8 +85,7 @@ export function ContactForm() {
           placeholder="you@example.com"
         />
       </label>
-
-      <label className="block text-sm font-medium text-navy">
+      <label className="block text-sm font-medium text-ink-text">
         Phone Number
         <input
           type="tel"
@@ -84,10 +95,9 @@ export function ContactForm() {
           placeholder="07719 418000"
         />
       </label>
-
-      <label className="block text-sm font-medium text-navy">
+      <label className="block text-sm font-medium text-ink-text">
         Service Interest
-        <select name="service" defaultValue={defaultService} className={fieldClass}>
+        <select name="service" className={fieldClass} defaultValue={defaultService}>
           <option value="">Select an option</option>
           {serviceInterestOptions.map((option) => (
             <option key={option} value={option}>
@@ -96,27 +106,32 @@ export function ContactForm() {
           ))}
         </select>
       </label>
-
-      <label className="block text-sm font-medium text-navy">
+      <label className="block text-sm font-medium text-ink-text">
         Message
         <textarea
           required
           name="message"
           rows={5}
-          className={fieldClass}
+          className={`${fieldClass} resize-y`}
           placeholder="How can we help?"
         />
       </label>
-
-      {error ? (
-        <p role="alert" className="text-sm text-red-600">
-          {error}
-        </p>
-      ) : null}
-
-      <ActionButton disabled={pending} className="w-full sm:w-auto">
+      <input
+        type="text"
+        name="company_website"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden
+      />
+      {error ? <p className="text-sm text-red-400">{error}</p> : null}
+      <button
+        type="submit"
+        disabled={pending}
+        className="w-full rounded-full bg-green px-6 py-3.5 text-sm font-semibold tracking-wide text-ink transition hover:bg-green-bright disabled:cursor-wait disabled:opacity-70"
+      >
         {pending ? "Sending…" : "Send Message"}
-      </ActionButton>
+      </button>
     </form>
   );
 }

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
-import { PageIntro } from "@/components/PageIntro";
+import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
+import { Stagger } from "@/components/Stagger";
+import { VisualPanel } from "@/components/VisualPanel";
 import { contactCopy, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -12,60 +15,61 @@ export const metadata: Metadata = {
 
 function FormFallback() {
   return (
-    <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+    <div className="rounded-2xl border border-white/[0.07] bg-panel p-6 sm:p-8">
       <p className="text-sm text-muted">Loading form…</p>
     </div>
   );
 }
 
+const facts = [
+  { label: "Location", value: "Greater Manchester, United Kingdom" },
+  { label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { label: "Phone", value: site.phone, href: site.phoneHref },
+];
+
 export default function ContactPage() {
   return (
-    <div className="bg-white">
-      <PageIntro
+    <div className="bg-ink">
+      <PageHero
         eyebrow="Contact"
         title={contactCopy.title}
         description={contactCopy.intro}
-        tone="teal"
+        compact
       />
 
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <Reveal>
-            <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,0.08)] sm:p-8">
-              <h2 className="display-title text-2xl text-navy">Direct contact</h2>
-              <ul className="mt-6 space-y-5 text-[var(--text)]">
-                <li>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
-                    Location
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
+          <div className="space-y-8">
+            <Reveal>
+              <VisualPanel
+                label="Direct"
+                title="We’re ready to help."
+                className="min-h-[200px]"
+              />
+            </Reveal>
+            <Stagger className="space-y-5" stagger={0.06}>
+              {facts.map((fact) => (
+                <div key={fact.label} className="border-t border-white/[0.06] pt-4">
+                  <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.16em] text-muted">
+                    {fact.label}
                   </p>
-                  <p className="mt-2 text-lg tracking-tight">📍 Greater Manchester, United Kingdom</p>
-                </li>
-                <li>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
-                    Email
-                  </p>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="mt-2 inline-block text-lg font-medium tracking-tight text-navy hover:text-teal"
-                  >
-                    📧 {site.email}
-                  </a>
-                </li>
-                <li>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
-                    Phone
-                  </p>
-                  <a
-                    href={site.phoneHref}
-                    className="mt-2 inline-block text-lg font-medium tracking-tight text-navy hover:text-teal"
-                  >
-                    📞 {site.phone}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </Reveal>
-
+                  {fact.href ? (
+                    <a
+                      href={fact.href}
+                      className="mt-2 inline-block text-lg font-medium text-ink-text underline decoration-green/40 underline-offset-4 hover:decoration-green-bright"
+                    >
+                      {fact.value}
+                    </a>
+                  ) : (
+                    <p className="mt-2 text-lg font-medium text-ink-text">{fact.value}</p>
+                  )}
+                </div>
+              ))}
+            </Stagger>
+            <Button href="/services" variant="ghost">
+              Browse services →
+            </Button>
+          </div>
           <Reveal delay={0.08}>
             <Suspense fallback={<FormFallback />}>
               <ContactForm />
