@@ -1,22 +1,26 @@
 # Even Better Services
 
-Simple UK services website for [evenbetterservices.uk](https://evenbetterservices.uk).
+Marketing site for [evenbetterservices.uk](https://evenbetterservices.uk), built to the official brand package (Deep Navy / Soft Teal / white, nine services).
 
 ## Stack
 
-- Next.js App Router
+- Next.js (App Router)
+- TypeScript
 - Tailwind CSS
-- Deployed on Vercel (`evenbetteraisolutionsteam`)
+- Inter (next/font)
 
-## Local
+## Develop
 
 ```bash
 npm install
-npm run dev
+npm run dev -- -H 127.0.0.1 -p 3000
 ```
 
-## Deploy
+## Brand assets
 
-```bash
-vercel --prod --scope evenbetteraisolutionsteam
-```
+Logo variants in `/public`:
+
+- `logo-horizontal.svg|png|jpg`
+- `logo-icon.svg|png|jpg`
+- `logo-mono.svg|png|jpg`
+- `favicon.svg|png`
