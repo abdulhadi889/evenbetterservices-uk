@@ -91,7 +91,7 @@ export default async function ServiceDetailPage({
             </p>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-panel p-6 sm:p-7">
+            <div className="relative overflow-hidden rounded-2xl border border-line bg-panel p-6 sm:p-7">
               <div
                 aria-hidden
                 className="absolute left-0 top-0 h-full w-1"
@@ -104,7 +104,7 @@ export default async function ServiceDetailPage({
                 {service.outcomes.map((item) => (
                   <li
                     key={item}
-                    className="border-b border-white/[0.06] pb-3 text-sm font-light text-ink-text/85 last:border-0 last:pb-0"
+                    className="border-b border-line pb-3 text-sm font-light text-ink-text/85 last:border-0 last:pb-0"
                   >
                     {item}
                   </li>
@@ -150,7 +150,7 @@ export default async function ServiceDetailPage({
               {phases.map((phase) => (
                 <article
                   key={phase.n}
-                  className="rounded-2xl border border-white/[0.06] bg-panel p-5 transition hover:border-green/30"
+                  className="rounded-2xl border border-line bg-panel p-5 transition hover:border-green/30"
                 >
                   <p className="font-[family-name:var(--font-mono)] text-sm font-medium text-metal">
                     {phase.n}
@@ -176,7 +176,7 @@ export default async function ServiceDetailPage({
               <ServiceNavLink
                 key={item.slug}
                 service={item}
-                className="group flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-panel p-4 transition hover:border-green/30"
+                className="group flex items-center gap-3 rounded-2xl border border-line bg-panel p-4 transition hover:border-green/30"
               >
                 <ServiceLogo slug={item.slug} accent={item.accent} size="sm" />
                 <span>

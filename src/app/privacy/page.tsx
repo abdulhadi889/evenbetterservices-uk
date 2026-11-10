@@ -41,7 +41,7 @@ export default function PrivacyPage() {
         <Stagger className="space-y-8" stagger={0.06}>
           {sections.map((section, i) => (
             <Reveal key={section.title} delay={i * 0.04}>
-              <article className="border-t border-white/[0.06] pt-7">
+              <article className="border-t border-line pt-7">
                 <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.18em] text-metal">
                   {String(i + 1).padStart(2, "0")}
                 </p>

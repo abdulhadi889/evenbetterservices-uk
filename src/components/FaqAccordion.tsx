@@ -12,7 +12,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
       {items.map((faq, index) => {
         const isOpen = open === index;
         return (
-          <div key={faq.question} className="border-t border-white/[0.06] first:border-0">
+          <div key={faq.question} className="border-t border-line first:border-0">
             <button
               type="button"
               aria-expanded={isOpen}

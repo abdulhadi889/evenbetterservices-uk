@@ -31,7 +31,7 @@ export const nav = [
 export const homeIntro = {
   title: "Welcome to Even Better Services",
   paragraphs: [
-    "Welcome to Even Better Services — your trusted multi-service provider based in the North West of England, supporting families, individuals and businesses across the United Kingdom.",
+    "Your trusted multi-service provider based in the North West of England, supporting families, individuals and businesses across the United Kingdom.",
     "From accredited training and quality care advice to business growth, family holidays, staffing support and better everyday utilities, we bring all your essential solutions together in one place.",
     "Click any box below to find out more about how we can help you.",
   ],

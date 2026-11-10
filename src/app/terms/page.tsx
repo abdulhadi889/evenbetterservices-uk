@@ -40,7 +40,7 @@ export default function TermsPage() {
         <div className="space-y-8">
           {clauses.map((clause, i) => (
             <Reveal key={clause.title} delay={i * 0.05}>
-              <article className="border-t border-white/[0.06] pt-7">
+              <article className="border-t border-line pt-7">
                 <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.18em] text-metal">
                   {String(i + 1).padStart(2, "0")}
                 </p>

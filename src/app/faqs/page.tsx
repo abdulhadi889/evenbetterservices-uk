@@ -28,7 +28,7 @@ export default function FaqsPage() {
 
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <Reveal>
-          <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-elevated px-5 sm:px-7">
+          <div className="overflow-hidden rounded-2xl border border-line bg-ink-elevated px-5 sm:px-7">
             <FaqAccordion items={faqs} />
           </div>
         </Reveal>

@@ -5,11 +5,11 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
   primary:
-    "rounded-full bg-green px-6 py-3 text-sm font-semibold tracking-wide text-ink transition hover:bg-green-bright",
+    "btn-brand inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold transition disabled:cursor-wait disabled:opacity-70",
   secondary:
-    "rounded-full border border-green/35 bg-white/[0.02] px-6 py-3 text-sm font-semibold tracking-wide text-ink-text transition hover:border-green/60 hover:bg-white/[0.05]",
+    "inline-flex items-center justify-center rounded-lg border border-[#0A2540] bg-white px-6 py-3 text-sm font-semibold text-[#0A2540] transition hover:border-[#26C6C6] hover:text-[#20B2AA]",
   ghost:
-    "inline-flex items-center gap-1.5 text-sm font-semibold tracking-wide text-green-bright transition hover:text-metal-soft",
+    "inline-flex items-center gap-1.5 text-sm font-semibold text-[#20B2AA] transition hover:text-[#0A2540]",
 };
 
 function isExternalHref(href: string) {
@@ -36,12 +36,7 @@ export function Button({
 
   if (openExternal) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={classes}
-      >
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
         {children}
       </a>
     );

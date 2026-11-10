@@ -82,7 +82,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/[0.06] bg-ink-elevated">
+      <section className="border-y border-line bg-ink-elevated">
         <div className="mx-auto max-w-6xl px-5 dense-section sm:px-8">
           <Reveal>
             <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
@@ -96,7 +96,7 @@ export default function AboutPage() {
             {values.map((item) => (
               <article
                 key={item.n}
-                className="rounded-2xl border border-white/[0.06] bg-panel p-6 transition hover:border-green/35"
+                className="rounded-2xl border border-line bg-panel p-6 transition hover:border-green/35"
               >
                 <p className="font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.16em] text-metal">
                   {item.n}

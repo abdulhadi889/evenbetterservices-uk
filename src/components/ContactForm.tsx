@@ -7,7 +7,7 @@ import { submitContact } from "@/app/actions/contact";
 import { serviceInterestOptions } from "@/content/services";
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-white/[0.08] bg-ink-elevated px-4 py-3.5 text-ink-text outline-none transition placeholder:text-muted/60 focus:border-green focus:bg-panel";
+  "mt-2 w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[#333333] outline-none transition placeholder:text-[#333333]/50 focus:border-[#20B2AA]";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -36,7 +36,7 @@ export function ContactForm() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl border border-green/30 bg-panel p-7 sm:p-10"
+        className="relative overflow-hidden rounded-2xl border border-[#20B2AA]/40 bg-white p-7 shadow-[0_10px_28px_rgba(0,0,0,0.08)] sm:p-10"
       >
         <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
           Confirmed
@@ -58,7 +58,7 @@ export function ContactForm() {
   return (
     <form
       action={onSubmit}
-      className="relative space-y-5 rounded-2xl border border-white/[0.07] bg-panel p-6 sm:p-9"
+      className="relative space-y-5 rounded-2xl border border-line bg-white p-6 shadow-[0_10px_28px_rgba(0,0,0,0.08)] sm:p-9"
     >
       <div
         aria-hidden
@@ -128,7 +128,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-green px-6 py-3.5 text-sm font-semibold tracking-wide text-ink transition hover:bg-green-bright disabled:cursor-wait disabled:opacity-70"
+        className="btn-brand w-full rounded-lg px-6 py-3.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? "Sending…" : "Send Message"}
       </button>

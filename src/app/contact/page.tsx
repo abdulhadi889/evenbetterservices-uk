@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 function FormFallback() {
   return (
-    <div className="rounded-2xl border border-white/[0.07] bg-panel p-6 sm:p-8">
+    <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
       <p className="text-sm text-muted">Loading form…</p>
     </div>
   );
@@ -49,7 +49,7 @@ export default function ContactPage() {
             </Reveal>
             <Stagger className="space-y-5" stagger={0.06}>
               {facts.map((fact) => (
-                <div key={fact.label} className="border-t border-white/[0.06] pt-4">
+                <div key={fact.label} className="border-t border-line pt-4">
                   <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.16em] text-muted">
                     {fact.label}
                   </p>

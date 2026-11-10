@@ -118,7 +118,7 @@ export function ServiceLogo({
   const icon = size === "lg" ? "h-6 w-6" : size === "sm" ? "h-4 w-4" : "h-5 w-5";
   return (
     <span
-      className={`icon-plate inline-flex ${box} shrink-0 items-center justify-center rounded-xl border border-white/[0.08]`}
+      className={`icon-plate inline-flex ${box} shrink-0 items-center justify-center rounded-xl border border-line`}
       style={{ color: accent }}
       aria-hidden
     >

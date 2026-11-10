@@ -31,7 +31,7 @@ export default function BlogPage() {
           <Reveal>
             <Link
               href={`/blog/${featured.slug}`}
-              className="group grid overflow-hidden rounded-2xl border border-white/[0.07] bg-panel transition hover:border-green/30 lg:grid-cols-[1.1fr_0.9fr]"
+              className="group grid overflow-hidden rounded-2xl border border-line bg-panel transition hover:border-green/30 lg:grid-cols-[1.1fr_0.9fr]"
             >
               <VisualPanel
                 label="Featured"
@@ -56,12 +56,12 @@ export default function BlogPage() {
           </Reveal>
         ) : null}
 
-        <div className="mt-6 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.07]">
+        <div className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line">
           {rest.map((post, index) => (
             <Reveal key={post.slug} delay={(index % 4) * 0.04} y={24}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group grid gap-2 px-5 py-6 transition hover:bg-panel sm:grid-cols-[8rem_1fr_auto] sm:items-center sm:gap-8 sm:px-6"
+                className="group grid gap-2 px-5 py-6 transition hover:bg-[#f4f8f8] sm:grid-cols-[8rem_1fr_auto] sm:items-center sm:gap-8 sm:px-6"
               >
                 <time
                   dateTime={post.date}

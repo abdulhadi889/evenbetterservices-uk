@@ -86,7 +86,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             </Reveal>
 
             <Reveal>
-              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-8">
+              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
                 <Button href="/blog" variant="ghost">
                   ← Back to Blogs
                 </Button>
@@ -106,7 +106,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 <Link
                   key={item.slug}
                   href={`/blog/${item.slug}`}
-                  className="rounded-2xl border border-white/[0.06] bg-panel p-5 transition hover:border-green/30"
+                  className="rounded-2xl border border-line bg-panel p-5 transition hover:border-green/30"
                 >
                   <h3 className="font-[family-name:var(--font-display)] text-xl text-ink-text">
                     {item.title}
