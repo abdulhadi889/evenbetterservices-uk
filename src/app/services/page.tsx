@@ -13,34 +13,29 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="bg-white">
+    <>
       <PageHero
         eyebrow="Services"
-        title="Nine services. One trusted brand."
-        description="Click any box to find out more about how we can help you."
-        compact
+        title="Nine services. One trusted team."
+        description="Choose the job you need done. Each page explains who it is for, what you can expect, and how to ask for a written quote."
       >
         <div className="flex flex-wrap gap-3">
           <Button href="/contact">Get in touch</Button>
-          <Button href="/about" variant="secondary">
-            About us
+          <Button href="/pricing" variant="ghost">
+            How fees work
           </Button>
         </div>
       </PageHero>
-
-      <section className="border-t border-line bg-[#f7fbfb]">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-          <ServiceGrid services={services} />
-        </div>
+      <section className="shell py-14 sm:py-16">
+        <ServiceGrid services={services} />
       </section>
-
       <CtaBand
-        title="Get In Touch"
-        description="Have a question or want to know more? We’d love to hear from you."
-        primaryLabel="Send Message"
-        secondaryHref="/about"
-        secondaryLabel="About us"
+        title="Not sure which service fits?"
+        description="Describe the outcome. We will point you to the right conversation."
+        primaryLabel="Send a message"
+        secondaryHref="/faqs"
+        secondaryLabel="Read FAQs"
       />
-    </div>
+    </>
   );
 }

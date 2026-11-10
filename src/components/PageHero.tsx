@@ -1,7 +1,4 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { TextReveal } from "@/components/TextReveal";
 
 type Props = {
   eyebrow?: string;
@@ -12,62 +9,23 @@ type Props = {
   compact?: boolean;
 };
 
-export function PageHero({
-  eyebrow,
-  title,
-  description,
-  children,
-  compact = false,
-}: Props) {
+export function PageHero({ eyebrow, title, description, children, accent }: Props) {
   return (
-    <section
-      className={`relative isolate overflow-hidden bg-white text-[#0A2540] ${
-        compact ? "pt-28" : "pt-28"
-      }`}
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 50% 80% at 100% 0%, rgba(32,178,170,0.16), transparent 55%)",
-        }}
-      />
-      <div
-        className={`relative mx-auto flex max-w-6xl flex-col px-5 sm:px-8 ${
-          compact ? "pb-12 pt-6 sm:pb-14" : "pb-16 pt-8 sm:pb-20"
-        }`}
-      >
-        {eyebrow ? (
-          <TextReveal
-            as="p"
-            delay={0.05}
-            className="text-xs font-semibold uppercase tracking-[0.18em] text-[#20B2AA]"
-          >
-            {eyebrow}
-          </TextReveal>
+    <section className="hero-mesh border-b border-line">
+      <div className="shell pb-12 pt-10 sm:pb-16 sm:pt-14">
+        {accent ? (
+          <span
+            aria-hidden
+            className="mb-5 block h-1.5 w-16 rounded-full"
+            style={{ background: accent }}
+          />
         ) : null}
-        <TextReveal
-          as="h1"
-          delay={0.12}
-          className="mt-3 max-w-4xl text-4xl font-bold leading-tight tracking-tight text-[#0A2540] sm:text-5xl"
-        >
-          {title}
-        </TextReveal>
+        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+        <h1 className="display mt-3 max-w-4xl text-4xl text-navy sm:text-6xl">{title}</h1>
         {description ? (
-          <TextReveal
-            as="p"
-            delay={0.22}
-            className="mt-4 max-w-2xl text-base leading-relaxed text-[#333333] sm:text-lg"
-          >
-            {description}
-          </TextReveal>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</p>
         ) : null}
-        {children ? (
-          <TextReveal as="div" delay={0.3} className="mt-8">
-            {children}
-          </TextReveal>
-        ) : null}
+        {children ? <div className="mt-8">{children}</div> : null}
       </div>
     </section>
   );

@@ -38,28 +38,23 @@ export function CtaBand({
   title,
   description,
   primaryHref = "/contact",
-  primaryLabel = "Send Message",
+  primaryLabel = "Get in touch",
   secondaryHref,
   secondaryLabel,
 }: Props) {
   return (
-    <section className="border-y border-line bg-[#f4f8f8]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+    <section className="band-spectrum">
+      <div className="shell flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl">
-          <h2 className="text-3xl font-bold tracking-tight text-[#0A2540]">{title}</h2>
-          {description ? (
-            <p className="mt-2 text-base leading-relaxed text-[#333333]">{description}</p>
-          ) : null}
+          <h2 className="display text-3xl text-white sm:text-4xl">{title}</h2>
+          {description ? <p className="mt-3 text-base leading-relaxed text-white/80">{description}</p> : null}
         </div>
         <div className="flex flex-wrap gap-3">
-          <SmartLink href={primaryHref} className="btn-brand rounded-lg px-6 py-3 text-sm font-semibold">
+          <SmartLink href={primaryHref} className="btn inline-flex bg-white text-navy hover:bg-[#fff1e6]">
             {primaryLabel}
           </SmartLink>
           {secondaryHref && secondaryLabel ? (
-            <SmartLink
-              href={secondaryHref}
-              className="rounded-lg border border-[#0A2540] bg-white px-6 py-3 text-sm font-semibold text-[#0A2540] hover:border-[#26C6C6] hover:text-[#20B2AA]"
-            >
+            <SmartLink href={secondaryHref} className="btn inline-flex border border-white/40 text-white hover:bg-white/10">
               {secondaryLabel}
             </SmartLink>
           ) : null}

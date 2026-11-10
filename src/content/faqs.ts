@@ -7,41 +7,41 @@ export const faqs: Faq[] = [
   {
     question: "Who is Even Better Services for?",
     answer:
-      "Employers and product leaders who need production-ready AI, software, IoT, and embedded delivery — not slide decks. We work with UK organisations and remote-friendly international teams.",
+      "Families, individuals, care providers and growing UK businesses. We bring training, care advice, holidays, staffing, business support, products and utilities together so you are not passed between unrelated companies.",
   },
   {
     question: "Where are you based?",
     answer:
-      "We are based in Greater Manchester, United Kingdom, and deliver nationally and remotely. On-site workshops are available when a programme benefits from them.",
+      "We are based in Greater Manchester and support people across the United Kingdom. Some work is done remotely; visits and local coordination are arranged when the service needs them.",
   },
   {
-    question: "Do you only sell the ten listed services?",
+    question: "Do you publish a price list?",
     answer:
-      "Those ten are our core offers. Many engagements combine several — for example Edge AI plus firmware, or AI agents plus web apps. Tell us the outcome; we shape the scope.",
+      "No. There is no single public rate card, and we do not charge from an equipment or vehicle fee table. Training course prices are published by Even Better Training. Everything else is quoted in writing for the actual brief before paid work begins.",
   },
   {
-    question: "How do projects usually start?",
+    question: "How does a new enquiry start?",
     answer:
-      "A short discovery call, then a written proposal with scope, milestones, and commercial model (fixed, phased, or retainer). Typical kick-off is within five working days of agreement.",
+      "Send the form, email info@evenbetterservices.uk, or call 07719 418000. Tell us which service you need. We reply within one working day with the next step, or a couple of questions if the brief needs them.",
   },
   {
-    question: "Can you work with our existing stack?",
+    question: "Is Even Better Training the same company?",
     answer:
-      "Yes. We integrate with common cloud providers, Shopify, data warehouses, device platforms, and internal APIs. Greenfield builds are available when starting clean is the better path.",
+      "Even Better Training (evenbettertraining.co.uk) is our sister brand for CPD-accredited courses. Even Better Services is the wider brand for care, travel, staffing, business support, products and utilities. Training enquiries can start here and continue on the training site.",
   },
   {
-    question: "How do you handle data security and IP?",
+    question: "Can you help an existing care service, not only a new one?",
     answer:
-      "We use least-privilege access, documented environments, and clear IP assignment in contracts. For regulated contexts we align to your policies and can sign NDAs before detailed discovery.",
+      "Yes. Care home and supported accommodation advice covers registration, compliance updates and day-to-day practice for providers who are already operating, as well as people setting up.",
   },
   {
     question: "What does the contact form do with my details?",
     answer:
-      "Submissions are processed on our server, logged for follow-up, and emailed to our team when email delivery is configured. We use your details only to respond to your enquiry. See our Privacy page for more.",
+      "We use your name, contact details and message only to reply to the enquiry. Submissions are stored for follow-up and emailed to the team when email delivery is configured. We do not sell personal data. See the Privacy page for more.",
   },
   {
-    question: "Are you related to Positive Futures Training?",
+    question: "Do I have to buy more than one service?",
     answer:
-      "Positive Futures Training (evenbettertraining.co.uk) is a sister brand focused on CPD and e-learning. Even Better Services is the technology and delivery arm for employers.",
+      "No. Use one service or several. A care provider might want compliance advice and staffing. A family might only want holiday planning. The quote matches what you actually ask for.",
   },
 ];

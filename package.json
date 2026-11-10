@@ -11,7 +11,6 @@
   "dependencies": {
     "framer-motion": "^14.11.1",
     "gsap": "^3.15.1",
-    "magic-string": "^0.30.17",
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",

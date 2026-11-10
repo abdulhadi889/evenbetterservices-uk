@@ -3,9 +3,6 @@ import { Suspense } from "react";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
-import { Stagger } from "@/components/Stagger";
-import { VisualPanel } from "@/components/VisualPanel";
 import { contactCopy, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -13,70 +10,43 @@ export const metadata: Metadata = {
   description: `Get in touch with Even Better Services. Email ${site.email} or call ${site.phone}.`,
 };
 
-function FormFallback() {
-  return (
-    <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
-      <p className="text-sm text-muted">Loading form…</p>
-    </div>
-  );
-}
-
 const facts = [
-  { label: "Location", value: "Greater Manchester, United Kingdom" },
+  { label: "Location", value: site.location },
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
   { label: "Phone", value: site.phone, href: site.phoneHref },
+  { label: "Reply", value: "Within one working day" },
 ];
 
 export default function ContactPage() {
   return (
-    <div className="bg-ink">
-      <PageHero
-        eyebrow="Contact"
-        title={contactCopy.title}
-        description={contactCopy.intro}
-        compact
-      />
-
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
-          <div className="space-y-8">
-            <Reveal>
-              <VisualPanel
-                label="Direct"
-                title="We’re ready to help."
-                className="min-h-[200px]"
-              />
-            </Reveal>
-            <Stagger className="space-y-5" stagger={0.06}>
-              {facts.map((fact) => (
-                <div key={fact.label} className="border-t border-line pt-4">
-                  <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.16em] text-muted">
-                    {fact.label}
-                  </p>
-                  {fact.href ? (
-                    <a
-                      href={fact.href}
-                      className="mt-2 inline-block text-lg font-medium text-ink-text underline decoration-green/40 underline-offset-4 hover:decoration-green-bright"
-                    >
-                      {fact.value}
-                    </a>
-                  ) : (
-                    <p className="mt-2 text-lg font-medium text-ink-text">{fact.value}</p>
-                  )}
-                </div>
-              ))}
-            </Stagger>
+    <>
+      <PageHero eyebrow="Contact" title={contactCopy.title} description={contactCopy.intro} />
+      <section className="shell grid gap-10 py-14 lg:grid-cols-[0.85fr_1.15fr] lg:py-16">
+        <div>
+          <ul className="space-y-5">
+            {facts.map((fact) => (
+              <li key={fact.label} className="border-t border-line pt-4">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">{fact.label}</p>
+                {fact.href ? (
+                  <a className="mt-1 inline-block text-lg font-semibold text-navy underline decoration-[#14b8a6] underline-offset-4" href={fact.href}>
+                    {fact.value}
+                  </a>
+                ) : (
+                  <p className="mt-1 text-lg font-semibold text-navy">{fact.value}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8">
             <Button href="/services" variant="ghost">
-              Browse services →
+              Browse services
             </Button>
           </div>
-          <Reveal delay={0.08}>
-            <Suspense fallback={<FormFallback />}>
-              <ContactForm />
-            </Suspense>
-          </Reveal>
         </div>
+        <Suspense fallback={<div className="panel p-8 text-sm text-muted">Loading form…</div>}>
+          <ContactForm />
+        </Suspense>
       </section>
-    </div>
+    </>
   );
 }

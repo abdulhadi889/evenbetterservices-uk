@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { services } from "@/content/services";
+import { PageHero } from "@/components/PageHero";
+import { posts } from "@/content/blog";
+import { getServiceHref, isExternalService, services } from "@/content/services";
 import { nav } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -9,48 +11,66 @@ export const metadata: Metadata = {
 };
 
 const extra = [
-  { href: "/faqs", label: "FAQs" },
-  { href: "/blog", label: "Blog" },
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms & Conditions" },
+  { href: "/", label: "Home" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ];
 
 export default function SitemapPage() {
   return (
-    <div className="bg-white">
-      <section className="mx-auto max-w-3xl px-5 pb-20 pt-32 sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#20B2AA]">Sitemap</p>
-        <h1 className="mt-3 text-4xl font-bold text-[#0A2540]">Find a page</h1>
-        <ul className="mt-8 space-y-3 text-base">
-          {nav.map((item) => (
-            <li key={item.href}>
-              <Link className="font-semibold text-[#0A2540] hover:text-[#20B2AA]" href={item.href}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-          {extra.map((item) => (
-            <li key={item.href}>
-              <Link className="font-semibold text-[#0A2540] hover:text-[#20B2AA]" href={item.href}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <h2 className="mt-12 text-2xl font-bold text-[#0A2540]">Services</h2>
-        <ul className="mt-4 space-y-3">
-          {services.map((service) => (
-            <li key={service.slug}>
-              <Link
-                className="font-semibold text-[#0A2540] hover:text-[#20B2AA]"
-                href={`/services/${service.slug}`}
-              >
-                {service.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <>
+      <PageHero eyebrow="Sitemap" title="Find a page." description="Every main page on this site, plus each service and journal note." />
+      <section className="shell grid gap-10 py-14 md:grid-cols-3">
+        <div>
+          <h2 className="display text-2xl text-navy">Pages</h2>
+          <ul className="mt-4 space-y-2">
+            {extra.map((item) => (
+              <li key={item.href}>
+                <Link className="font-semibold text-navy hover:text-teal" href={item.href}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link className="font-semibold text-navy hover:text-teal" href={item.href}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="display text-2xl text-navy">Services</h2>
+          <ul className="mt-4 space-y-2">
+            {services.map((service) => (
+              <li key={service.slug}>
+                {isExternalService(service) ? (
+                  <a className="font-semibold text-navy hover:text-teal" href={getServiceHref(service)} target="_blank" rel="noopener noreferrer">
+                    {service.name}
+                  </a>
+                ) : (
+                  <Link className="font-semibold text-navy hover:text-teal" href={`/services/${service.slug}`}>
+                    {service.name}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="display text-2xl text-navy">Journal</h2>
+          <ul className="mt-4 space-y-2">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <Link className="font-semibold text-navy hover:text-teal" href={`/blog/${post.slug}`}>
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
-    </div>
+    </>
   );
 }

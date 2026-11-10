@@ -118,8 +118,8 @@ export function ServiceLogo({
   const icon = size === "lg" ? "h-6 w-6" : size === "sm" ? "h-4 w-4" : "h-5 w-5";
   return (
     <span
-      className={`icon-plate inline-flex ${box} shrink-0 items-center justify-center rounded-xl border border-line`}
-      style={{ color: accent }}
+      className={`inline-flex ${box} shrink-0 items-center justify-center rounded-xl border border-line bg-white`}
+      style={{ color: accent, boxShadow: `inset 0 0 0 6px ${accent}22` }}
       aria-hidden
     >
       <ServiceIcon slug={slug} className={icon} color="currentColor" />

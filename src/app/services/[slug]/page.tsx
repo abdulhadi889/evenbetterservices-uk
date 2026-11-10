@@ -3,11 +3,8 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
 import { ServiceLogo } from "@/components/ServiceIcon";
 import { ServiceNavLink } from "@/components/ServiceNavLink";
-import { Stagger } from "@/components/Stagger";
-import { VisualPanel } from "@/components/VisualPanel";
 import {
   getService,
   isExternalService,
@@ -35,9 +32,9 @@ export async function generateMetadata({
 }
 
 const phases = [
-  { n: "01", title: "Listen", copy: "Understand your goals and constraints." },
-  { n: "02", title: "Guide", copy: "Clear options with practical next steps." },
-  { n: "03", title: "Support", copy: "Stay with you through delivery." },
+  { n: "01", title: "Listen", copy: "We learn the outcome, the constraints, and who else is involved." },
+  { n: "02", title: "Quote", copy: "You receive a written scope, timeline and fee before any paid work." },
+  { n: "03", title: "Deliver", copy: "We stay with the work and keep the next step obvious." },
 ];
 
 export default async function ServiceDetailPage({
@@ -47,174 +44,115 @@ export default async function ServiceDetailPage({
   const service = getService(slug);
   if (!service) notFound();
 
-  const related = services.filter((s) => s.slug !== service.slug).slice(0, 3);
-  const index = services.findIndex((s) => s.slug === service.slug);
+  const related = services.filter((item) => item.slug !== service.slug).slice(0, 3);
+  const index = services.findIndex((item) => item.slug === service.slug);
+  const external = isExternalService(service);
 
   return (
-    <div className="bg-ink">
-      <PageHero
-        eyebrow="Our Services"
-        title={service.name}
-        description={service.short}
-        accent={service.accent}
-        compact
-      >
+    <>
+      <PageHero eyebrow="Service" title={service.name} description={service.short} accent={service.accent}>
         <div className="flex flex-wrap items-center gap-4">
-          {isExternalService(service) ? (
+          {external ? (
             <Button href={TRAINING_SITE_URL} external>
-              Visit Even Better Training ↗
+              Visit Even Better Training
             </Button>
           ) : (
-            <Button href={`/contact?service=${encodeURIComponent(service.name)}`}>
-              Request this service
-            </Button>
+            <Button href={`/contact?service=${encodeURIComponent(service.name)}`}>Request this service</Button>
           )}
-          <span className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs tracking-[0.18em] text-muted">
+          <Button href="/pricing" variant="ghost">
+            How fees work
+          </Button>
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-muted">
             <ServiceLogo slug={service.slug} accent={service.accent} size="sm" />
             {String(index + 1).padStart(2, "0")} / 09
           </span>
         </div>
       </PageHero>
 
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-          <Reveal>
-            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
-              Overview
-            </p>
-            <p className="mt-4 text-lg font-light leading-relaxed text-ink-text/90 sm:text-xl">
-              {service.summary}
-            </p>
-            <p className="mt-5 text-sm text-muted">
-              <span className="font-medium text-ink-text">Ideal for:</span>{" "}
-              {service.idealFor}
-            </p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <div className="relative overflow-hidden rounded-2xl border border-line bg-panel p-6 sm:p-7">
-              <div
-                aria-hidden
-                className="absolute left-0 top-0 h-full w-1"
-                style={{ background: service.accent }}
-              />
-              <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                Outcomes
-              </p>
-              <ul className="mt-4 space-y-3">
-                {service.outcomes.map((item) => (
-                  <li
-                    key={item}
-                    className="border-b border-line pb-3 text-sm font-light text-ink-text/85 last:border-0 last:pb-0"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex flex-wrap gap-3">
-                {isExternalService(service) ? (
-                  <Button href={TRAINING_SITE_URL} external variant="primary">
-                    Open evenbettertraining.co.uk ↗
-                  </Button>
-                ) : (
-                  <Button
-                    href={`/contact?service=${encodeURIComponent(service.name)}`}
-                    variant="primary"
-                  >
-                    Enquire
-                  </Button>
-                )}
-                <Button href="/services" variant="ghost">
-                  All services →
-                </Button>
-              </div>
-            </div>
-          </Reveal>
+      <section className="shell grid gap-10 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">
+        <div>
+          <p className="eyebrow">Overview</p>
+          <p className="mt-4 text-lg leading-relaxed text-ink sm:text-xl">{service.summary}</p>
+          <p className="mt-5 text-sm text-muted">
+            <span className="font-bold text-navy">Ideal for:</span> {service.idealFor}
+          </p>
         </div>
-
-        <div className="mt-16 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch">
-          <VisualPanel
-            label="Delivery"
-            title="Brief to handover."
-            className="min-h-[220px]"
-          />
-          <div>
-            <Reveal>
-              <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
-                Process
-              </p>
-              <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl tracking-tight text-ink-text">
-                How we deliver.
-              </h2>
-            </Reveal>
-            <Stagger className="mt-6 grid gap-3 sm:grid-cols-3" stagger={0.08}>
-              {phases.map((phase) => (
-                <article
-                  key={phase.n}
-                  className="rounded-2xl border border-line bg-panel p-5 transition hover:border-green/30"
-                >
-                  <p className="font-[family-name:var(--font-mono)] text-sm font-medium text-metal">
-                    {phase.n}
-                  </p>
-                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl text-ink-text">
-                    {phase.title}
-                  </h3>
-                  <p className="mt-1 text-sm font-light text-muted">{phase.copy}</p>
-                </article>
-              ))}
-            </Stagger>
-          </div>
-        </div>
-
-        <div className="mt-16">
-          <Reveal>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl tracking-tight text-ink-text sm:text-3xl">
-              Related
-            </h2>
-          </Reveal>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {related.map((item) => (
-              <ServiceNavLink
-                key={item.slug}
-                service={item}
-                className="group flex items-center gap-3 rounded-2xl border border-line bg-panel p-4 transition hover:border-green/30"
-              >
-                <ServiceLogo slug={item.slug} accent={item.accent} size="sm" />
-                <span>
-                  <span className="block font-[family-name:var(--font-display)] text-lg text-ink-text group-hover:text-green-bright">
-                    {item.name}
-                  </span>
-                  <span className="mt-0.5 block line-clamp-1 text-xs font-light text-muted">
-                    {isExternalService(item)
-                      ? "Opens evenbettertraining.co.uk"
-                      : item.short}
-                  </span>
-                </span>
-              </ServiceNavLink>
+        <aside className="panel relative overflow-hidden p-6 sm:p-7">
+          <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: service.accent }} />
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">What you can expect</p>
+          <ul className="mt-4 space-y-3">
+            {service.outcomes.map((item) => (
+              <li key={item} className="border-b border-line pb-3 text-sm text-ink last:border-0 last:pb-0">
+                {item}
+              </li>
             ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {external ? (
+              <Button href={TRAINING_SITE_URL} external>
+                Open training site
+              </Button>
+            ) : (
+              <Button href={`/contact?service=${encodeURIComponent(service.name)}`}>Enquire</Button>
+            )}
+            <Button href="/services" variant="ghost">
+              All services
+            </Button>
           </div>
+        </aside>
+      </section>
+
+      <section className="border-y border-line bg-white/60">
+        <div className="shell py-14">
+          <p className="eyebrow">Process</p>
+          <h2 className="display mt-3 text-4xl text-navy">How an engagement runs.</h2>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+            {phases.map((phase) => (
+              <li key={phase.n} className="rounded-3xl border border-line bg-white p-5">
+                <p className="text-sm font-bold" style={{ color: service.accent }}>
+                  {phase.n}
+                </p>
+                <h3 className="display mt-2 text-2xl text-navy">{phase.title}</h3>
+                <p className="mt-2 text-sm text-muted">{phase.copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="shell py-14">
+        <h2 className="display text-3xl text-navy">Related services</h2>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          {related.map((item) => (
+            <ServiceNavLink
+              key={item.slug}
+              service={item}
+              className="flex items-center gap-3 rounded-3xl border border-line bg-white p-4 transition hover:border-teal"
+            >
+              <ServiceLogo slug={item.slug} accent={item.accent} size="sm" />
+              <span>
+                <span className="block font-bold text-navy">{item.name}</span>
+                <span className="mt-0.5 block line-clamp-2 text-xs text-muted">
+                  {isExternalService(item) ? "Opens evenbettertraining.co.uk" : item.short}
+                </span>
+              </span>
+            </ServiceNavLink>
+          ))}
         </div>
       </section>
 
       <CtaBand
-        title={
-          isExternalService(service)
-            ? "Continue on Even Better Training."
-            : `Discuss ${service.name}.`
-        }
+        title={external ? "Continue on Even Better Training." : `Discuss ${service.name}.`}
         description={
-          isExternalService(service)
-            ? "Training courses live at evenbettertraining.co.uk."
-            : "Reply within one working day."
+          external
+            ? "Course details and course fees are published on evenbettertraining.co.uk."
+            : "We reply within one working day with a clear next step."
         }
-        primaryHref={
-          isExternalService(service)
-            ? TRAINING_SITE_URL
-            : `/contact?service=${encodeURIComponent(service.name)}`
-        }
-        primaryLabel={isExternalService(service) ? "Visit training site ↗" : "Request"}
+        primaryHref={external ? TRAINING_SITE_URL : `/contact?service=${encodeURIComponent(service.name)}`}
+        primaryLabel={external ? "Visit training site" : "Request a quote"}
         secondaryHref="/services"
-        secondaryLabel="Catalogue"
+        secondaryLabel="All services"
       />
-    </div>
+    </>
   );
 }

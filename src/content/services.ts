@@ -34,7 +34,7 @@ export const services: Service[] = [
       "Trauma-informed practice sessions",
     ],
     idealFor: "Individuals, carers and UK businesses",
-    accent: "#2ec4b6",
+    accent: "#0e7c74",
     externalHref: TRAINING_SITE_URL,
   },
   {
@@ -49,7 +49,7 @@ export const services: Service[] = [
       "Clear long-term growth roadmaps",
     ],
     idealFor: "Start-ups and growing UK companies",
-    accent: "#38bdf8",
+    accent: "#e24b2c",
   },
   {
     slug: "holidays",
@@ -63,7 +63,7 @@ export const services: Service[] = [
       "Safety, comfort and trusted local guides",
     ],
     idealFor: "Families seeking halal-friendly travel",
-    accent: "#5eead4",
+    accent: "#e39b12",
   },
   {
     slug: "care-homes",
@@ -77,7 +77,7 @@ export const services: Service[] = [
       "Safe, person-centred care standards",
     ],
     idealFor: "Existing and new care operators",
-    accent: "#22d3ee",
+    accent: "#e23e73",
   },
   {
     slug: "business-products",
@@ -91,7 +91,7 @@ export const services: Service[] = [
       "Sourced for value and reliability",
     ],
     idealFor: "SME operators and office teams",
-    accent: "#67e8f9",
+    accent: "#3b6fe0",
   },
   {
     slug: "business-services",
@@ -105,7 +105,7 @@ export const services: Service[] = [
       "Time freed for core business work",
     ],
     idealFor: "Growing companies needing back-office help",
-    accent: "#2dd4bf",
+    accent: "#0e8fbf",
   },
   {
     slug: "agency",
@@ -119,7 +119,7 @@ export const services: Service[] = [
       "Temp-to-permanent placements",
     ],
     idealFor: "Care, training and commercial employers",
-    accent: "#60a5fa",
+    accent: "#1f9d62",
   },
   {
     slug: "products",
@@ -133,7 +133,7 @@ export const services: Service[] = [
       "Quality with fair pricing",
     ],
     idealFor: "Households and individual customers",
-    accent: "#34d399",
+    accent: "#e07a1f",
   },
   {
     slug: "utilities",
@@ -147,7 +147,7 @@ export const services: Service[] = [
       "Lower monthly utility costs",
     ],
     idealFor: "Homes and small businesses",
-    accent: "#7dd3fc",
+    accent: "#6d4aff",
   },
 ];
 

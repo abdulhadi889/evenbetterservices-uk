@@ -3,44 +3,38 @@ import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
 import { faqs } from "@/content/faqs";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: `FAQs about working with ${site.name}.`,
+  description: `Frequently asked questions about ${site.name}, services and fees.`,
 };
 
 export default function FaqsPage() {
   return (
-    <div className="bg-ink">
+    <>
       <PageHero
         eyebrow="FAQs"
-        title="Straight answers."
-        description="What buyers ask before they start."
-        compact
+        title="Straight answers before you get in touch."
+        description="Who we help, how fees are set, and what happens after you send a message."
       >
         <Button href="/contact" variant="secondary">
           Still unsure? Contact us
         </Button>
       </PageHero>
-
-      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-        <Reveal>
-          <div className="overflow-hidden rounded-2xl border border-line bg-ink-elevated px-5 sm:px-7">
-            <FaqAccordion items={faqs} />
-          </div>
-        </Reveal>
+      <section className="shell max-w-3xl py-14 sm:py-16">
+        <div className="panel px-5 sm:px-7">
+          <FaqAccordion items={faqs} />
+        </div>
       </section>
-
       <CtaBand
-        title="Still unsure?"
-        description="Send a note."
+        title="Ask us directly."
+        description="A short note is enough to start."
         primaryLabel="Contact"
-        secondaryHref="/services"
-        secondaryLabel="Catalogue"
+        secondaryHref="/pricing"
+        secondaryLabel="Pricing"
       />
-    </div>
+    </>
   );
 }
