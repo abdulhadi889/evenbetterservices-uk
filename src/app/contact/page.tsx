@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { PageIntro } from "@/components/PageIntro";
+import { Reveal } from "@/components/Reveal";
 import { contactCopy, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -19,43 +21,56 @@ function FormFallback() {
 export default function ContactPage() {
   return (
     <div className="bg-white">
-      <section className="border-b border-line bg-[color-mix(in_srgb,var(--teal)_6%,white)]">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal">Contact</p>
-          <h1 className="mt-3 text-4xl font-bold text-navy sm:text-5xl">{contactCopy.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-[var(--text)]">{contactCopy.intro}</p>
-        </div>
-      </section>
+      <PageIntro
+        eyebrow="Contact"
+        title={contactCopy.title}
+        description={contactCopy.intro}
+        tone="teal"
+      />
 
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div className="space-y-6">
-            <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
-              <h2 className="text-xl font-bold text-navy">Direct contact</h2>
-              <ul className="mt-5 space-y-4 text-[var(--text)]">
+          <Reveal>
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,0.08)] sm:p-8">
+              <h2 className="display-title text-2xl text-navy">Direct contact</h2>
+              <ul className="mt-6 space-y-5 text-[var(--text)]">
                 <li>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">Location</p>
-                  <p className="mt-1">📍 Greater Manchester, United Kingdom</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
+                    Location
+                  </p>
+                  <p className="mt-2 text-lg tracking-tight">📍 Greater Manchester, United Kingdom</p>
                 </li>
                 <li>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">Email</p>
-                  <a href={`mailto:${site.email}`} className="mt-1 inline-block font-medium text-navy hover:text-teal">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
+                    Email
+                  </p>
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="mt-2 inline-block text-lg font-medium tracking-tight text-navy hover:text-teal"
+                  >
                     📧 {site.email}
                   </a>
                 </li>
                 <li>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">Phone</p>
-                  <a href={site.phoneHref} className="mt-1 inline-block font-medium text-navy hover:text-teal">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
+                    Phone
+                  </p>
+                  <a
+                    href={site.phoneHref}
+                    className="mt-2 inline-block text-lg font-medium tracking-tight text-navy hover:text-teal"
+                  >
                     📞 {site.phone}
                   </a>
                 </li>
               </ul>
             </div>
-          </div>
+          </Reveal>
 
-          <Suspense fallback={<FormFallback />}>
-            <ContactForm />
-          </Suspense>
+          <Reveal delay={0.08}>
+            <Suspense fallback={<FormFallback />}>
+              <ContactForm />
+            </Suspense>
+          </Reveal>
         </div>
       </section>
     </div>

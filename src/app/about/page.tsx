@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
+import { PageIntro } from "@/components/PageIntro";
+import { Reveal, StaggerReveal } from "@/components/Reveal";
 import { aboutCopy, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -10,42 +12,43 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal">About</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold text-navy sm:text-5xl">
-            {aboutCopy.title}
-          </h1>
-          <div className="mt-6 max-w-3xl space-y-4 text-lg text-[var(--text)]">
-            {aboutCopy.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PageIntro eyebrow="About" title={aboutCopy.title} tone="plain">
+        <StaggerReveal className="mt-7 max-w-3xl space-y-4" stagger={0.1}>
+          {aboutCopy.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="lede text-[var(--text)]">
+              {paragraph}
+            </p>
+          ))}
+        </StaggerReveal>
+      </PageIntro>
 
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid gap-6 sm:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+        <StaggerReveal className="grid gap-6 sm:grid-cols-3" stagger={0.1}>
           {[
             { label: "Based in", value: site.location },
             { label: "Email", value: site.email, href: `mailto:${site.email}` },
             { label: "Phone", value: site.phone, href: site.phoneHref },
           ].map((item) => (
-            <div key={item.label} className="rounded-2xl border border-line p-5 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">{item.label}</p>
+            <div
+              key={item.label}
+              className="rounded-2xl border border-line bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.08),0_0_24px_rgba(32,178,170,0.18)]"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
+                {item.label}
+              </p>
               {item.href ? (
-                <a href={item.href} className="mt-2 block font-semibold text-navy hover:text-teal">
+                <a href={item.href} className="mt-3 block text-lg font-semibold tracking-tight text-navy hover:text-teal">
                   {item.value}
                 </a>
               ) : (
-                <p className="mt-2 font-semibold text-navy">{item.value}</p>
+                <p className="mt-3 text-lg font-semibold tracking-tight text-navy">{item.value}</p>
               )}
             </div>
           ))}
-        </div>
-        <div className="mt-10">
+        </StaggerReveal>
+        <Reveal className="mt-12">
           <Button href="/contact">Get in touch</Button>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

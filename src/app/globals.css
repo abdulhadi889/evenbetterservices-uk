@@ -56,6 +56,29 @@ h4 {
   line-height: 1.2;
 }
 
+.display-title {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  letter-spacing: -0.011em;
+}
+
+@media (min-width: 640px) {
+  .lede {
+    font-size: 1.2rem;
+  }
+}
+
+.cta-panel {
+  box-shadow: 0 24px 60px rgba(10, 37, 64, 0.22);
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -78,17 +101,17 @@ h4 {
   box-shadow: 0 8px 24px var(--card-shadow);
   border: 1px solid rgba(10, 37, 64, 0.05);
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
 }
 
 .service-card:hover,
 .service-card[data-open="true"] {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   box-shadow:
-    0 12px 28px var(--card-shadow),
-    0 0 0 1px color-mix(in srgb, var(--teal) 35%, transparent),
-    0 0 28px color-mix(in srgb, var(--teal) 28%, transparent);
+    0 16px 32px var(--card-shadow),
+    0 0 0 1px color-mix(in srgb, var(--teal) 40%, transparent),
+    0 0 36px color-mix(in srgb, var(--teal) 30%, transparent);
 }
 
 .site-shell {

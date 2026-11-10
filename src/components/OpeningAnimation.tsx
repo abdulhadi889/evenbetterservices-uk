@@ -1,68 +1,103 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const GLOBES = [
-  { size: 220, top: "12%", left: "8%", duration: "9s", delay: "0s", fast: false },
-  { size: 140, top: "22%", left: "68%", duration: "6s", delay: "0.2s", fast: true },
-  { size: 180, top: "58%", left: "18%", duration: "8s", delay: "0.1s", fast: false },
-  { size: 110, top: "64%", left: "72%", duration: "5.5s", delay: "0.35s", fast: true },
-  { size: 160, top: "38%", left: "42%", duration: "7.5s", delay: "0.15s", fast: false },
-  { size: 95, top: "10%", left: "48%", duration: "5s", delay: "0.4s", fast: true },
-  { size: 130, top: "74%", left: "46%", duration: "6.5s", delay: "0.25s", fast: true },
+  { size: 220, top: "12%", left: "8%", duration: 9, fast: false },
+  { size: 140, top: "22%", left: "68%", duration: 6, fast: true },
+  { size: 180, top: "58%", left: "18%", duration: 8, fast: false },
+  { size: 110, top: "64%", left: "72%", duration: 5.5, fast: true },
+  { size: 160, top: "38%", left: "42%", duration: 7.5, fast: false },
+  { size: 95, top: "10%", left: "48%", duration: 5, fast: true },
+  { size: 130, top: "74%", left: "46%", duration: 6.5, fast: true },
 ];
 
 export function OpeningAnimation() {
-  const [phase, setPhase] = useState<"playing" | "fading" | "done">("playing");
-  const [reduced, setReduced] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setReduced(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-
-    if (mq.matches) {
-      setPhase("done");
-      return () => mq.removeEventListener("change", apply);
+    if (prefersReducedMotion()) {
+      setDone(true);
+      window.dispatchEvent(new CustomEvent("ebs:intro-done"));
+      return;
     }
 
-    const fadeTimer = window.setTimeout(() => setPhase("fading"), 3200);
-    const doneTimer = window.setTimeout(() => setPhase("done"), 4200);
+    const root = rootRef.current;
+    if (!root) return;
+
+    const orbs = root.querySelectorAll<HTMLElement>(".globe-orb");
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setDone(true);
+        window.dispatchEvent(new CustomEvent("ebs:intro-done"));
+      },
+    });
+
+    gsap.set(orbs, { opacity: 0, scale: 0.6 });
+    tl.to(orbs, {
+      opacity: 0.7,
+      scale: 1,
+      duration: 0.9,
+      stagger: 0.08,
+      ease: "power2.out",
+    });
+
+    orbs.forEach((orb, i) => {
+      const cfg = GLOBES[i];
+      gsap.to(orb, {
+        rotation: cfg.fast ? -360 : 360,
+        x: cfg.fast ? -18 : 14,
+        y: cfg.fast ? 12 : -16,
+        duration: cfg.duration,
+        ease: "none",
+        repeat: -1,
+        yoyo: true,
+      });
+    });
+
+    tl.to(
+      root,
+      {
+        opacity: 0,
+        duration: 0.85,
+        ease: "power2.inOut",
+      },
+      3.1,
+    );
 
     return () => {
-      mq.removeEventListener("change", apply);
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(doneTimer);
+      tl.kill();
+      gsap.killTweensOf(orbs);
     };
   }, []);
 
-  if (phase === "done" || reduced) {
-    return null;
-  }
+  if (done) return null;
 
   return (
     <div
+      ref={rootRef}
       aria-hidden
-      className={`pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-white transition-opacity duration-700 ${
-        phase === "fading" ? "opacity-0" : "opacity-100"
-      }`}
+      className="pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-white"
     >
       {GLOBES.map((globe, index) => (
         <span
           key={index}
-          className={`globe-orb ${globe.fast ? "fast" : ""}`}
+          className="globe-orb"
           style={{
             width: globe.size,
             height: globe.size,
             top: globe.top,
             left: globe.left,
-            animationDuration: globe.duration,
-            animationDelay: globe.delay,
-            opacity: 0.55 + (index % 3) * 0.1,
+            animation: "none",
           }}
         />
       ))}
+      <p className="absolute inset-x-0 bottom-16 text-center text-xs font-semibold uppercase tracking-[0.24em] text-navy/50">
+        Even Better Services
+      </p>
     </div>
   );
 }
