@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 export type ContactPayload = {
   name: string;
   email: string;
-  organisation?: string;
+  phone?: string;
   service?: string;
   message: string;
 };
@@ -21,7 +21,7 @@ function isValidEmail(email: string) {
 export function parseContactForm(formData: FormData): ContactPayload | { error: string } {
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
-  const organisation = String(formData.get("organisation") ?? "").trim();
+  const phone = String(formData.get("phone") ?? "").trim();
   const service = String(formData.get("service") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
   const honeypot = String(formData.get("company_website") ?? "").trim();
@@ -30,10 +30,10 @@ export function parseContactForm(formData: FormData): ContactPayload | { error: 
     return { error: "Unable to submit right now." };
   }
   if (name.length < 2) {
-    return { error: "Please enter your full name." };
+    return { error: "Please enter your name." };
   }
   if (!isValidEmail(email)) {
-    return { error: "Please enter a valid work email." };
+    return { error: "Please enter a valid email address." };
   }
   if (message.length < 10) {
     return { error: "Please add a short message (at least 10 characters)." };
@@ -42,7 +42,7 @@ export function parseContactForm(formData: FormData): ContactPayload | { error: 
   return {
     name,
     email,
-    organisation: organisation || undefined,
+    phone: phone || undefined,
     service: service || undefined,
     message,
   };
@@ -84,8 +84,8 @@ async function sendEmail(payload: ContactPayload, id: string): Promise<boolean> 
         `Submission ID: ${id}`,
         `Name: ${payload.name}`,
         `Email: ${payload.email}`,
-        `Organisation: ${payload.organisation || "—"}`,
-        `Service: ${payload.service || "—"}`,
+        `Phone: ${payload.phone || "—"}`,
+        `Service Interest: ${payload.service || "—"}`,
         "",
         payload.message,
       ].join("\n"),
@@ -110,7 +110,6 @@ export async function handleContactSubmission(
     await persistSubmission(payload, id);
   } catch (err) {
     console.error("[contact] persist failed", err);
-    // Still continue — logging to console is the fallback store
     console.info("[contact] submission", id, payload);
   }
 

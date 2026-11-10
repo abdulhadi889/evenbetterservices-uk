@@ -1,76 +1,42 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
-import { Stagger } from "@/components/Stagger";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description: `Privacy information for ${site.name}.`,
+  title: "Privacy Policy",
+  description: `Privacy Policy for ${site.name}.`,
 };
-
-const sections = [
-  {
-    title: "What we collect",
-    body: "When you submit the contact form, we collect the details you provide — such as name, email, organisation, service interest, and message — so we can respond to your enquiry.",
-  },
-  {
-    title: "How we use it",
-    body: "Submissions are processed on our servers, stored for follow-up, and may be emailed to our team. We do not sell your personal data.",
-  },
-  {
-    title: "Infrastructure",
-    body: "This site may use essential hosting infrastructure. Access is limited to people who need it to operate the service.",
-  },
-  {
-    title: "Your questions",
-    body: `For privacy questions, email ${site.email}.`,
-  },
-];
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-ink">
-      <PageHero
-        eyebrow="Legal"
-        title="Privacy"
-        description="How we handle information you share."
-        compact
-      />
-      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-        <Stagger className="space-y-8" stagger={0.06}>
-          {sections.map((section, i) => (
-            <Reveal key={section.title} delay={i * 0.04}>
-              <article className="border-t border-white/[0.06] pt-7">
-                <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.18em] text-metal">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-ink-text">
-                  {section.title}
-                </h2>
-                <p className="mt-3 text-base font-light leading-relaxed text-muted">
-                  {section.body.includes(site.email) ? (
-                    <>
-                      For privacy questions, email{" "}
-                      <a
-                        className="font-medium text-metal underline decoration-green/40 underline-offset-4"
-                        href={`mailto:${site.email}`}
-                      >
-                        {site.email}
-                      </a>
-                      .
-                    </>
-                  ) : (
-                    section.body
-                  )}
-                </p>
-              </article>
-            </Reveal>
-          ))}
-        </Stagger>
-        <p className="mt-12 font-[family-name:var(--font-mono)] text-xs text-muted">
-          Last updated: November 2026
-        </p>
+    <div className="bg-white">
+      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-16">
+        <h1 className="text-4xl font-bold text-navy">Privacy Policy</h1>
+        <p className="mt-4 text-sm text-muted">Last updated: 10 November 2026</p>
+        <div className="mt-8 space-y-4 text-[var(--text)]">
+          <p>
+            Even Better Services (“we”, “us”) respects your privacy. This notice explains how we
+            handle information you share through evenbetterservices.uk.
+          </p>
+          <h2 className="pt-2 text-xl font-bold text-navy">Information we collect</h2>
+          <p>
+            When you use our contact form we collect your name, email address, phone number (if
+            provided), service interest, and message. We also receive standard technical data such
+            as browser type via normal website hosting logs.
+          </p>
+          <h2 className="pt-2 text-xl font-bold text-navy">How we use it</h2>
+          <p>
+            We use enquiry details only to respond to your request and improve our services. We do
+            not sell your personal information.
+          </p>
+          <h2 className="pt-2 text-xl font-bold text-navy">Contact</h2>
+          <p>
+            Questions about this policy:{" "}
+            <a className="font-medium text-navy hover:text-teal" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+            .
+          </p>
+        </div>
       </section>
     </div>
   );

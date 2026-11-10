@@ -1,75 +1,45 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Terms",
-  description: `Website terms for ${site.name}.`,
+  title: "Terms & Conditions",
+  description: `Terms & Conditions for ${site.name}.`,
 };
-
-const clauses = [
-  {
-    title: "Informational site",
-    body: `This website provides general information about ${site.name} and our services.`,
-  },
-  {
-    title: "Delivery contracts",
-    body: "Project work is governed by separate written agreements. Nothing on this website forms a contract for delivery on its own.",
-  },
-  {
-    title: "Acceptable use",
-    body: "You may not misuse the site, disrupt our systems, or submit unlawful content through our forms.",
-  },
-  {
-    title: "Contact",
-    body: `Questions about these terms: ${site.email}.`,
-  },
-];
 
 export default function TermsPage() {
   return (
-    <div className="bg-ink">
-      <PageHero
-        eyebrow="Legal"
-        title="Terms of use"
-        description="Basic terms for using this website."
-        compact
-      />
-      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="space-y-8">
-          {clauses.map((clause, i) => (
-            <Reveal key={clause.title} delay={i * 0.05}>
-              <article className="border-t border-white/[0.06] pt-7">
-                <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.18em] text-metal">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-ink-text">
-                  {clause.title}
-                </h2>
-                <p className="mt-3 text-base font-light leading-relaxed text-muted">
-                  {clause.title === "Contact" ? (
-                    <>
-                      Questions about these terms:{" "}
-                      <a
-                        className="font-medium text-metal underline decoration-green/40 underline-offset-4"
-                        href={`mailto:${site.email}`}
-                      >
-                        {site.email}
-                      </a>
-                      .
-                    </>
-                  ) : (
-                    clause.body
-                  )}
-                </p>
-              </article>
-            </Reveal>
-          ))}
+    <div className="bg-white">
+      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-16">
+        <h1 className="text-4xl font-bold text-navy">Terms &amp; Conditions</h1>
+        <p className="mt-4 text-sm text-muted">Last updated: 10 November 2026</p>
+        <div className="mt-8 space-y-4 text-[var(--text)]">
+          <p>
+            By using evenbetterservices.uk you agree to these terms. The site provides general
+            information about our multi-service offerings and a way to contact us.
+          </p>
+          <h2 className="pt-2 text-xl font-bold text-navy">Services</h2>
+          <p>
+            Descriptions of training, care, business, holidays, agency, products and utilities are
+            informational. Specific engagements may be subject to separate agreements.
+          </p>
+          <h2 className="pt-2 text-xl font-bold text-navy">Accuracy</h2>
+          <p>
+            We aim to keep content accurate and up to date, but we do not warrant that all
+            information is complete or error-free.
+          </p>
+          <h2 className="pt-2 text-xl font-bold text-navy">Contact</h2>
+          <p>
+            Email{" "}
+            <a className="font-medium text-navy hover:text-teal" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>{" "}
+            or call{" "}
+            <a className="font-medium text-navy hover:text-teal" href={site.phoneHref}>
+              {site.phone}
+            </a>
+            .
+          </p>
         </div>
-        <p className="mt-12 font-[family-name:var(--font-mono)] text-xs text-muted">
-          Last updated: November 2026
-        </p>
       </section>
     </div>
   );

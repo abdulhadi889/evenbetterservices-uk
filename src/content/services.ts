@@ -1,155 +1,80 @@
 export type Service = {
   slug: string;
   name: string;
-  short: string;
-  summary: string;
-  outcomes: string[];
-  idealFor: string;
-  accent: string;
+  emoji: string;
+  description: string;
 };
 
 export const services: Service[] = [
   {
-    slug: "ai-automation-services",
-    name: "AI Automation Services",
-    short: "Remove repetitive work with reliable AI workflows.",
-    summary:
-      "We design and ship automation that connects your tools, documents, and teams — so staff spend time on decisions, not copy-paste. From intake and triage to reporting and hand-offs, every workflow is measurable and maintainable.",
-    outcomes: [
-      "Mapped process inventory and automation candidates",
-      "Production workflows with logging, retries, and human review gates",
-      "Dashboards that show time saved and exception rates",
-    ],
-    idealFor: "Operations, shared services, and customer support leaders",
-    accent: "#2ec4b6",
+    slug: "training",
+    name: "Even Better Training",
+    emoji: "📚",
+    description:
+      "We deliver CPD-accredited, practical training courses for individuals, carers and businesses across Greater Manchester and the UK. Our sessions include care compliance, business skills and trauma-informed practice, designed to help teams meet regulatory standards, build confidence and increase employability skills.",
   },
   {
-    slug: "computer-vision",
-    name: "Computer Vision",
-    short: "See, classify, and act on visual data at scale.",
-    summary:
-      "Custom vision systems for inspection, safety, inventory, and document understanding. We handle data strategy, model training, evaluation, and deployment on cloud or edge hardware.",
-    outcomes: [
-      "Dataset strategy and labelling guidance",
-      "Models tuned for your environment and lighting",
-      "API or edge runtime with monitoring and drift alerts",
-    ],
-    idealFor: "Manufacturing, logistics, facilities, and field operations",
-    accent: "#38bdf8",
+    slug: "business-development",
+    name: "Even Better Business Development",
+    emoji: "📈",
+    description:
+      "We support growing UK businesses with strategy, planning and scaling guidance — from start-up setup to expanding into new markets. We help streamline operations, improve compliance and create clear growth roadmaps for long-term success.",
   },
   {
-    slug: "ai-ml-development",
-    name: "AI / ML Development",
-    short: "Custom models and predictive systems that earn their keep.",
-    summary:
-      "End-to-end machine learning delivery — problem framing, feature design, training, evaluation, and MLOps. We build systems employers can trust in regulated and commercial settings.",
-    outcomes: [
-      "Clear problem statement and success metrics",
-      "Train/eval pipelines with reproducible experiments",
-      "Serving layer with versioning and rollback",
-    ],
-    idealFor: "Product, data, and transformation teams",
-    accent: "#5eead4",
+    slug: "holidays",
+    name: "Even Better Holidays",
+    emoji: "✈",
+    description:
+      "Specialist halal-friendly, family-focused holiday planning including trips for Hajj & Umrah, breaks across the UK and travel to Pakistan & Azad Kashmir. We prioritise safety, comfort and trusted local guides for every journey.",
   },
   {
-    slug: "web-mobile-app-development",
-    name: "Web & Mobile App Development",
-    short: "Polished products your customers and staff actually use.",
-    summary:
-      "Modern web and mobile applications with clean architecture, strong UX, and deploy pipelines that scale. We ship employer portals, customer apps, and internal tools that feel premium.",
-    outcomes: [
-      "Product discovery and interaction design",
-      "Responsive web and native/hybrid mobile builds",
-      "CI/CD, observability, and handover docs",
-    ],
-    idealFor: "Founders, digital product owners, and HR/ops platforms",
-    accent: "#22d3ee",
+    slug: "care-homes",
+    name: "Even Better Care Homes",
+    emoji: "🏠",
+    description:
+      "OFSTED-aligned supported accommodation and care home advisory services, helping providers with registration, compliance updates and day-to-day best practice. We work with existing and new care operators to deliver safe, person-centred care for residents.",
   },
   {
-    slug: "iot-product-development",
-    name: "IoT Product Development",
-    short: "Connected devices from prototype to production.",
-    summary:
-      "Hardware-aware product engineering: sensors, connectivity, cloud backends, and the operational story around them. We help you go from concept to pilots and manufacturing-ready design.",
-    outcomes: [
-      "Architecture for devices, gateways, and cloud",
-      "Firmware and connectivity prototypes",
-      "Pilot programmes with field feedback loops",
-    ],
-    idealFor: "Hardware startups and industrial innovators",
-    accent: "#67e8f9",
+    slug: "business-products",
+    name: "Even Better Business Products",
+    emoji: "📦",
+    description:
+      "Curated practical supplies and resources tailored for small-to-medium UK businesses — from compliance documentation packs to office and operational essentials, sourced for value and reliability.",
   },
   {
-    slug: "shopify-development",
-    name: "Shopify Development",
-    short: "Commerce experiences that convert and scale.",
-    summary:
-      "Custom Shopify themes, apps, and integrations for brands that have outgrown templates. Performance, checkout flow, and back-office automation are first-class concerns.",
-    outcomes: [
-      "Theme and storefront customisation",
-      "Apps and ERP/CRM integrations",
-      "Performance and conversion hardening",
-    ],
-    idealFor: "Retail and DTC brands selling at volume",
-    accent: "#2dd4bf",
+    slug: "business-services",
+    name: "Even Better Business Services",
+    emoji: "🤝",
+    description:
+      "Back-office and administrative support for growing companies: record-keeping, compliance checks, CPD management and general business admin to free up time for core work.",
   },
   {
-    slug: "ai-agent-development",
-    name: "AI Agent Development",
-    short: "Agents that take action across your stack — safely.",
-    summary:
-      "We build tool-using agents for research, support, ops, and internal knowledge work. Guardrails, evaluation, and audit trails come standard so employers stay in control.",
-    outcomes: [
-      "Agent design with scoped tools and permissions",
-      "Evaluation harness for quality and safety",
-      "Deployed assistants with logging and escalation paths",
-    ],
-    idealFor: "Knowledge-heavy teams and service organisations",
-    accent: "#60a5fa",
+    slug: "agency",
+    name: "Even Better Agency",
+    emoji: "👥",
+    description:
+      "Our agency connects skilled people with businesses needing reliable staff, plus support for recruitment processes, vetting and temporary-to-permanent placements across care, training and commercial sectors.",
   },
   {
-    slug: "iot-dashboard-development",
-    name: "IoT Dashboard Development",
-    short: "Live operational pictures your teams can act on.",
-    summary:
-      "Real-time dashboards for device fleets, energy, assets, and environments. We make telemetry useful — alerts, trends, and role-aware views — not just charts for the sake of charts.",
-    outcomes: [
-      "Ingest pipelines from devices and gateways",
-      "Role-based live and historical views",
-      "Alerting rules and exportable reporting",
-    ],
-    idealFor: "Facilities, energy, and fleet operators",
-    accent: "#34d399",
+    slug: "products",
+    name: "Even Better Products",
+    emoji: "🛒",
+    description:
+      "A range of consumer-focused everyday essentials and family-friendly goods, selected for quality and fair pricing for households and individual customers.",
   },
   {
-    slug: "edge-ai-development",
-    name: "Edge AI Development",
-    short: "Intelligence where latency, privacy, or bandwidth matter.",
-    summary:
-      "On-device and on-prem inference for sites that cannot rely on the cloud alone. We optimise models for constrained hardware and keep updates controlled.",
-    outcomes: [
-      "Model compression and hardware targeting",
-      "Edge runtime with remote update strategy",
-      "Hybrid cloud sync where it adds value",
-    ],
-    idealFor: "Sites with privacy, offline, or low-latency needs",
-    accent: "#7dd3fc",
-  },
-  {
-    slug: "firmware-development",
-    name: "Firmware Development",
-    short: "Reliable embedded software for real-world devices.",
-    summary:
-      "Bare-metal and RTOS firmware with careful power, connectivity, and OTA design. We treat firmware as a product — tested, versioned, and supportable in the field.",
-    outcomes: [
-      "Board bring-up and peripheral drivers",
-      "Secure boot and OTA update paths",
-      "Test harnesses and production flashing guidance",
-    ],
-    idealFor: "IoT and hardware product companies",
-    accent: "#14b8a6",
+    slug: "utilities",
+    name: "Even Better Utilities",
+    emoji: "⚡",
+    description:
+      "We help homes and small businesses compare and secure better-value energy, broadband and utility packages, with simple guidance to switch and save on monthly costs.",
   },
 ];
+
+export const serviceInterestOptions = [
+  ...services.map((s) => s.name),
+  "General Enquiry",
+] as const;
 
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);
