@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { ServiceLogo } from "@/components/ServiceIcon";
+import { ServiceNavLink } from "@/components/ServiceNavLink";
 import { Stagger } from "@/components/Stagger";
 import { VisualPanel } from "@/components/VisualPanel";
-import { getService, serviceSlugs, services } from "@/content/services";
+import {
+  getService,
+  isExternalService,
+  serviceSlugs,
+  services,
+  TRAINING_SITE_URL,
+} from "@/content/services";
 import { site } from "@/content/site";
 
 export function generateStaticParams() {
@@ -54,12 +60,18 @@ export default async function ServiceDetailPage({
         compact
       >
         <div className="flex flex-wrap items-center gap-4">
-          <Button href={`/contact?service=${encodeURIComponent(service.name)}`}>
-            Request this service
-          </Button>
+          {isExternalService(service) ? (
+            <Button href={TRAINING_SITE_URL} external>
+              Visit Even Better Training ↗
+            </Button>
+          ) : (
+            <Button href={`/contact?service=${encodeURIComponent(service.name)}`}>
+              Request this service
+            </Button>
+          )}
           <span className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs tracking-[0.18em] text-muted">
             <ServiceLogo slug={service.slug} accent={service.accent} size="sm" />
-            {String(index + 1).padStart(2, "0")} / 10
+            {String(index + 1).padStart(2, "0")} / 09
           </span>
         </div>
       </PageHero>
@@ -99,12 +111,18 @@ export default async function ServiceDetailPage({
                 ))}
               </ul>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button
-                  href={`/contact?service=${encodeURIComponent(service.name)}`}
-                  variant="primary"
-                >
-                  Enquire
-                </Button>
+                {isExternalService(service) ? (
+                  <Button href={TRAINING_SITE_URL} external variant="primary">
+                    Open evenbettertraining.co.uk ↗
+                  </Button>
+                ) : (
+                  <Button
+                    href={`/contact?service=${encodeURIComponent(service.name)}`}
+                    variant="primary"
+                  >
+                    Enquire
+                  </Button>
+                )}
                 <Button href="/services" variant="ghost">
                   All services →
                 </Button>
@@ -155,9 +173,9 @@ export default async function ServiceDetailPage({
           </Reveal>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {related.map((item) => (
-              <Link
+              <ServiceNavLink
                 key={item.slug}
-                href={`/services/${item.slug}`}
+                service={item}
                 className="group flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-panel p-4 transition hover:border-green/30"
               >
                 <ServiceLogo slug={item.slug} accent={item.accent} size="sm" />
@@ -166,20 +184,34 @@ export default async function ServiceDetailPage({
                     {item.name}
                   </span>
                   <span className="mt-0.5 block line-clamp-1 text-xs font-light text-muted">
-                    {item.short}
+                    {isExternalService(item)
+                      ? "Opens evenbettertraining.co.uk"
+                      : item.short}
                   </span>
                 </span>
-              </Link>
+              </ServiceNavLink>
             ))}
           </div>
         </div>
       </section>
 
       <CtaBand
-        title={`Discuss ${service.name}.`}
-        description="Reply within one working day."
-        primaryHref={`/contact?service=${encodeURIComponent(service.name)}`}
-        primaryLabel="Request"
+        title={
+          isExternalService(service)
+            ? "Continue on Even Better Training."
+            : `Discuss ${service.name}.`
+        }
+        description={
+          isExternalService(service)
+            ? "Training courses live at evenbettertraining.co.uk."
+            : "Reply within one working day."
+        }
+        primaryHref={
+          isExternalService(service)
+            ? TRAINING_SITE_URL
+            : `/contact?service=${encodeURIComponent(service.name)}`
+        }
+        primaryLabel={isExternalService(service) ? "Visit training site ↗" : "Request"}
         secondaryHref="/services"
         secondaryLabel="Catalogue"
       />

@@ -5,7 +5,9 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Service } from "@/content/services";
+import { isExternalService } from "@/content/services";
 import { ServiceLogo } from "@/components/ServiceIcon";
+import { ServiceNavLink } from "@/components/ServiceNavLink";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,12 +101,17 @@ export function SkillsShowcase({ services }: { services: Service[] }) {
                   featured ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"
                 }`}
               >
-                <Link
-                  href={`/services/${service.slug}`}
+                <ServiceNavLink
+                  service={service}
                   className="transition hover:text-green-bright"
+                  aria-label={
+                    isExternalService(service)
+                      ? `${service.name} — opens evenbettertraining.co.uk in a new tab`
+                      : service.name
+                  }
                 >
                   {service.name}
-                </Link>
+                </ServiceNavLink>
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
                 {featured ? service.summary.slice(0, 140) + "…" : service.short}
@@ -123,18 +130,29 @@ export function SkillsShowcase({ services }: { services: Service[] }) {
               </ul>
 
               <div className="mt-7 flex flex-wrap gap-4">
-                <Link
-                  href={`/services/${service.slug}`}
+                <ServiceNavLink
+                  service={service}
                   className="text-sm font-semibold text-ink-text transition group-hover:text-green-bright"
                 >
-                  Details →
-                </Link>
-                <Link
-                  href={`/contact?service=${encodeURIComponent(service.name)}`}
-                  className="text-sm font-semibold text-green-bright"
-                >
-                  Enquire
-                </Link>
+                  {isExternalService(service) ? "Visit training site ↗" : "Details →"}
+                </ServiceNavLink>
+                {isExternalService(service) ? (
+                  <a
+                    href={service.externalHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-green-bright"
+                  >
+                    evenbettertraining.co.uk
+                  </a>
+                ) : (
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(service.name)}`}
+                    className="text-sm font-semibold text-green-bright"
+                  >
+                    Enquire
+                  </Link>
+                )}
               </div>
             </div>
           </article>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 
 type Props = {
@@ -9,6 +10,30 @@ type Props = {
   secondaryHref?: string;
   secondaryLabel?: string;
 };
+
+function SmartLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: ReactNode;
+}) {
+  const external = /^https?:\/\//i.test(href);
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 export function CtaBand({
   title,
@@ -41,19 +66,19 @@ export function CtaBand({
         </Reveal>
         <Reveal delay={0.08}>
           <div className="flex flex-wrap gap-3">
-            <Link
+            <SmartLink
               href={primaryHref}
               className="rounded-full bg-green px-6 py-3 text-sm font-semibold text-ink transition hover:bg-green-bright"
             >
               {primaryLabel}
-            </Link>
+            </SmartLink>
             {secondaryHref && secondaryLabel ? (
-              <Link
+              <SmartLink
                 href={secondaryHref}
                 className="rounded-full border border-green/35 px-6 py-3 text-sm font-semibold text-ink-text transition hover:border-green/60"
               >
                 {secondaryLabel}
-              </Link>
+              </SmartLink>
             ) : null}
           </div>
         </Reveal>

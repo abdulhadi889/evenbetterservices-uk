@@ -12,11 +12,16 @@ const styles: Record<Variant, string> = {
     "inline-flex items-center gap-1.5 text-sm font-semibold tracking-wide text-green-bright transition hover:text-metal-soft",
 };
 
+function isExternalHref(href: string) {
+  return /^https?:\/\//i.test(href);
+}
+
 type Props = {
   href: string;
   children: ReactNode;
   variant?: Variant;
   className?: string;
+  external?: boolean;
 };
 
 export function Button({
@@ -24,9 +29,26 @@ export function Button({
   children,
   variant = "primary",
   className = "",
+  external,
 }: Props) {
+  const openExternal = external ?? isExternalHref(href);
+  const classes = `${styles[variant]} ${className}`.trim();
+
+  if (openExternal) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={classes}
+      >
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <Link href={href} className={`${styles[variant]} ${className}`.trim()}>
+    <Link href={href} className={classes}>
       {children}
     </Link>
   );

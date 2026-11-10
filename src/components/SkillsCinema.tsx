@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Service } from "@/content/services";
+import { isExternalService } from "@/content/services";
 import { ServiceLogo } from "@/components/ServiceIcon";
+import { ServiceNavLink } from "@/components/ServiceNavLink";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,11 +100,16 @@ export function SkillsCinema({ services }: { services: Service[] }) {
           className="flex w-max gap-4 px-5 sm:gap-5 sm:px-8 md:will-change-transform"
         >
           {services.map((service, index) => (
-            <Link
+            <ServiceNavLink
               key={service.slug}
-              href={`/services/${service.slug}`}
+              service={service}
               data-skill-card
               className="group relative block h-[22rem] w-[min(78vw,20rem)] shrink-0 overflow-hidden rounded-3xl layer-card sm:h-[24rem] sm:w-[22rem]"
+              aria-label={
+                isExternalService(service)
+                  ? `${service.name} — opens evenbettertraining.co.uk in a new tab`
+                  : service.name
+              }
             >
               <div
                 aria-hidden
@@ -125,11 +131,11 @@ export function SkillsCinema({ services }: { services: Service[] }) {
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{service.short}</p>
                   <p className="mt-5 text-sm font-semibold text-green-bright">
-                    Explore →
+                    {isExternalService(service) ? "Visit training site ↗" : "Explore →"}
                   </p>
                 </div>
               </div>
-            </Link>
+            </ServiceNavLink>
           ))}
           <div className="w-8 shrink-0 sm:w-16" aria-hidden />
         </div>

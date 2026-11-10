@@ -6,7 +6,19 @@ export type Service = {
   outcomes: string[];
   idealFor: string;
   accent: string;
+  /** When set, cards/CTAs open this URL (new tab) instead of an in-app route. */
+  externalHref?: string;
 };
+
+export const TRAINING_SITE_URL = "https://evenbettertraining.co.uk/" as const;
+
+export function getServiceHref(service: Pick<Service, "slug" | "externalHref">) {
+  return service.externalHref ?? `/services/${service.slug}`;
+}
+
+export function isExternalService(service: Pick<Service, "externalHref">) {
+  return Boolean(service.externalHref);
+}
 
 /** Nine services — names + full descriptions from the official brand package PDF. */
 export const services: Service[] = [
@@ -23,6 +35,7 @@ export const services: Service[] = [
     ],
     idealFor: "Individuals, carers and UK businesses",
     accent: "#2ec4b6",
+    externalHref: TRAINING_SITE_URL,
   },
   {
     slug: "business-development",

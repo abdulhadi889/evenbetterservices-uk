@@ -11,8 +11,8 @@ export const site = {
   description:
     "Even Better Services brings together training, care advice, business growth, holidays, staffing and utilities — supporting families, individuals and businesses across the United Kingdom.",
   sister: {
-    label: "Positive Futures Training",
-    href: "https://evenbettertraining.co.uk",
+    label: "Even Better Training",
+    href: "https://evenbettertraining.co.uk/",
   },
   social: {
     facebook: "https://www.facebook.com/",
