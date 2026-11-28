@@ -39,6 +39,6 @@ export default function ServicesPage() {
         secondaryHref="/digital-products"
         secondaryLabel="Digital products"
       />
-    </>
+    </div>
   );
 }
