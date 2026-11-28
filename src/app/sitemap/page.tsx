@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/PageHero";
-import { posts } from "@/content/blog";
-import { getServiceHref, isExternalService, services } from "@/content/services";
+import { services } from "@/content/services";
 import { nav } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -55,6 +53,6 @@ export default function SitemapPage() {
           ))}
         </ul>
       </section>
-    </>
+    </div>
   );
 }
