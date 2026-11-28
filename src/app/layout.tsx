@@ -20,6 +20,18 @@ const display = Newsreader({
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#fff6ee",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -45,6 +57,21 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: site.url,
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  telephone: "+447719418000",
+  areaServed: "GB",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Greater Manchester",
+    addressCountry: "GB",
   },
 };
 

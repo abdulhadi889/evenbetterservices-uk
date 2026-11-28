@@ -44,7 +44,7 @@ export function CtaBand({
   title,
   description,
   primaryHref = "/contact",
-  primaryLabel = "Send Message",
+  primaryLabel = "Get in touch",
   secondaryHref,
   secondaryLabel,
 }: Props) {

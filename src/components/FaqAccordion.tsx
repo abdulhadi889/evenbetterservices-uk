@@ -7,9 +7,11 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="space-y-0">
+    <div className="divide-y divide-line">
       {items.map((faq, index) => {
         const isOpen = open === index;
+        const panelId = `faq-panel-${index}`;
+        const buttonId = `faq-button-${index}`;
         return (
           <div key={faq.question} className="border-t border-line first:border-0">
             <button

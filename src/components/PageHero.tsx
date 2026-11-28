@@ -1,7 +1,4 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { TextReveal } from "@/components/TextReveal";
 
 type Props = {
   eyebrow?: string;
@@ -12,13 +9,7 @@ type Props = {
   compact?: boolean;
 };
 
-export function PageHero({
-  eyebrow,
-  title,
-  description,
-  children,
-  compact = false,
-}: Props) {
+export function PageHero({ eyebrow, title, description, children, accent }: Props) {
   return (
     <section className="page-hero relative isolate overflow-hidden border-b border-white/10 text-white">
       <div className="page-hero-glow" aria-hidden />
@@ -50,6 +41,7 @@ export function PageHero({
             {children}
           </TextReveal>
         ) : null}
+        {children ? <div className="mt-8">{children}</div> : null}
       </div>
     </section>
   );

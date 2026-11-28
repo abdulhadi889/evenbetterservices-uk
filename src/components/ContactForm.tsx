@@ -13,9 +13,7 @@ export function ContactForm() {
   const defaultService = searchParams.get("service") ?? "";
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<{ id: string; emailed: boolean } | null>(
-    null,
-  );
+  const [success, setSuccess] = useState<{ id: string; emailed: boolean } | null>(null);
 
   function onSubmit(formData: FormData) {
     setError(null);
@@ -61,38 +59,32 @@ export function ContactForm() {
       />
       <label className="block text-sm font-medium text-ink-text">
         Name
-        <input
-          required
-          name="name"
-          autoComplete="name"
-          className={fieldClass}
-          placeholder="Your name"
-        />
+        <input required name="name" autoComplete="name" className="field" placeholder="Your name" />
       </label>
-      <label className="block text-sm font-medium text-ink-text">
+      <label className="block text-sm font-semibold text-navy">
         Email
         <input
           required
           type="email"
           name="email"
           autoComplete="email"
-          className={fieldClass}
+          className="field"
           placeholder="you@example.com"
         />
       </label>
-      <label className="block text-sm font-medium text-ink-text">
-        Phone Number
-        <input
-          type="tel"
-          name="phone"
-          autoComplete="tel"
-          className={fieldClass}
-          placeholder="07719 418000"
-        />
-      </label>
-      <label className="block text-sm font-medium text-ink-text">
-        Service Interest
-        <select name="service" className={fieldClass} defaultValue={defaultService}>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-sm font-semibold text-navy">
+          Phone <span className="font-medium text-muted">(optional)</span>
+          <input type="tel" name="phone" autoComplete="tel" className="field" placeholder="07…" />
+        </label>
+        <label className="block text-sm font-semibold text-navy">
+          Organisation <span className="font-medium text-muted">(optional)</span>
+          <input name="organisation" autoComplete="organization" className="field" placeholder="Household or company" />
+        </label>
+      </div>
+      <label className="block text-sm font-semibold text-navy">
+        Service interest
+        <select name="service" className="field" defaultValue={defaultService}>
           <option value="">Select an option</option>
           {serviceInterestOptions.map((option) => (
             <option key={option} value={option}>
@@ -101,31 +93,24 @@ export function ContactForm() {
           ))}
         </select>
       </label>
-      <label className="block text-sm font-medium text-ink-text">
+      <label className="block text-sm font-semibold text-navy">
         Message
         <textarea
           required
           name="message"
           rows={5}
-          className={`${fieldClass} resize-y`}
-          placeholder="How can we help?"
+          className="field resize-y"
+          placeholder="What would you like help with?"
         />
       </label>
-      <input
-        type="text"
-        name="company_website"
-        tabIndex={-1}
-        autoComplete="off"
-        className="hidden"
-        aria-hidden
-      />
-      {error ? <p className="text-sm text-red-400">{error}</p> : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="btn-brand w-full rounded-lg px-6 py-3.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-70"
-      >
-        {pending ? "Sending…" : "Send Message"}
+      <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      {error ? (
+        <p className="text-sm font-semibold text-[#9f1239]" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <button type="submit" disabled={pending} className="btn inline-flex btn-brand w-full">
+        {pending ? "Sending…" : "Send message"}
       </button>
     </form>
   );

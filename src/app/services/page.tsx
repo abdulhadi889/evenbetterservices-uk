@@ -32,7 +32,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-
       <CtaBand
         title="Get In Touch"
         description="Tell us which service you need — or ask a question and we will guide you."
@@ -40,6 +39,6 @@ export default function ServicesPage() {
         secondaryHref="/digital-products"
         secondaryLabel="Digital products"
       />
-    </div>
+    </>
   );
 }

@@ -3,11 +3,8 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
 import { ServiceLogo } from "@/components/ServiceIcon";
 import { ServiceNavLink } from "@/components/ServiceNavLink";
-import { Stagger } from "@/components/Stagger";
-import { VisualPanel } from "@/components/VisualPanel";
 import {
   getService,
   getServiceHref,
@@ -37,9 +34,9 @@ export async function generateMetadata({
 }
 
 const phases = [
-  { n: "01", title: "Listen", copy: "Understand your goals and constraints." },
-  { n: "02", title: "Guide", copy: "Clear options with practical next steps." },
-  { n: "03", title: "Support", copy: "Stay with you through delivery." },
+  { n: "01", title: "Listen", copy: "We learn the outcome, the constraints, and who else is involved." },
+  { n: "02", title: "Quote", copy: "You receive a written scope, timeline and fee before any paid work." },
+  { n: "03", title: "Deliver", copy: "We stay with the work and keep the next step obvious." },
 ];
 
 export default async function ServiceDetailPage({
@@ -75,7 +72,10 @@ export default async function ServiceDetailPage({
               {service.slug === "care-homes" ? "Make an enquiry" : "Request this service"}
             </Button>
           )}
-          <span className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs tracking-[0.18em] text-muted">
+          <Button href="/pricing" variant="ghost">
+            How fees work
+          </Button>
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-muted">
             <ServiceLogo slug={service.slug} accent={service.accent} size="sm" />
             {isUtilities ? "Recommended partner" : service.category === "software" ? "Digital" : "Support"}
           </span>
@@ -302,7 +302,58 @@ export default async function ServiceDetailPage({
                 </span>
               </ServiceNavLink>
             ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {external ? (
+              <Button href={TRAINING_SITE_URL} external>
+                Open training site
+              </Button>
+            ) : (
+              <Button href={`/contact?service=${encodeURIComponent(service.name)}`}>Enquire</Button>
+            )}
+            <Button href="/services" variant="ghost">
+              All services
+            </Button>
           </div>
+        </aside>
+      </section>
+
+      <section className="border-y border-line bg-white/60">
+        <div className="shell py-14">
+          <p className="eyebrow">Process</p>
+          <h2 className="display mt-3 text-4xl text-navy">How an engagement runs.</h2>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+            {phases.map((phase) => (
+              <li key={phase.n} className="rounded-3xl border border-line bg-white p-5">
+                <p className="text-sm font-bold" style={{ color: service.accent }}>
+                  {phase.n}
+                </p>
+                <h3 className="display mt-2 text-2xl text-navy">{phase.title}</h3>
+                <p className="mt-2 text-sm text-muted">{phase.copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="shell py-14">
+        <h2 className="display text-3xl text-navy">Related services</h2>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          {related.map((item) => (
+            <ServiceNavLink
+              key={item.slug}
+              service={item}
+              className="flex items-center gap-3 rounded-3xl border border-line bg-white p-4 transition hover:border-teal"
+            >
+              <ServiceLogo slug={item.slug} accent={item.accent} size="sm" />
+              <span>
+                <span className="block font-bold text-navy">{item.name}</span>
+                <span className="mt-0.5 block line-clamp-2 text-xs text-muted">
+                  {isExternalService(item) ? "Opens evenbettertraining.co.uk" : item.short}
+                </span>
+              </span>
+            </ServiceNavLink>
+          ))}
         </div>
       </section>
 
@@ -338,6 +389,6 @@ export default async function ServiceDetailPage({
         secondaryHref={isUtilities ? `mailto:${site.email}?subject=UW%20Partner%20enquiry` : "/services"}
         secondaryLabel={isUtilities ? "Email about Partnering" : "Catalogue"}
       />
-    </div>
+    </>
   );
 }

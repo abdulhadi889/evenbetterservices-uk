@@ -83,6 +83,32 @@ export default function HomePage() {
           </Suspense>
         </FadeIn>
       </section>
+
+      <section id="contact" className="shell grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
+        <div>
+          <p className="eyebrow">Contact</p>
+          <h2 className="display mt-3 text-4xl text-navy sm:text-5xl">Tell us what better looks like.</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            Have a question or want to know more? We would love to hear from you.
+          </p>
+          <ul className="mt-6 space-y-3 text-base">
+            <li className="font-semibold text-navy">{site.location}</li>
+            <li>
+              <a className="font-semibold text-navy underline decoration-[#14b8a6] underline-offset-4" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a className="font-semibold text-navy underline decoration-[#14b8a6] underline-offset-4" href={site.phoneHref}>
+                {site.phone}
+              </a>
+            </li>
+          </ul>
+        </div>
+        <Suspense fallback={<div className="panel p-8 text-sm text-muted">Loading form…</div>}>
+          <ContactForm />
+        </Suspense>
+      </section>
     </>
   );
 }
