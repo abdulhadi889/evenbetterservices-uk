@@ -5,11 +5,11 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
   primary:
-    "btn-brand inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold transition disabled:cursor-wait disabled:opacity-70",
+    "btn-brand inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-semibold transition disabled:cursor-wait disabled:opacity-70",
   secondary:
-    "inline-flex items-center justify-center rounded-lg border border-[#0A2540] bg-white px-6 py-3 text-sm font-semibold text-[#0A2540] transition hover:border-[#26C6C6] hover:text-[#20B2AA]",
+    "btn-light inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-semibold",
   ghost:
-    "inline-flex items-center gap-1.5 text-sm font-semibold text-[#20B2AA] transition hover:text-[#0A2540]",
+    "inline-flex items-center gap-1.5 text-sm font-semibold text-[#7af6ec] transition hover:text-white",
 };
 
 function isExternalHref(href: string) {

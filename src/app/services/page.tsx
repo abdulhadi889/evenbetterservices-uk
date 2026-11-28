@@ -1,45 +1,44 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
-import { PageHero } from "@/components/PageHero";
+import { FadeIn } from "@/components/FadeIn";
 import { ServiceGrid } from "@/components/ServiceGrid";
-import { services } from "@/content/services";
+import { ServicesHero } from "@/components/ServicesHero";
+import { coreServices } from "@/content/services";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `Explore nine Even Better Services offerings for families, individuals and businesses. Contact ${site.email}.`,
+  description: `Training, care, business growth, holidays, staffing and utilities from Even Better Services. Contact ${site.email}.`,
 };
 
 export default function ServicesPage() {
   return (
-    <div className="bg-white">
-      <PageHero
-        eyebrow="Services"
-        title="Nine services. One trusted brand."
-        description="Click any box to find out more about how we can help you."
-        compact
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button href="/contact">Get in touch</Button>
-          <Button href="/about" variant="secondary">
-            About us
-          </Button>
-        </div>
-      </PageHero>
+    <div className="bg-transparent">
+      <ServicesHero />
 
-      <section className="border-t border-line bg-[#f7fbfb]">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-          <ServiceGrid services={services} />
+      <section id="services" className="services-board border-t border-white/10">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+          <FadeIn className="max-w-2xl">
+            <p className="text-sm font-medium text-[#ff7a18]">Our services</p>
+            <h2 className="display mt-2 text-3xl text-white sm:text-4xl lg:text-5xl">
+              Everything you need day to day
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#c3ccc8]">
+              Open any card for the full detail. Digital products and household ranges sit on their own pages.
+            </p>
+          </FadeIn>
+          <div className="mt-10">
+            <ServiceGrid services={coreServices} />
+          </div>
         </div>
       </section>
 
       <CtaBand
         title="Get In Touch"
-        description="Have a question or want to know more? We’d love to hear from you."
+        description="Tell us which service you need — or ask a question and we will guide you."
         primaryLabel="Send Message"
-        secondaryHref="/about"
-        secondaryLabel="About us"
+        secondaryHref="/digital-products"
+        secondaryLabel="Digital products"
       />
     </div>
   );

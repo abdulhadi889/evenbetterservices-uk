@@ -1,13 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { submitContact } from "@/app/actions/contact";
 import { serviceInterestOptions } from "@/content/services";
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[#333333] outline-none transition placeholder:text-[#333333]/50 focus:border-[#20B2AA]";
+  "mt-2 w-full rounded-md border border-white/15 bg-[#12191f] px-4 py-3 text-[#f4f1ea] outline-none transition placeholder:text-white/40 focus:border-[#8fd9d2]";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -33,11 +32,7 @@ export function ContactForm() {
 
   if (success) {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl border border-[#20B2AA]/40 bg-white p-7 shadow-[0_10px_28px_rgba(0,0,0,0.08)] sm:p-10"
-      >
+      <div className="premium-card relative overflow-hidden p-7 sm:p-10">
         <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.2em] text-metal">
           Confirmed
         </p>
@@ -51,14 +46,14 @@ export function ContactForm() {
         <p className="mt-6 font-[family-name:var(--font-mono)] text-xs text-muted">
           Reference: {success.id}
         </p>
-      </motion.div>
+      </div>
     );
   }
 
   return (
     <form
       action={onSubmit}
-      className="relative space-y-5 rounded-2xl border border-line bg-white p-6 shadow-[0_10px_28px_rgba(0,0,0,0.08)] sm:p-9"
+      className="premium-card relative space-y-5 p-6 sm:p-9"
     >
       <div
         aria-hidden

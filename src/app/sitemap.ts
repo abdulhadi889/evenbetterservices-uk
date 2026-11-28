@@ -3,7 +3,7 @@ import { services } from "@/content/services";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/about", "/services", "/contact", "/privacy", "/terms"];
+  const staticRoutes = ["", "/about", "/services", "/ai-services", "/digital-products", "/contact", "/privacy", "/terms"];
   const updated = "2026-11-10";
 
   return [

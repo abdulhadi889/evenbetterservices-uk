@@ -1,82 +1,87 @@
 import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import { ContactForm } from "@/components/ContactForm";
+import { FadeIn } from "@/components/FadeIn";
+import { HeroStage } from "@/components/HeroStage";
+import { HomeIntro } from "@/components/HomeIntro";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { aboutCopy, homeIntro, site } from "@/content/site";
-import { services } from "@/content/services";
+import { coreServices } from "@/content/services";
+
+const ProductsSection = dynamic(
+  () => import("@/components/ProductsSection").then((mod) => mod.ProductsSection),
+  { ssr: true },
+);
 
 export default function HomePage() {
+  const [lead, ...rest] = homeIntro.paragraphs;
+
   return (
     <>
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 pb-8 pt-32 sm:px-8 sm:pt-36">
-          <p className="text-sm font-semibold tracking-wide text-[#20B2AA]">{site.domain}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-[#0A2540] sm:text-5xl">
-            {homeIntro.title}
-          </h1>
-          <div className="mt-5 max-w-3xl space-y-4 text-base leading-relaxed text-[#333333] sm:text-lg">
-            {homeIntro.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HeroStage lead={lead} />
 
-      <section id="services" className="bg-[#f7fbfb]">
+      <section id="services" className="services-board border-t border-white/10">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-          <h2 className="text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
-            How we can help
-          </h2>
-          <p className="mt-3 max-w-2xl text-[#333333]">
-            Nine services, one trusted team. Click any box to read the full description.
-          </p>
-          <div className="mt-8">
-            <ServiceGrid services={services} />
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-          <h2 className="text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
-            {aboutCopy.title}
-          </h2>
-          <div className="space-y-4 text-base leading-relaxed text-[#333333] sm:text-lg">
-            {aboutCopy.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="border-t border-line bg-[#f7fbfb]">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight text-[#0A2540] sm:text-4xl">
-              Get In Touch
-            </h2>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-[#333333]">
-              Have a question or want to know more? We’d love to hear from you.
+          <FadeIn className="max-w-2xl">
+            <p className="text-sm font-medium text-[#ff7a18]">Main services</p>
+            <h2 className="display mt-3 text-4xl text-[#f4f1ea] sm:text-5xl">How we can help</h2>
+            <p className="mt-4 text-base leading-relaxed text-[#c3ccc8]">
+              Training, care, business, travel, staffing and utilities — open a box for the full detail.
             </p>
-            <ul className="mt-8 space-y-3 text-base text-[#333333]">
-              <li>📍 {site.location}</li>
+          </FadeIn>
+          <div className="mt-10">
+            <ServiceGrid services={coreServices} />
+          </div>
+        </div>
+      </section>
+
+      <HomeIntro paragraphs={rest} />
+      <ProductsSection />
+
+      <section id="about">
+        <div className="blend-shell">
+          <FadeIn className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-20">
+            <h2 className="display text-4xl text-[#f4f1ea] sm:text-5xl">{aboutCopy.title}</h2>
+            <div className="space-y-4 text-base leading-relaxed text-[#d5dbd8] sm:text-lg">
+              {aboutCopy.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section id="contact" className="px-5 py-16 sm:px-8 sm:py-20">
+        <FadeIn className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+          <div>
+            <p className="text-sm text-[#e4d2b0]">Contact</p>
+            <h2 className="display mt-3 text-4xl text-[#f4f1ea] sm:text-5xl">Get In Touch</h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#c3ccc8]">
+              Tell us about a digital product, a service you need, or anything else — we would love to hear from you.
+            </p>
+            <ul className="mt-8 space-y-5 text-sm">
               <li>
-                📧{" "}
-                <a className="font-semibold text-[#0A2540] hover:text-[#20B2AA]" href={`mailto:${site.email}`}>
+                <p className="text-xs text-[#e4d2b0]">Location</p>
+                <p className="mt-1 text-base text-white">{site.location}</p>
+              </li>
+              <li>
+                <p className="text-xs text-[#e4d2b0]">Email</p>
+                <a className="mt-1 inline-block text-base text-white underline decoration-white/30 underline-offset-4 hover:decoration-white" href={`mailto:${site.email}`}>
                   {site.email}
                 </a>
               </li>
               <li>
-                📞{" "}
-                <a className="font-semibold text-[#0A2540] hover:text-[#20B2AA]" href={site.phoneHref}>
+                <p className="text-xs text-[#e4d2b0]">Phone</p>
+                <a className="mt-1 inline-block text-base text-white underline decoration-white/30 underline-offset-4 hover:decoration-white" href={site.phoneHref}>
                   {site.phone}
                 </a>
               </li>
             </ul>
           </div>
-          <Suspense fallback={<div className="rounded-2xl bg-white p-8 text-sm text-[#333333]">Loading form…</div>}>
+          <Suspense fallback={<div className="premium-card p-8 text-sm text-[#c3ccc8]">Loading form…</div>}>
             <ContactForm />
           </Suspense>
-        </div>
+        </FadeIn>
       </section>
     </>
   );

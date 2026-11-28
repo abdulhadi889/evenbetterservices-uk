@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { GlobeIntro } from "@/components/GlobeIntro";
+import { Newsreader, Outfit } from "next/font/google";
+import { AiServicesFloat } from "@/components/AiServicesFloat";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { Providers } from "@/components/Providers";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const inter = Inter({
+const sans = Outfit({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const display = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Multi-service support across the UK`,
+    default: `${site.name} | AI, software and multi-service support`,
     template: `%s | ${site.name}`,
   },
   icons: {
@@ -43,16 +50,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${inter.variable} h-full`}>
-      <body className="min-h-full bg-white text-[#333333] antialiased">
-        <GlobeIntro />
-        <div className="site-enter">
-          <SiteHeader />
-          <Providers>
-            <main className="min-h-full">{children}</main>
-            <SiteFooter />
-          </Providers>
-        </div>
+    <html lang="en-GB" className={`${sans.variable} ${display.variable} h-full`}>
+      <body className="canvas min-h-full bg-black text-[#f4f1ea] antialiased">
+        <SiteHeader />
+        <main className="min-h-full">{children}</main>
+        <SiteFooter />
+        <AiServicesFloat />
       </body>
     </html>
   );

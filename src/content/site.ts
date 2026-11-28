@@ -7,12 +7,16 @@ export const site = {
   phoneHref: "tel:+447719418000",
   location: "Greater Manchester, United Kingdom",
   tagline:
-    "Your trusted multi-service provider based in the North West of England.",
+    "Software, AI and multi-service support based in the North West of England.",
   description:
-    "Even Better Services brings together training, care advice, business growth, holidays, staffing and utilities — supporting families, individuals and businesses across the United Kingdom.",
+    "Even Better Services delivers AI, machine learning, computer vision, embedded systems, web and mobile apps — alongside training, care advice, business growth, holidays, staffing and utilities across the United Kingdom.",
   sister: {
     label: "Even Better Training",
     href: "https://evenbettertraining.co.uk/",
+  },
+  studio: {
+    label: "Even Better Studio",
+    href: "https://evenbetterservices-studio.vercel.app",
   },
   social: {
     facebook: "https://www.facebook.com/",
@@ -31,17 +35,17 @@ export const nav = [
 export const homeIntro = {
   title: "Welcome to Even Better Services",
   paragraphs: [
-    "Your trusted multi-service provider based in the North West of England, supporting families, individuals and businesses across the United Kingdom.",
-    "From accredited training and quality care advice to business growth, family holidays, staffing support and better everyday utilities, we bring all your essential solutions together in one place.",
-    "Click any box below to find out more about how we can help you.",
+    "Your trusted partner for software, AI and multi-service support based in the North West of England — helping families, individuals and businesses across the United Kingdom.",
+    "From artificial intelligence, machine learning, computer vision and embedded systems to custom apps, training, care advice, business growth, holidays, staffing and utilities, we bring essential solutions together in one place.",
+    "Open any service below to see how we can help you build, grow and run with confidence.",
   ],
 } as const;
 
 export const aboutCopy = {
   title: "About Even Better Services",
   paragraphs: [
-    "Founded on the belief that everyone deserves better-quality, accessible support, Even Better Services brings together a wide range of specialist services under one brand. We work with care providers, growing businesses and families across Greater Manchester and the rest of the UK — focusing on trust, compliance, value and person-centred care in everything we do.",
-    "Our team has experience in regulated sectors including supported accommodation and CPD-accredited training, alongside travel, recruitment and business support. Whether you are looking to develop your business, arrange a family break, find quality training or secure better household services, we are here to guide you every step of the way.",
+    "Founded on the belief that everyone deserves better-quality, accessible support, Even Better Services brings specialist services and modern software capability under one brand. We work with care providers, growing businesses, product teams and families across Greater Manchester and the rest of the UK — focusing on trust, compliance, value and clear delivery in everything we do.",
+    "Our team combines experience in regulated sectors such as supported accommodation and CPD-accredited training with practical engineering in AI, machine learning, computer vision, embedded systems, web and mobile products. Whether you need a digital product, business support or everyday services, we guide you every step of the way.",
   ],
 } as const;
 

@@ -1,69 +1,53 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 
-gsap.registerPlugin(ScrollTrigger);
-
-type RevealProps = {
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+  y = 18,
+}: {
   children: ReactNode;
   className?: string;
   delay?: number;
   y?: number;
-};
-
-export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) {
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      gsap.set(el, { autoAlpha: 1, y: 0 });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.dataset.animate = "in";
       return;
     }
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { autoAlpha: 0, y },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.9,
-          delay,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            once: true,
-          },
-          // Fail open if ScrollTrigger never fires (off-screen quirks).
-          onComplete: () => {
-            gsap.set(el, { clearProps: "opacity,visibility,transform" });
-          },
-        },
-      );
-    }, el);
-
+    el.dataset.animate = "pending";
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.dataset.animate = "in";
+          io.disconnect();
+        }
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -5% 0px" },
+    );
+    io.observe(el);
     const safety = window.setTimeout(() => {
-      if (getComputedStyle(el).opacity === "0") {
-        gsap.set(el, { autoAlpha: 1, y: 0 });
-      }
-    }, 2500);
-
+      el.dataset.animate = "in";
+    }, 1800);
     return () => {
+      io.disconnect();
       window.clearTimeout(safety);
-      ctx.revert();
     };
-  }, [delay, y]);
+  }, []);
 
-  // Visible by default so SSR / no-JS / failed hydration never blank the page.
   return (
-    <div ref={ref} className={className}>
+    <div
+      ref={ref}
+      className={`motion-reveal ${className}`}
+      style={{ "--motion-delay": `${delay}s`, "--motion-y": `${y}px` } as CSSProperties}
+    >
       {children}
     </div>
   );

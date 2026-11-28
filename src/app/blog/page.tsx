@@ -61,7 +61,7 @@ export default function BlogPage() {
             <Reveal key={post.slug} delay={(index % 4) * 0.04} y={24}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group grid gap-2 px-5 py-6 transition hover:bg-[#f4f8f8] sm:grid-cols-[8rem_1fr_auto] sm:items-center sm:gap-8 sm:px-6"
+                className="group grid gap-2 px-5 py-6 transition hover:bg-white/5 sm:grid-cols-[8rem_1fr_auto] sm:items-center sm:gap-8 sm:px-6"
               >
                 <time
                   dateTime={post.date}

@@ -2,51 +2,131 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandLockup } from "@/components/BrandLockup";
-import { nav } from "@/content/site";
+
+const links = [
+  { href: "/", label: "Home", match: "home" as const },
+  { href: "/services", label: "Services", match: "services" as const },
+  { href: "/digital-products", label: "Products", match: "products" as const },
+  { href: "/about", label: "About", match: "about" as const },
+];
+
+function isActive(pathname: string, match: (typeof links)[number]["match"]) {
+  if (match === "home") return pathname === "/";
+  if (match === "services") return pathname.startsWith("/services");
+  if (match === "products") return pathname.startsWith("/digital-products");
+  if (match === "about") return pathname === "/about" || pathname.startsWith("/about/");
+  return false;
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+
+  const activeIndex = Math.max(
+    0,
+    links.findIndex((item) => isActive(pathname, item.match)),
+  );
+  const focusIndex = hoverIndex ?? activeIndex;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    setMounted(true);
   }, []);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 12);
+        ticking = false;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useLayoutEffect(() => {
+    const update = () => {
+      const link = linkRefs.current[focusIndex];
+      const nav = navRef.current;
+      if (!link || !nav) return;
+      const navBox = nav.getBoundingClientRect();
+      const linkBox = link.getBoundingClientRect();
+      setIndicator({
+        left: linkBox.left - navBox.left,
+        width: linkBox.width,
+        ready: true,
+      });
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [focusIndex, pathname, open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md transition-shadow ${
-        scrolled || open ? "shadow-[0_8px_24px_rgba(0,0,0,0.08)]" : ""
-      }`}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-        <Link href="/" aria-label="Even Better Services home">
-          <BrandLockup />
+    <header className={`ebs-nav ${scrolled ? "is-scrolled" : ""} ${mounted ? "is-mounted" : ""}`}>
+      <div className="ebs-nav-shell">
+        <Link href="/" aria-label="Even Better Services home" className="ebs-nav-brand">
+          <BrandLockup size={32} tone="dark" />
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-semibold text-[#333333] md:flex">
-          {nav.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        <nav
+          ref={navRef}
+          className="ebs-nav-rail"
+          aria-label="Primary"
+          onMouseLeave={() => setHoverIndex(null)}
+        >
+          <span
+            className={`ebs-nav-indicator ${indicator.ready ? "is-ready" : ""} ${
+              hoverIndex !== null && hoverIndex !== activeIndex ? "is-hover" : ""
+            }`}
+            style={{
+              transform: `translate3d(${indicator.left}px, -50%, 0)`,
+              width: indicator.width,
+            }}
+            aria-hidden
+          />
+          {links.map((item, index) => {
+            const active = isActive(pathname, item.match);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`transition hover:text-[#20B2AA] ${
-                  active ? "text-[#0A2540]" : ""
-                }`}
+                ref={(node) => {
+                  linkRefs.current[index] = node;
+                }}
+                className={`ebs-nav-link ${active ? "is-active" : ""}`}
+                style={{ "--i": index } as CSSProperties}
+                onMouseEnter={() => setHoverIndex(index)}
+                onFocus={() => setHoverIndex(index)}
+                onBlur={() => setHoverIndex(null)}
               >
                 {item.label}
               </Link>
@@ -54,48 +134,47 @@ export function SiteHeader() {
           })}
         </nav>
 
+        <Link href="/contact" className="ebs-nav-cta">
+          <span>Talk to us</span>
+        </Link>
+
         <button
           type="button"
+          className={`ebs-nav-burger ${open ? "is-open" : ""}`}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-[#0A2540] md:hidden"
           onClick={() => setOpen((value) => !value)}
         >
-          <span className="flex w-4 flex-col gap-1.5">
-            <span
-              className={`h-0.5 w-full bg-current transition ${open ? "translate-y-[4px] rotate-45" : ""}`}
-            />
-            <span className={`h-0.5 w-full bg-current transition ${open ? "opacity-0" : ""}`} />
-            <span
-              className={`h-0.5 w-full bg-current transition ${open ? "-translate-y-[4px] -rotate-45" : ""}`}
-            />
-          </span>
+          <i />
+          <i />
+          <i />
         </button>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
-            className="overflow-hidden border-t border-line bg-white md:hidden"
+      <div className={`ebs-nav-overlay ${open ? "is-open" : ""}`} aria-hidden={!open}>
+        <div className="ebs-nav-drawer">
+          {links.map((item, index) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="ebs-nav-drawer-link"
+              style={{ transitionDelay: open ? `${0.05 + index * 0.045}s` : "0s" }}
+              onClick={() => setOpen(false)}
+            >
+              <span className="ebs-nav-drawer-index">0{index + 1}</span>
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            className="ebs-nav-drawer-cta"
+            style={{ transitionDelay: open ? "0.24s" : "0s" }}
+            onClick={() => setOpen(false)}
           >
-            <nav className="flex flex-col gap-1 px-5 py-4">
-              {nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-lg px-3 py-3 text-base font-semibold text-[#0A2540] hover:bg-[#f4f8f8] hover:text-[#20B2AA]"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+            Talk to us
+          </Link>
+        </div>
+      </div>
     </header>
   );
 }

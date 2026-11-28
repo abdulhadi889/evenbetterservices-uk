@@ -9,6 +9,8 @@ export const metadata: Metadata = {
 };
 
 const extra = [
+  { href: "/ai-services", label: "AI services" },
+  { href: "/digital-products", label: "Digital products" },
   { href: "/faqs", label: "FAQs" },
   { href: "/blog", label: "Blog" },
   { href: "/privacy", label: "Privacy Policy" },
@@ -17,32 +19,32 @@ const extra = [
 
 export default function SitemapPage() {
   return (
-    <div className="bg-white">
+    <div>
       <section className="mx-auto max-w-3xl px-5 pb-20 pt-32 sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#20B2AA]">Sitemap</p>
-        <h1 className="mt-3 text-4xl font-bold text-[#0A2540]">Find a page</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7af6ec]">Sitemap</p>
+        <h1 className="display mt-3 text-4xl text-white">Find a page</h1>
         <ul className="mt-8 space-y-3 text-base">
           {nav.map((item) => (
             <li key={item.href}>
-              <Link className="font-semibold text-[#0A2540] hover:text-[#20B2AA]" href={item.href}>
+              <Link className="font-semibold text-white hover:text-[#7af6ec]" href={item.href}>
                 {item.label}
               </Link>
             </li>
           ))}
           {extra.map((item) => (
             <li key={item.href}>
-              <Link className="font-semibold text-[#0A2540] hover:text-[#20B2AA]" href={item.href}>
+              <Link className="font-semibold text-white hover:text-[#7af6ec]" href={item.href}>
                 {item.label}
               </Link>
             </li>
           ))}
         </ul>
-        <h2 className="mt-12 text-2xl font-bold text-[#0A2540]">Services</h2>
+        <h2 className="display mt-12 text-2xl text-white">Services</h2>
         <ul className="mt-4 space-y-3">
           {services.map((service) => (
             <li key={service.slug}>
               <Link
-                className="font-semibold text-[#0A2540] hover:text-[#20B2AA]"
+                className="font-semibold text-white hover:text-[#7af6ec]"
                 href={`/services/${service.slug}`}
               >
                 {service.name}
