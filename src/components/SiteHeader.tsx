@@ -115,6 +115,7 @@ export function SiteHeader() {
           />
           {links.map((item, index) => {
             const active = isActive(pathname, item.match);
+            const featured = item.match === "services";
             return (
               <Link
                 key={item.href}
@@ -122,13 +123,20 @@ export function SiteHeader() {
                 ref={(node) => {
                   linkRefs.current[index] = node;
                 }}
-                className={`ebs-nav-link ${active ? "is-active" : ""}`}
+                className={`ebs-nav-link ${active ? "is-active" : ""} ${featured ? "is-featured" : ""}`}
                 style={{ "--i": index } as CSSProperties}
                 onMouseEnter={() => setHoverIndex(index)}
                 onFocus={() => setHoverIndex(index)}
                 onBlur={() => setHoverIndex(null)}
               >
-                {item.label}
+                {featured ? (
+                  <>
+                    <span className="ebs-nav-spark" aria-hidden />
+                    <span className="ebs-nav-featured-label">{item.label}</span>
+                  </>
+                ) : (
+                  item.label
+                )}
               </Link>
             );
           })}
@@ -153,18 +161,22 @@ export function SiteHeader() {
 
       <div className={`ebs-nav-overlay ${open ? "is-open" : ""}`} aria-hidden={!open}>
         <div className="ebs-nav-drawer">
-          {links.map((item, index) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="ebs-nav-drawer-link"
-              style={{ transitionDelay: open ? `${0.05 + index * 0.045}s` : "0s" }}
-              onClick={() => setOpen(false)}
-            >
-              <span className="ebs-nav-drawer-index">0{index + 1}</span>
-              {item.label}
-            </Link>
-          ))}
+          {links.map((item, index) => {
+            const featured = item.match === "services";
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`ebs-nav-drawer-link ${featured ? "is-featured" : ""}`}
+                style={{ transitionDelay: open ? `${0.05 + index * 0.045}s` : "0s" }}
+                onClick={() => setOpen(false)}
+              >
+                <span className="ebs-nav-drawer-index">0{index + 1}</span>
+                {featured ? <span className="ebs-nav-spark" aria-hidden /> : null}
+                {featured ? <span className="ebs-nav-featured-label">{item.label}</span> : item.label}
+              </Link>
+            );
+          })}
           <Link
             href="/contact"
             className="ebs-nav-drawer-cta"

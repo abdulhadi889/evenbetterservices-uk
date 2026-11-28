@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Newsreader, Outfit } from "next/font/google";
 import { AiServicesFloat } from "@/components/AiServicesFloat";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -17,12 +17,6 @@ const display = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
   weight: ["500", "600"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
   display: "swap",
 });
 

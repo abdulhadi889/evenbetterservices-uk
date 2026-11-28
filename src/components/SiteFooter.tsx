@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/BrandLockup";
-import { getServiceHref, isExternalService, services } from "@/content/services";
 import { site } from "@/content/site";
 
 const explore = [
@@ -18,9 +17,10 @@ const legal = [
   { href: "/sitemap", label: "Sitemap" },
 ];
 
-const legal = [
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
+const social = [
+  { href: site.social.facebook, label: "Facebook" },
+  { href: site.social.instagram, label: "Instagram" },
+  { href: site.social.linkedin, label: "LinkedIn" },
 ];
 
 export function SiteFooter() {

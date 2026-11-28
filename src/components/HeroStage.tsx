@@ -28,7 +28,13 @@ export function HeroStage({ lead }: { lead: string }) {
   };
 
   return (
-    <section className="hero-stage relative flex min-h-[calc(100svh-4.25rem)] items-center justify-center overflow-hidden bg-black px-4 py-8 sm:px-8 sm:py-10">
+    <section className="hero-stage relative flex min-h-[calc(100svh-4.25rem)] items-center justify-center overflow-hidden px-4 py-8 sm:px-8 sm:py-10">
+      <div className="hero-aurora" aria-hidden>
+        <span className="hero-orb hero-orb-teal" />
+        <span className="hero-orb hero-orb-amber" />
+        <span className="hero-orb hero-orb-rose" />
+        <span className="hero-orb hero-orb-gold" />
+      </div>
       <p className="ghost-title" aria-hidden>
         Even Better
       </p>
@@ -37,33 +43,39 @@ export function HeroStage({ lead }: { lead: string }) {
         <div className="stage-card flex flex-col overflow-hidden">
           {christmasPromo.active ? (
             <Link href={christmasPromo.href} className="hero-live-banner hero-live-banner-xmas">
-              <span className="hero-live-pulse" aria-hidden />
-              <span className="hero-live-tag">Live · {christmasPromo.title}</span>
-              <span className="hero-live-main">
-                <strong>{christmasPromo.discount}</strong> {christmasPromo.message}
+              <span className="xmas-lights" aria-hidden>
+                {Array.from({ length: 12 }, (_, bulb) => (
+                  <i key={bulb} />
+                ))}
               </span>
-              <span className="hero-live-action">{christmasPromo.cta} →</span>
+              <span className="xmas-shimmer" aria-hidden />
+              <span className="hero-live-lead">
+                <span className="hero-live-pulse" aria-hidden />
+                <span className="hero-live-tag">Live · {christmasPromo.title}</span>
+                <span className="xmas-badge">{christmasPromo.discount}</span>
+              </span>
+              <span className="hero-live-main">{christmasPromo.message}</span>
+              <span className="hero-live-action">
+                {christmasPromo.cta}
+                <span aria-hidden>→</span>
+              </span>
             </Link>
           ) : null}
 
-          <div className="px-6 pb-2 pt-8 text-center sm:px-12 sm:pt-10">
+          <div className="hero-copy px-5 pb-2 pt-8 text-center sm:px-12 sm:pt-10">
             <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="rounded-full bg-[#ff7a18] px-3 py-1 text-xs font-semibold text-[#1a0d04]">
-                Products · Services
-              </span>
-              <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">
-                Greater Manchester
-              </span>
+              <span className="hero-chip hero-chip-hot">Products · Services</span>
+              <span className="hero-chip hero-chip-place">Greater Manchester</span>
             </div>
-            <h1 className="mx-auto mt-5 max-w-3xl text-[2.35rem] font-semibold leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="hero-title mx-auto mt-5 max-w-3xl text-[2.35rem] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
               Welcome to Even Better Services
             </h1>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">{lead}</p>
+            <p className="hero-lead mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-base">{lead}</p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a href="#services" className="btn-brand rounded-full px-5 py-2.5 text-sm font-semibold">
+              <a href="#services" className="btn-brand hero-cta-primary rounded-full px-5 py-2.5 text-sm font-semibold">
                 Our services
               </a>
-              <a href="/ai-services" className="btn-light rounded-full px-5 py-2.5 text-sm font-semibold">
+              <a href="/ai-services" className="hero-cta-secondary rounded-full px-5 py-2.5 text-sm font-semibold">
                 AI services
               </a>
             </div>
