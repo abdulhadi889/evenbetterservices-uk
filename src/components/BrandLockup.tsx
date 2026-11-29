@@ -3,25 +3,16 @@ import { BrandMark } from "@/components/BrandMark";
 type Props = {
   size?: number;
   className?: string;
-  tone?: "light" | "dark";
 };
 
-/** Horizontal logo: globe plus Even Better (teal) and Services (navy). */
-export function BrandLockup({ size = 42, className = "", tone = "light" }: Props) {
+/** Horizontal logo: glowing globe with "Even Better" in teal over "Services". */
+export function BrandLockup({ size = 42, className = "" }: Props) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
       <BrandMark size={size} />
-      <span className="text-left leading-tight">
-        <span className="block text-[15px] font-bold tracking-tight text-[#1aa8a0] sm:text-base">
-          Even Better
-        </span>
-        <span
-          className={`block text-[15px] font-bold tracking-tight sm:text-base ${
-            tone === "dark" ? "text-white" : "text-[#d7deea]"
-          }`}
-        >
-          Services
-        </span>
+      <span className="text-left font-extrabold leading-[1.02] tracking-[-0.02em]">
+        <span className="text-gradient block text-[1.05rem] sm:text-[1.2rem]">Even Better</span>
+        <span className="block text-[1.05rem] text-white sm:text-[1.2rem]">Services</span>
       </span>
     </span>
   );

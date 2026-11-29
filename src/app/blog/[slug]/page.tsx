@@ -12,9 +12,7 @@ export function generateStaticParams() {
   return postSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/blog/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return { title: "Journal" };
@@ -34,35 +32,35 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
   return (
     <>
-      <PageHero eyebrow="Journal" title={post.title} description={post.excerpt}>
+      <PageHero eyebrow="Journal" title={post.title} description={post.excerpt} compact>
         <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-muted">
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
           <span aria-hidden>·</span>
           <span>{post.readingMinutes} min read</span>
           {post.tags.map((tag) => (
-            <span key={tag} className="rounded-full bg-white px-3 py-1 text-xs uppercase tracking-wide text-teal">
+            <span key={tag} className="chip">
               {tag}
             </span>
           ))}
         </div>
       </PageHero>
-      <article className="shell max-w-3xl py-14">
-        <div className="space-y-6 text-base leading-8 text-ink sm:text-lg">
+      <article className="shell max-w-3xl py-14 sm:py-16">
+        <div className="space-y-6 text-base leading-8 text-soft sm:text-lg">
           {post.body.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}
         </div>
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
           <Button href="/blog" variant="ghost">
-            All notes
+            ← All notes
           </Button>
           <Button href="/contact">Talk to us</Button>
         </div>
         {others.length ? (
-          <div className="mt-12 grid gap-3 sm:grid-cols-2">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
             {others.map((item) => (
-              <Link key={item.slug} href={`/blog/${item.slug}`} className="rounded-3xl border border-line bg-white p-5">
-                <h2 className="display text-2xl text-navy">{item.title}</h2>
+              <Link key={item.slug} href={`/blog/${item.slug}`} className="card card-hover p-6">
+                <h2 className="text-lg font-extrabold leading-snug text-white">{item.title}</h2>
                 <p className="mt-2 text-sm text-muted">{item.excerpt}</p>
               </Link>
             ))}

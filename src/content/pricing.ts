@@ -8,19 +8,19 @@ export const quoteShapes = [
     name: "A focused piece of help",
     examples: "A utility comparison, a document review, or a short planning call.",
     fee: "A fixed fee for a defined outcome.",
-    accent: "#0e7c74",
+    accent: "#19e3c4",
   },
   {
     name: "A scoped project",
     examples: "Care registration support, a holiday plan, or a growth roadmap.",
     fee: "A written project fee with stages and what is included.",
-    accent: "#e24b2c",
+    accent: "#ff7a3d",
   },
   {
     name: "Ongoing support",
     examples: "Back-office admin, CPD tracking, or regular staffing cover.",
     fee: "A monthly or retainer fee, reviewed as the workload changes.",
-    accent: "#e39b12",
+    accent: "#a855f7",
   },
 ] as const;
 

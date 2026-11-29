@@ -19,11 +19,6 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setVisible(true);
-      return;
-    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -73,10 +68,10 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           </span>
         </span>
 
-        <h3 className="display mt-4 text-[1.45rem] leading-tight text-white sm:text-[1.55rem]">{service.name}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#c3ccc8]">{service.short}</p>
+        <h3 className="mt-4 text-xl font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[1.35rem]">{service.name}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{service.short}</p>
         {service.notice ? (
-          <p className="mt-3 rounded-lg border border-[#ffb070]/35 bg-[#ff7a18]/12 px-3 py-2 text-xs leading-relaxed text-[#ffd7a8]">
+          <p className="notice mt-3 !text-xs">
             {service.notice}
           </p>
         ) : null}
@@ -85,7 +80,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           {features.map((feature) => (
             <li
               key={feature}
-              className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] leading-snug text-white/70"
+              className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-[11px] font-medium leading-snug text-soft"
             >
               {feature}
             </li>
@@ -94,15 +89,15 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 
         <div className={`service-expand ${open ? "is-open" : ""}`}>
           <div>
-            <p className="pt-4 text-sm leading-relaxed text-[#d5dbd8]">{service.summary}</p>
-            <p className="mt-3 text-xs text-white/45">
-              Ideal for: <span className="text-white/70">{service.idealFor}</span>
+            <p className="pt-4 text-sm leading-relaxed text-soft">{service.summary}</p>
+            <p className="mt-3 text-xs text-muted">
+              Ideal for: <span className="text-soft">{service.idealFor}</span>
             </p>
           </div>
         </div>
 
         <span
-          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold"
+          className="mt-5 inline-flex items-center gap-2 text-sm font-bold"
           style={{ color: service.accent }}
         >
           {open ? "Show less" : "Read more"}
@@ -113,16 +108,20 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       </button>
 
       <div className={`service-expand px-5 sm:px-6 ${open ? "is-open" : ""}`}>
-        <div className="pb-5 sm:pb-6">
-          <ServiceNavLink
-            service={service}
-            className="inline-flex rounded-full px-4 py-2 text-sm font-semibold text-[#0c0c0e] transition hover:brightness-110"
-            style={{ background: service.accent }}
-          >
-            {isExternalService(service)
-              ? service.externalLabel ?? "Open external site"
-              : "Open service page"}
-          </ServiceNavLink>
+        {/* Padding lives on the inner div so the collapsed row can shrink to zero. */}
+        <div>
+          <div className="pb-5 sm:pb-6">
+            <ServiceNavLink
+              service={service}
+              className="btn btn-sm text-[#04101f] hover:brightness-110"
+              style={{ background: service.accent }}
+              tabIndex={open ? undefined : -1}
+            >
+              {isExternalService(service)
+                ? service.externalLabel ?? "Open external site"
+                : "Open service page"}
+            </ServiceNavLink>
+          </div>
         </div>
       </div>
     </article>

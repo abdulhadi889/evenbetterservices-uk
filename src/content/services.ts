@@ -84,6 +84,12 @@ export function isExternalService(service: Pick<Service, "externalHref">) {
   return Boolean(service.externalHref);
 }
 
+/** Name without the "Even Better" prefix, for menus and tiles. */
+export function serviceShortName(service: Pick<Service, "name">) {
+  const short = service.name.replace(/^Even Better\s+/i, "");
+  return short === "AI" ? "AI Solutions" : short;
+}
+
 /** Core brand services plus software, AI and product engineering. */
 export const services: Service[] = [
   {
@@ -98,7 +104,7 @@ export const services: Service[] = [
       "Safe rollout plans for real business teams",
     ],
     idealFor: "Businesses ready to automate and productise with AI",
-    accent: "#ff7a18",
+    accent: "#ff7a3d",
     category: "software",
   },
   {
@@ -113,7 +119,7 @@ export const services: Service[] = [
       "Production-ready ML pipelines",
     ],
     idealFor: "Teams with data who need reliable predictions",
-    accent: "#38bdf8",
+    accent: "#a855f7",
     category: "software",
   },
   {
@@ -128,7 +134,7 @@ export const services: Service[] = [
       "Edge and cloud vision deployment",
     ],
     idealFor: "Operations, retail, care and industrial teams",
-    accent: "#a78bfa",
+    accent: "#ec4899",
     category: "software",
   },
   {
@@ -143,7 +149,7 @@ export const services: Service[] = [
       "Hardware-to-cloud product experiences",
     ],
     idealFor: "Product and engineering teams building connected devices",
-    accent: "#2ec4b6",
+    accent: "#19e3c4",
     category: "software",
   },
   {
@@ -158,7 +164,7 @@ export const services: Service[] = [
       "Maintainable, production-ready codebases",
     ],
     idealFor: "Organisations needing tailored software, not off-the-shelf limits",
-    accent: "#f59e0b",
+    accent: "#3b82f6",
     category: "software",
   },
   {
@@ -188,7 +194,7 @@ export const services: Service[] = [
       "Push notifications and device-ready UX",
     ],
     idealFor: "Businesses serving users on phones and tablets",
-    accent: "#fb7185",
+    accent: "#22c55e",
     category: "software",
   },
   {
@@ -203,7 +209,7 @@ export const services: Service[] = [
       "Monitoring, security and cost control",
     ],
     idealFor: "Teams launching or scaling digital products",
-    accent: "#94a3b8",
+    accent: "#818cf8",
     category: "software",
   },
   {
@@ -218,7 +224,7 @@ export const services: Service[] = [
       "Trauma-informed practice sessions",
     ],
     idealFor: "Individuals, carers and UK businesses",
-    accent: "#2ec4b6",
+    accent: "#f59e0b",
     category: "business",
     externalHref: TRAINING_SITE_URL,
     externalLabel: "Visit Even Better Training",
@@ -250,7 +256,7 @@ export const services: Service[] = [
       "Safety, comfort and trusted local guides",
     ],
     idealFor: "Families looking for friendly, well-planned travel",
-    accent: "#5eead4",
+    accent: "#fb7185",
     category: "business",
   },
   {
@@ -265,7 +271,7 @@ export const services: Service[] = [
       "Safe, person-centred care standards",
     ],
     idealFor: "Existing and new care operators",
-    accent: "#22d3ee",
+    accent: "#34d399",
     category: "business",
     notice:
       "Still taking enquiries — fully booked until February 2027. Enquire now to join the waiting list.",
@@ -282,7 +288,7 @@ export const services: Service[] = [
       "Sourced for value and reliability",
     ],
     idealFor: "SME operators and office teams",
-    accent: "#67e8f9",
+    accent: "#eab308",
     category: "business",
   },
   {
@@ -297,7 +303,7 @@ export const services: Service[] = [
       "Time freed for core business work",
     ],
     idealFor: "Growing companies needing back-office help",
-    accent: "#2dd4bf",
+    accent: "#c084fc",
     category: "business",
   },
   {
@@ -328,7 +334,7 @@ export const services: Service[] = [
       "Quality with fair pricing",
     ],
     idealFor: "Households and individual customers",
-    accent: "#34d399",
+    accent: "#f472b6",
     category: "business",
   },
   {
@@ -343,7 +349,7 @@ export const services: Service[] = [
       "Clear recommendation — UW is the provider",
     ],
     idealFor: "Homes and small businesses reviewing utility bills",
-    accent: "#7dd3fc",
+    accent: "#84cc16",
     category: "business",
     externalHref: UW_PARTNER_SIGNUP_URL,
     externalLabel: "Get a no-obligation UW quote",

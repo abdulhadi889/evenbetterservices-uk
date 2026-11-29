@@ -21,19 +21,20 @@ const images: Record<string, string> = {
   utilities: "/services/utilities.jpg",
 };
 
+export function serviceImage(slug: string) {
+  return images[slug] ?? images["ai-solutions"];
+}
+
 /** Real service photograph with a light hover motion only. */
 export function ServiceVisual({ slug, accent }: { slug: string; accent: string }) {
-  const src = images[slug] ?? images["ai-solutions"];
-
   return (
     <div className="service-visual" style={{ "--accent": accent } as CSSProperties} aria-hidden>
       <Image
         className="service-visual-photo"
-        src={src}
+        src={serviceImage(slug)}
         alt=""
         fill
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        quality={65}
       />
       <div className="service-visual-veil" />
     </div>

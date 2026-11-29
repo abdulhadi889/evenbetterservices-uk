@@ -10,11 +10,6 @@ function ProductCard({ item, index }: { item: ProductItem; index: number }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setVisible(true);
-      return;
-    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -39,12 +34,9 @@ function ProductCard({ item, index }: { item: ProductItem; index: number }) {
         } as CSSProperties
       }
     >
-      <div className="product-card-shine" aria-hidden />
-      <p className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: item.accent }}>
-        {item.tag}
-      </p>
-      <h3 className="mt-3 text-lg font-semibold text-white">{item.name}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-white/65">{item.blurb}</p>
+      <span className="chip">{item.tag}</span>
+      <h3 className="mt-4 text-lg font-extrabold tracking-[-0.01em] text-white">{item.name}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{item.blurb}</p>
       <span className="product-card-bar" aria-hidden />
     </article>
   );

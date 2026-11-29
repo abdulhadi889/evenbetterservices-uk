@@ -18,13 +18,14 @@ export default function FaqsPage() {
         eyebrow="FAQs"
         title="Straight answers before you get in touch."
         description="Who we help, how fees are set, and what happens after you send a message."
+        compact
       >
         <Button href="/contact" variant="secondary">
           Still unsure? Contact us
         </Button>
       </PageHero>
-      <section className="shell max-w-3xl py-14 sm:py-16">
-        <div className="panel px-5 sm:px-7">
+      <section className="section pt-12">
+        <div className="shell max-w-4xl">
           <FaqAccordion items={faqs} />
         </div>
       </section>

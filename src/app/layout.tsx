@@ -1,27 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Outfit } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { AiServicesFloat } from "@/components/AiServicesFloat";
+import { PromoBar } from "@/components/PromoBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const sans = Outfit({
-  variable: "--font-inter",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const display = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#fff6ee",
+  themeColor: "#030a18",
   width: "device-width",
   initialScale: 1,
 };
@@ -71,9 +65,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${sans.variable} ${display.variable} h-full`}>
-      <body className="canvas min-h-full bg-black text-[#f4f1ea] antialiased">
+    <html lang="en-GB" className={`${jakarta.variable} h-full`}>
+      <body className="min-h-full">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SiteHeader />
+        <PromoBar />
         <main className="min-h-full">{children}</main>
         <SiteFooter />
         <AiServicesFloat />

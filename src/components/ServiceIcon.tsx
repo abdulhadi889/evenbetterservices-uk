@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Service } from "@/content/services";
 
 /** Distinct geometric logos per service — refined line marks. */
@@ -176,14 +177,10 @@ export function ServiceLogo({
   size?: "sm" | "md" | "lg";
 }) {
   const box =
-    size === "lg" ? "h-12 w-12" : size === "sm" ? "h-8 w-8" : "h-10 w-10";
-  const icon = size === "lg" ? "h-6 w-6" : size === "sm" ? "h-4 w-4" : "h-5 w-5";
+    size === "lg" ? "h-14 w-14" : size === "sm" ? "h-9 w-9 !rounded-[0.7rem]" : "h-11 w-11";
+  const icon = size === "lg" ? "h-7 w-7" : size === "sm" ? "h-[1.15rem] w-[1.15rem]" : "h-5 w-5";
   return (
-    <span
-      className={`inline-flex ${box} shrink-0 items-center justify-center rounded-xl border border-line bg-white`}
-      style={{ color: accent, boxShadow: `inset 0 0 0 6px ${accent}22` }}
-      aria-hidden
-    >
+    <span className={`icon-plate ${box}`} style={{ "--accent": accent } as CSSProperties} aria-hidden>
       <ServiceIcon slug={slug} className={icon} color="currentColor" />
     </span>
   );

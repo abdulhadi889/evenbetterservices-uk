@@ -4,10 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandLockup } from "@/components/BrandLockup";
+import { ServiceLogo } from "@/components/ServiceIcon";
 import {
   businessServices,
   getServiceHref,
   isExternalService,
+  serviceShortName,
   softwareServices,
   type Service,
 } from "@/content/services";
@@ -21,10 +23,6 @@ const links = [
 
 const servicesIndex = links.findIndex((item) => item.match === "services");
 
-function serviceLabel(name: string) {
-  return name.replace(/^Even Better\s+/i, "");
-}
-
 function ServiceMenuLink({
   service,
   className,
@@ -37,9 +35,9 @@ function ServiceMenuLink({
   const style = { "--accent": service.accent } as CSSProperties;
   const content = (
     <>
-      <span className="ebs-service-dot" aria-hidden />
+      <ServiceLogo slug={service.slug} accent={service.accent} size="sm" />
       <span className="ebs-service-copy">
-        <span className="ebs-service-name">{serviceLabel(service.name)}</span>
+        <span className="ebs-service-name">{serviceShortName(service)}</span>
         <span className="ebs-service-short">{service.short}</span>
       </span>
     </>
@@ -80,7 +78,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [lastPathname, setLastPathname] = useState(pathname);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesCloseTimer = useRef<number | null>(null);
@@ -88,15 +86,16 @@ export function SiteHeader() {
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
 
-  const activeIndex = Math.max(
-    0,
-    links.findIndex((item) => isActive(pathname, item.match)),
-  );
+  // -1 on pages outside the main links (e.g. /ai-services): no pill is shown.
+  const activeIndex = links.findIndex((item) => isActive(pathname, item.match));
   const focusIndex = hoverIndex ?? activeIndex;
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // Close menus on navigation (reset during render instead of in an effect).
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setOpen(false);
+    setServicesOpen(false);
+  }
 
   const showServices = () => {
     if (servicesCloseTimer.current) window.clearTimeout(servicesCloseTimer.current);
@@ -112,10 +111,6 @@ export function SiteHeader() {
     }, 280);
   };
 
-  useEffect(() => {
-    setOpen(false);
-    setServicesOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     let ticking = false;
@@ -136,7 +131,10 @@ export function SiteHeader() {
     const update = () => {
       const link = linkRefs.current[focusIndex];
       const nav = navRef.current;
-      if (!link || !nav) return;
+      if (!link || !nav) {
+        setIndicator((current) => ({ ...current, ready: false }));
+        return;
+      }
       const navBox = nav.getBoundingClientRect();
       const linkBox = link.getBoundingClientRect();
       setIndicator({
@@ -166,10 +164,10 @@ export function SiteHeader() {
   }, [open, servicesOpen]);
 
   return (
-    <header className={`ebs-nav ${scrolled ? "is-scrolled" : ""} ${mounted ? "is-mounted" : ""}`}>
+    <header className={`ebs-nav ${scrolled ? "is-scrolled" : ""}`}>
       <div className="ebs-nav-shell">
         <Link href="/" aria-label="Even Better Services home" className="ebs-nav-brand">
-          <BrandLockup size={32} tone="dark" />
+          <BrandLockup size={40} />
         </Link>
 
         <nav
@@ -201,10 +199,7 @@ export function SiteHeader() {
                 ref={(node) => {
                   linkRefs.current[index] = node;
                 }}
-                className={`ebs-nav-link ${active ? "is-active" : ""} ${featured ? "is-featured" : ""} ${
-                  featured && servicesOpen ? "is-open" : ""
-                }`}
-                style={{ "--i": index } as CSSProperties}
+                className={`ebs-nav-link ${active ? "is-active" : ""} ${featured && servicesOpen ? "is-open" : ""}`}
                 aria-expanded={featured ? servicesOpen : undefined}
                 aria-haspopup={featured ? "true" : undefined}
                 onMouseEnter={() => {
@@ -227,22 +222,15 @@ export function SiteHeader() {
                   hideServices();
                 }}
               >
-                {featured ? (
-                  <>
-                    <span className="ebs-nav-spark" aria-hidden />
-                    <span className="ebs-nav-featured-label">{item.label}</span>
-                    <span className="ebs-nav-caret" aria-hidden />
-                  </>
-                ) : (
-                  item.label
-                )}
+                {item.label}
+                {featured ? <span className="ebs-nav-caret" aria-hidden /> : null}
               </Link>
             );
           })}
         </nav>
 
-        <Link href="/contact" className="ebs-nav-cta">
-          <span>Talk to us</span>
+        <Link href="/contact" className="ebs-nav-cta btn btn-primary">
+          Talk to us
         </Link>
 
         <button
@@ -304,7 +292,13 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className={`ebs-nav-overlay ${open ? "is-open" : ""}`} aria-hidden={!open}>
+      <div
+        className={`ebs-nav-overlay ${open ? "is-open" : ""}`}
+        aria-hidden={!open}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setOpen(false);
+        }}
+      >
         <div className="ebs-nav-drawer">
           {links.map((item, index) => {
             const featured = item.match === "services";
@@ -312,13 +306,12 @@ export function SiteHeader() {
               <div key={item.href}>
                 <Link
                   href={item.href}
-                  className={`ebs-nav-drawer-link ${featured ? "is-featured" : ""}`}
+                  className={`ebs-nav-drawer-link ${isActive(pathname, item.match) ? "is-active" : ""}`}
                   style={{ transitionDelay: open ? `${0.05 + index * 0.045}s` : "0s" }}
                   onClick={() => setOpen(false)}
                 >
                   <span className="ebs-nav-drawer-index">0{index + 1}</span>
-                  {featured ? <span className="ebs-nav-spark" aria-hidden /> : null}
-                  {featured ? <span className="ebs-nav-featured-label">{item.label}</span> : item.label}
+                  {item.label}
                 </Link>
                 {featured ? (
                   <div className="ebs-drawer-services">
@@ -337,7 +330,7 @@ export function SiteHeader() {
           })}
           <Link
             href="/contact"
-            className="ebs-nav-drawer-cta"
+            className="ebs-nav-drawer-cta btn btn-primary"
             style={{ transitionDelay: open ? "0.24s" : "0s" }}
             onClick={() => setOpen(false)}
           >

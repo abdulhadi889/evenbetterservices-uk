@@ -1,51 +1,47 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
+import { FadeIn } from "@/components/FadeIn";
+import { PRICE_EXCLUDES_VAT, rotatingOffers } from "@/content/offers";
 
-const pillars = [
-  {
-    title: "Services",
-    copy: "Training, care, growth, travel, staffing and utilities — practical help under one brand.",
-    accent: "#ff7a18",
-    href: "#services",
-  },
-  {
-    title: "AI services",
-    copy: "Websites, chatbots, automation and more — from £99. All prices excluding VAT.",
-    accent: "#34d399",
-    href: "/ai-services",
-  },
-  {
-    title: "Product ranges",
-    copy: "Household essentials and business product packs chosen for quality and day-to-day usefulness.",
-    accent: "#67e8f9",
-    href: "#products",
-  },
-] as const;
-
-export function HomeIntro({ paragraphs }: { paragraphs: string[] }) {
+/** AI & digital offers band on the home page, with the "from £99" prices. */
+export function HomeIntro({ paragraph }: { paragraph: string }) {
   return (
-    <section className="home-intro">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-        <div className="max-w-2xl">
-          <p className="text-sm font-medium text-[#e4d2b0]">What we offer</p>
-          <h2 className="display mt-3 text-3xl text-white sm:text-4xl">
-            Services, AI offers and everyday ranges.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#c3ccc8]">{paragraphs[0]}</p>
-        </div>
+    <section className="section section-glow">
+      <div className="shell">
+        <FadeIn className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+          <div>
+            <p className="eyebrow is-violet">AI &amp; digital offers</p>
+            <h2 className="display mt-4 text-4xl sm:text-5xl">
+              Launch faster with <span className="text-gradient-violet">AI from £99.</span>
+            </h2>
+          </div>
+          <p className="lead">{paragraph}</p>
+        </FadeIn>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {pillars.map((item) => (
-            <a key={item.title} href={item.href} className="home-intro-card" style={{ "--accent": item.accent } as CSSProperties}>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: item.accent }}>
-                {item.title}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-white/70">{item.copy}</p>
-              <span className="mt-5 inline-flex text-sm font-semibold text-white">
-                See more →
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {rotatingOffers.map((offer) => (
+            <Link
+              key={offer.id}
+              href={offer.href}
+              className="offer-card"
+              style={{ "--accent": offer.accent } as CSSProperties}
+            >
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="text-base font-extrabold text-white">{offer.label}</span>
+                <span className="offer-price">{offer.price}</span>
               </span>
-            </a>
+              <span className="text-sm leading-relaxed text-muted">{offer.blurb}</span>
+              <span className="mt-2 text-xs font-bold" style={{ color: offer.accent }}>
+                {offer.cta} →
+              </span>
+            </Link>
           ))}
+          <Link href="/ai-services" className="offer-card justify-center border-dashed text-center" style={{ "--accent": "#ff7a3d" } as CSSProperties}>
+            <span className="text-base font-extrabold text-orange">See every AI service →</span>
+            <span className="text-xs text-muted">Voice, WhatsApp, chatbots, apps &amp; more</span>
+          </Link>
         </div>
+        <p className="mt-4 text-xs text-muted">{PRICE_EXCLUDES_VAT}</p>
       </div>
     </section>
   );

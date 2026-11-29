@@ -13,9 +13,10 @@ const aiItems = studioDigitalProducts.filter(
     item.id === "android-ios-applications",
 );
 
+/** Collapsible shortcut to the AI offers; starts closed so it never covers page content. */
 export function AiServicesFloat() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   if (pathname.startsWith("/ai-services")) return null;
 
@@ -27,13 +28,18 @@ export function AiServicesFloat() {
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        <span>AI services</span>
-        <span aria-hidden>{open ? "−" : "+"}</span>
+        <span className="inline-flex items-center gap-2">
+          <span className="ai-float-spark" aria-hidden />
+          AI services
+        </span>
+        <span aria-hidden className="text-base leading-none">
+          {open ? "−" : "+"}
+        </span>
       </button>
 
       {open ? (
         <div className="ai-float-panel">
-          <p className="ai-float-kicker">Explore AI & digital</p>
+          <p className="mb-2 text-xs text-muted">Explore AI &amp; digital — from £99</p>
           <ul className="ai-float-list">
             {aiItems.map((item) => (
               <li key={item.id}>
@@ -44,8 +50,8 @@ export function AiServicesFloat() {
               </li>
             ))}
           </ul>
-          <Link href="/ai-services" className="ai-float-all">
-            All AI services →
+          <Link href="/ai-services" className="btn-link mt-3 text-sm">
+            All AI services <span className="arrow">→</span>
           </Link>
         </div>
       ) : null}

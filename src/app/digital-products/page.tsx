@@ -25,30 +25,30 @@ export default function DigitalProductsPage() {
         compact
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/contact" className="btn-brand rounded-full px-5 py-2.5 text-sm font-semibold">
+          <Link href="/contact" className="btn btn-primary">
             Talk to us
           </Link>
           <a
             href={`${STUDIO_URL}/services`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-light rounded-full px-5 py-2.5 text-sm font-semibold"
+            className="btn btn-outline"
           >
             Open studio site ↗
           </a>
         </div>
       </PageHero>
 
-      <DigitalProductsSection compact hideIntro detailsBase="/digital-products" />
+      <DigitalProductsSection hideIntro detailsBase="/digital-products" />
 
-      <section className="border-t border-white/10">
+      <section className="border-t border-line">
         <div className="mx-auto max-w-6xl space-y-16 px-5 py-14 sm:px-8 sm:py-20">
           <FadeIn className="max-w-2xl">
-            <p className="text-sm font-medium text-[#20b2aa]">Full detail</p>
-            <h2 className="display mt-3 text-3xl text-white sm:text-4xl">
+            <p className="eyebrow">Full detail</p>
+            <h2 className="display mt-4 text-3xl sm:text-4xl">
               Everything we offer in digital products
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#c3ccc8]">
+            <p className="mt-4 text-base leading-relaxed text-soft">
               Each product below includes who it is for, what you get and a path to continue on the studio site or enquire with us.
             </p>
           </FadeIn>
@@ -76,16 +76,16 @@ export default function DigitalProductsPage() {
                     <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: item.accent }}>
                       {item.kind}
                     </p>
-                    <h3 className="display mt-3 text-2xl text-white sm:text-3xl">{item.name}</h3>
-                    <p className="mt-4 text-base leading-relaxed text-[#c3ccc8]">{item.summary}</p>
-                    <p className="mt-4 text-sm text-white/55">
-                      <span className="font-medium text-white/80">Ideal for:</span> {item.idealFor}
+                    <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-3xl">{item.name}</h3>
+                    <p className="mt-4 text-base leading-relaxed text-soft">{item.summary}</p>
+                    <p className="mt-4 text-sm text-muted">
+                      <span className="font-medium text-white">Ideal for:</span> {item.idealFor}
                     </p>
                     <ul className="mt-6 space-y-2.5">
                       {item.outcomes.map((outcome) => (
                         <li
                           key={outcome}
-                          className="flex gap-3 border-b border-white/8 pb-2.5 text-sm leading-relaxed text-[#d5dbd8] last:border-0 last:pb-0"
+                          className="flex gap-3 border-b border-line pb-2.5 text-sm leading-relaxed text-soft last:border-0 last:pb-0"
                         >
                           <span
                             className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
@@ -99,7 +99,7 @@ export default function DigitalProductsPage() {
                     <div className="mt-8 flex flex-wrap gap-3">
                       <Link
                         href={`/contact?service=${encodeURIComponent(item.name)}`}
-                        className="btn-brand rounded-full px-4 py-2.5 text-sm font-semibold"
+                        className="btn btn-primary btn-sm"
                       >
                         Enquire about this
                       </Link>
@@ -107,7 +107,7 @@ export default function DigitalProductsPage() {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-light rounded-full px-4 py-2.5 text-sm font-semibold"
+                        className="btn btn-outline btn-sm"
                       >
                         Open on studio ↗
                       </a>

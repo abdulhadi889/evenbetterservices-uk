@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/BrandLockup";
+import { serviceShortName, services } from "@/content/services";
 import { site } from "@/content/site";
+import { ServiceNavLink } from "@/components/ServiceNavLink";
 
 const explore = [
   { href: "/services", label: "Services" },
   { href: "/ai-services", label: "AI services" },
   { href: "/digital-products", label: "Digital products" },
-  { href: site.studio.href, label: "Studio site", external: true },
+  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
+  { href: "/faqs", label: "FAQs" },
+  { href: "/blog", label: "Journal" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -23,89 +27,33 @@ const social = [
   { href: site.social.linkedin, label: "LinkedIn" },
 ];
 
+const featuredServices = services.slice(0, 8);
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="site-footer-glow" aria-hidden />
-      <div className="relative mx-auto max-w-6xl px-5 pt-14 sm:px-8">
-        <div className="site-footer-banner">
+      <div className="shell pt-16">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffb070]">Next step</p>
-            <h2 className="display mt-3 text-3xl text-white sm:text-4xl">Ready to talk?</h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65">
-              Software, products or everyday support — send a message and we will guide you from there.
+            <BrandLockup size={44} />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
+              Software, AI and trusted everyday support — based in Greater Manchester, serving the whole UK.
             </p>
-          </div>
-          <Link href="/contact" className="btn-brand rounded-full px-5 py-3 text-sm font-semibold">
-            Get in touch
-          </Link>
-        </div>
-
-        <div className="mt-12 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-[1.2fr_0.8fr_0.8fr_0.9fr]">
-          <div>
-            <BrandLockup size={36} tone="dark" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
-              AI, software and trusted multi-service support based in Greater Manchester.
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">Explore</p>
-            <ul className="mt-4 space-y-2.5">
-              {explore.map((item) => (
-                <li key={item.href}>
-                  {"external" in item && item.external ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium text-white/75 transition hover:text-white"
-                    >
-                      {item.label} ↗
-                    </a>
-                  ) : (
-                    <Link href={item.href} className="text-sm font-medium text-white/75 transition hover:text-white">
-                      {item.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">Legal</p>
-            <ul className="mt-4 space-y-2.5">
-              {legal.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="text-sm font-medium text-white/75 transition hover:text-white">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">Contact</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-              <li>{site.location}</li>
-              <li>
-                <a className="transition hover:text-white" href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
-              </li>
-              <li>
-                <a className="transition hover:text-white" href={site.phoneHref}>
-                  {site.phone}
-                </a>
-              </li>
-            </ul>
-            <ul className="mt-5 flex flex-wrap gap-3">
+            <a href={`mailto:${site.email}`} className="link mt-6 inline-block text-sm font-semibold">
+              {site.email}
+            </a>
+            <br />
+            <a href={site.phoneHref} className="link mt-2 inline-block text-sm font-semibold">
+              {site.phone}
+            </a>
+            <ul className="mt-6 flex flex-wrap gap-2">
               {social.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-white/70 transition hover:border-[#20b2aa]/50 hover:text-white"
+                    className="inline-flex rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-soft transition hover:border-teal/60 hover:text-white"
                   >
                     {item.label}
                   </a>
@@ -113,10 +61,60 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Explore</p>
+            <ul className="mt-5 space-y-3">
+              {explore.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="footer-link">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Popular services</p>
+            <ul className="mt-5 space-y-3">
+              {featuredServices.map((service) => (
+                <li key={service.slug}>
+                  <ServiceNavLink service={service} className="footer-link">
+                    {serviceShortName(service)}
+                  </ServiceNavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Legal</p>
+            <ul className="mt-5 space-y-3">
+              {legal.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="footer-link">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a href={site.studio.href} target="_blank" rel="noopener noreferrer" className="footer-link">
+                  Studio site ↗
+                </a>
+              </li>
+              <li>
+                <a href={site.sister.href} target="_blank" rel="noopener noreferrer" className="footer-link">
+                  {site.sister.label} ↗
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Even Better Services | All rights reserved</p>
+        <div className="divider mt-14" />
+        <div className="flex flex-col gap-2 py-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Even Better Services. All rights reserved.</p>
           <p>Greater Manchester · United Kingdom</p>
         </div>
       </div>

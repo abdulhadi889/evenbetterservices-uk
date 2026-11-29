@@ -4,12 +4,9 @@ import type { ReactNode } from "react";
 type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
-  primary:
-    "btn-brand inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-semibold transition disabled:cursor-wait disabled:opacity-70",
-  secondary:
-    "btn-light inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-semibold",
-  ghost:
-    "inline-flex items-center gap-1.5 text-sm font-semibold text-[#7af6ec] transition hover:text-white",
+  primary: "btn btn-primary",
+  secondary: "btn btn-outline",
+  ghost: "btn-link",
 };
 
 function isExternalHref(href: string) {

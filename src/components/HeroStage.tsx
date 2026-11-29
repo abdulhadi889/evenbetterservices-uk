@@ -1,131 +1,113 @@
-"use client";
-
 import Link from "next/link";
-import { type CSSProperties, useEffect, useState } from "react";
-import { christmasPromo, PRICE_EXCLUDES_VAT, rotatingOffers } from "@/content/offers";
+import type { CSSProperties } from "react";
+import { HeroRibbons } from "@/components/HeroRibbons";
+import { ServiceIcon } from "@/components/ServiceIcon";
+import { ServiceNavLink } from "@/components/ServiceNavLink";
+import {
+  businessServices,
+  serviceShortName,
+  services,
+  softwareServices,
+  type Service,
+} from "@/content/services";
 
-const ROTATE_MS = 4800;
-
-export function HeroStage({ lead }: { lead: string }) {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [tick, setTick] = useState(0);
-  const offer = rotatingOffers[index] ?? rotatingOffers[0];
-
-  useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setIndex((value) => (value + 1) % rotatingOffers.length);
-      setTick((value) => value + 1);
-    }, ROTATE_MS);
-    return () => window.clearInterval(id);
-  }, [paused]);
-
-  const go = (direction: -1 | 1) => {
-    setIndex((value) => (value + direction + rotatingOffers.length) % rotatingOffers.length);
-    setTick((value) => value + 1);
-  };
-
+function ServiceTile({ service, index }: { service: Service; index: number }) {
   return (
-    <section className="hero-stage relative flex min-h-[calc(100svh-4.25rem)] items-center justify-center overflow-hidden px-4 py-8 sm:px-8 sm:py-10">
-      <div className="hero-aurora" aria-hidden>
-        <span className="hero-orb hero-orb-teal" />
-        <span className="hero-orb hero-orb-amber" />
-        <span className="hero-orb hero-orb-rose" />
-        <span className="hero-orb hero-orb-gold" />
-      </div>
-      <p className="ghost-title" aria-hidden>
-        Even Better
-      </p>
+    <ServiceNavLink
+      service={service}
+      className="tile"
+      style={{ "--accent": service.accent, "--i": index } as CSSProperties}
+      title={service.short}
+    >
+      {service.statusLabel ? <span className="tile-badge">Soon</span> : null}
+      <span className="icon-plate">
+        <ServiceIcon slug={service.slug} className="h-6 w-6" />
+      </span>
+      <span className="tile-label">{serviceShortName(service)}</span>
+    </ServiceNavLink>
+  );
+}
 
-      <div className="relative z-10 flex w-full max-w-5xl flex-col gap-4">
-        <div className="stage-card flex flex-col overflow-hidden">
-          {christmasPromo.active ? (
-            <Link href={christmasPromo.href} className="hero-live-banner hero-live-banner-xmas">
-              <span className="xmas-lights" aria-hidden>
-                {Array.from({ length: 12 }, (_, bulb) => (
-                  <i key={bulb} />
-                ))}
+const groups = [
+  { title: "Software & AI", items: softwareServices },
+  { title: "Everyday services", items: businessServices },
+];
+
+export function HeroStage() {
+  return (
+    <section className="hero">
+      <HeroRibbons />
+
+      <div className="shell relative text-center">
+        <div className="hero-enter">
+          <p className="hero-kicker">Greater Manchester. UK-wide support.</p>
+          <h1 className="hero-title">
+            Your next chapter.
+            <br />
+            <span className="text-gradient">Even better.</span>
+          </h1>
+          <p className="hero-lead">
+            Software, AI and everyday support for businesses, individuals and families. Based in Greater
+            Manchester. Serving the UK.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <a href="#services" className="btn btn-primary btn-lg">
+              Explore services
+              <span className="arrow" aria-hidden>
+                →
               </span>
-              <span className="xmas-shimmer" aria-hidden />
-              <span className="hero-live-lead">
-                <span className="hero-live-pulse" aria-hidden />
-                <span className="hero-live-tag">Live · {christmasPromo.title}</span>
-                <span className="xmas-badge">{christmasPromo.discount}</span>
-              </span>
-              <span className="hero-live-main">{christmasPromo.message}</span>
-              <span className="hero-live-action">
-                {christmasPromo.cta}
-                <span aria-hidden>→</span>
-              </span>
+            </a>
+            <Link href="/ai-services" className="btn btn-outline btn-lg">
+              Discover AI
             </Link>
-          ) : null}
-
-          <div className="hero-copy px-5 pb-2 pt-8 text-center sm:px-12 sm:pt-10">
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="hero-chip hero-chip-hot">Products · Services</span>
-              <span className="hero-chip hero-chip-place">Greater Manchester</span>
-            </div>
-            <h1 className="hero-title mx-auto mt-5 max-w-3xl text-[2.35rem] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-              Welcome to Even Better Services
-            </h1>
-            <p className="hero-lead mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-base">{lead}</p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a href="#services" className="btn-brand hero-cta-primary rounded-full px-5 py-2.5 text-sm font-semibold">
-                Our services
-              </a>
-              <a href="/ai-services" className="hero-cta-secondary rounded-full px-5 py-2.5 text-sm font-semibold">
-                AI services
-              </a>
-            </div>
-          </div>
-
-          <div className="horizon" aria-hidden>
-            <div className="light-arc" />
           </div>
         </div>
+      </div>
 
-        <div
-          className="hero-spotlight"
-          style={{ "--accent": offer.accent } as CSSProperties}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <div key={`bar-${tick}`} className={`hero-spotlight-progress ${paused ? "is-paused" : ""}`} aria-hidden />
-
-          <div className="hero-spotlight-inner">
-            <div className="hero-spotlight-copy">
-              <p className="hero-spotlight-kicker">
-                <span className="hero-live-pulse is-teal" aria-hidden />
-                Now featuring
-              </p>
-              <div key={offer.id} className="hero-spotlight-swap">
-                <h2 className="hero-spotlight-title">{offer.label}</h2>
-                <p className="hero-spotlight-price">{offer.price}</p>
-              </div>
+      <div className="hero-services shell" aria-label={`All ${services.length} services`}>
+        {groups.map((group, groupIndex) => {
+          // Stagger tiles across both rows; the first row ends with the "All services" tile.
+          const offset = groupIndex === 0 ? 0 : softwareServices.length + 1;
+          return (
+          <div key={group.title} className="hero-group">
+            <div className="hero-group-head">
+              <h2>{group.title}</h2>
+              <span className="count">{group.items.length}</span>
+              <span aria-hidden />
             </div>
-
-            <div className="hero-spotlight-actions">
-              <Link href={offer.href} className="hero-spotlight-cta">
-                {offer.cta}
-              </Link>
-              <div className="hero-spotlight-nav">
-                <button type="button" aria-label="Previous offer" onClick={() => go(-1)}>
-                  ←
-                </button>
-                <span>
-                  {index + 1}/{rotatingOffers.length}
-                </span>
-                <button type="button" aria-label="Next offer" onClick={() => go(1)}>
-                  →
-                </button>
-              </div>
+            <div className="tile-grid">
+              {group.items.map((service, index) => (
+                <ServiceTile key={service.slug} service={service} index={offset + index} />
+              ))}
+              {groupIndex === 0 ? (
+                <Link
+                  href="/services"
+                  className="tile tile-all"
+                  style={{ "--i": group.items.length } as CSSProperties}
+                >
+                  <span className="icon-plate">
+                    <svg
+                      className="h-6 w-6"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      aria-hidden
+                    >
+                      <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
+                      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+                      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
+                      <path d="M16.75 14v5.5M14 16.75h5.5" />
+                    </svg>
+                  </span>
+                  <span className="tile-label">All services →</span>
+                </Link>
+              ) : null}
             </div>
           </div>
-
-          <p className="hero-spotlight-vat">{PRICE_EXCLUDES_VAT}</p>
-        </div>
+          );
+        })}
       </div>
     </section>
   );

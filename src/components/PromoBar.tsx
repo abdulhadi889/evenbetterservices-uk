@@ -1,65 +1,41 @@
-"use client";
-
 import Link from "next/link";
-import { type CSSProperties, useEffect, useState } from "react";
-import { christmasPromo, PRICE_EXCLUDES_VAT, rotatingOffers } from "@/content/offers";
+import { christmasPromo } from "@/content/offers";
 
+/** Seasonal offer strip shown under the header on every page. */
 export function PromoBar() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setIndex((value) => (value + 1) % rotatingOffers.length);
-    }, 3800);
-    return () => window.clearInterval(id);
-  }, [paused]);
-
-  const offer = rotatingOffers[index] ?? rotatingOffers[0];
+  if (!christmasPromo.active) return null;
 
   return (
-    <div className="promo-stack">
-      {christmasPromo.active ? (
-        <Link href={christmasPromo.href} className="promo-xmas">
-          <span className="promo-xmas-tag">{christmasPromo.title}</span>
-          <span className="promo-xmas-copy">{christmasPromo.message}</span>
-          <span className="promo-xmas-cta" aria-hidden>
-            View offers →
+    <div className="promo-strip">
+      <div className="promo-strip-inner">
+        <p className="promo-strip-copy">
+          <svg
+            className="promo-strip-gift h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <rect x="3.5" y="8.5" width="17" height="4" rx="1" />
+            <path d="M5 12.5v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8.5v12" />
+            <path d="M12 8.5S10.8 4 8.3 4a2.2 2.2 0 0 0 0 4.5H12ZM12 8.5S13.2 4 15.7 4a2.2 2.2 0 0 1 0 4.5H12Z" />
+          </svg>
+          <span className="promo-strip-title">{christmasPromo.title}</span>
+          <span className="promo-strip-sep text-white/50" aria-hidden>
+            ·
           </span>
+          <span>
+            Save {christmasPromo.discount.replace(" off", "")}
+            <span className="promo-strip-detail"> on AI &amp; digital services</span>
+          </span>
+        </p>
+        <Link href={christmasPromo.href} className="promo-strip-cta">
+          Claim offer
+          <span aria-hidden>→</span>
         </Link>
-      ) : null}
-
-      <div
-        className="promo-rotator"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <Link
-          key={offer.id}
-          href={offer.href}
-          className="promo-rotator-slide"
-          style={{ "--accent": offer.accent } as CSSProperties}
-        >
-          <span className="promo-rotator-label">{offer.label}</span>
-          <span className="promo-rotator-price">{offer.price}</span>
-          <span className="promo-rotator-cta">Find out more →</span>
-        </Link>
-        <div className="promo-rotator-dots" role="tablist" aria-label="Offers">
-          {rotatingOffers.map((item, i) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={i === index}
-              aria-label={item.label}
-              className={`promo-dot ${i === index ? "is-active" : ""}`}
-              onClick={() => setIndex(i)}
-            />
-          ))}
-        </div>
-        <p className="promo-vat">{PRICE_EXCLUDES_VAT}</p>
       </div>
     </div>
   );
