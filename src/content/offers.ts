@@ -18,6 +18,8 @@ export const christmasPromo = {
   message: "Save 10% on AI and digital services when you enquire this Christmas.",
   href: "/ai-services",
   cta: "Claim Christmas offer",
+  /** Countdown target: midnight UK time on Christmas Day (UK is on GMT in December). */
+  endsAt: "2026-12-25T00:00:00Z",
 } as const;
 
 export const rotatingOffers: RotatingOffer[] = [
