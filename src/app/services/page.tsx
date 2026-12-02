@@ -1,45 +1,37 @@
 import type { Metadata } from "next";
+import { BrandPillars } from "@/components/BrandPillars";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
-import { ServiceCatalog } from "@/components/ServiceCatalog";
-import { businessServices, services, softwareServices } from "@/content/services";
+import { services } from "@/content/services";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `AI, software, training, care, business growth, holidays, staffing and utilities from Even Better Services. Contact ${site.email}.`,
+  description: `Training, business growth, products and AI from Even Better Services. Contact ${site.email}.`,
 };
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow={`${services.length} services`}
-        title="Every service, one trusted team."
-        description="Software and AI for growing businesses, plus everyday support for families and individuals — open any card for the full detail."
-      >
-        <div className="flex flex-wrap gap-3">
-          <a href="#software" className="btn btn-primary">
-            Software &amp; AI · {softwareServices.length}
-          </a>
-          <a href="#everyday" className="btn btn-outline">
-            Everyday services · {businessServices.length}
-          </a>
-        </div>
-      </PageHero>
+        eyebrow={`${services.length} businesses`}
+        title="Training. Business. EBST. EBP."
+        description="Three focused brands up top, with Even Better Products featured below — pick a brand to learn more."
+      />
 
       <section className="section">
         <div className="shell">
-          <ServiceCatalog />
+          <BrandPillars />
         </div>
       </section>
 
       <CtaBand
-        title="Not sure which service fits?"
+        title="Not sure which business fits?"
         description="Tell us what you need — or ask a question and we will guide you."
         primaryLabel="Send a message"
-        secondaryHref="/digital-products"
-        secondaryLabel="Digital products"
+        primaryHref="/contact"
+        secondaryHref="/about"
+        secondaryLabel="About us"
       />
     </>
   );

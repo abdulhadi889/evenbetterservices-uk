@@ -6,11 +6,10 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { BrandLockup } from "@/components/BrandLockup";
 import { ServiceLogo } from "@/components/ServiceIcon";
 import {
-  businessServices,
   getServiceHref,
   isExternalService,
   serviceShortName,
-  softwareServices,
+  services,
   type Service,
 } from "@/content/services";
 
@@ -257,29 +256,16 @@ export function SiteHeader() {
         }}
       >
         <div className="ebs-services-panel-head">
-          <p>All services</p>
+          <p>Our businesses</p>
           <Link href="/services" onClick={() => setServicesOpen(false)}>
-            View all services →
+            View all →
           </Link>
         </div>
         <div className="ebs-services-cols">
           <section>
-            <h2>Software & AI</h2>
+            <h2>Our businesses</h2>
             <div className="ebs-services-grid">
-              {softwareServices.map((service) => (
-                <ServiceMenuLink
-                  key={service.slug}
-                  service={service}
-                  className="ebs-service-link"
-                  onClick={() => setServicesOpen(false)}
-                />
-              ))}
-            </div>
-          </section>
-          <section>
-            <h2>Everyday services</h2>
-            <div className="ebs-services-grid">
-              {businessServices.map((service) => (
+              {services.map((service) => (
                 <ServiceMenuLink
                   key={service.slug}
                   service={service}
@@ -315,7 +301,7 @@ export function SiteHeader() {
                 </Link>
                 {featured ? (
                   <div className="ebs-drawer-services">
-                    {[...softwareServices, ...businessServices].map((service) => (
+                    {services.map((service) => (
                       <ServiceMenuLink
                         key={service.slug}
                         service={service}

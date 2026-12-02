@@ -1,24 +1,24 @@
 export const pricingIntro = {
   title: "Clear fees. Agreed before we start.",
-  lede: "Even Better Services does not use a single public rate card, and this site is not an equipment-hire business. Each service is a different kind of work, so the fee is written down for that brief — never guessed from a generic tariff.",
+  lede: "Even Better Services does not use a single public rate card. Each business quotes the work in writing for that brief — never guessed from a generic tariff.",
 } as const;
 
 export const quoteShapes = [
   {
     name: "A focused piece of help",
-    examples: "A utility comparison, a document review, or a short planning call.",
+    examples: "A short planning call, a product enquiry, or a scoped AI consult.",
     fee: "A fixed fee for a defined outcome.",
     accent: "#19e3c4",
   },
   {
     name: "A scoped project",
-    examples: "Care registration support, a holiday plan, or a growth roadmap.",
+    examples: "A growth roadmap, a software build, or a product launch plan.",
     fee: "A written project fee with stages and what is included.",
     accent: "#ff7a3d",
   },
   {
     name: "Ongoing support",
-    examples: "Back-office admin, CPD tracking, or regular staffing cover.",
+    examples: "Retainer business support or ongoing AI and product work.",
     fee: "A monthly or retainer fee, reviewed as the workload changes.",
     accent: "#a855f7",
   },
@@ -34,14 +34,14 @@ export const quoteIncludes = [
 export const pricingNotes = [
   {
     title: "Training courses",
-    body: "CPD course fees are set by Even Better Training and vary by course. Current courses and prices live on evenbettertraining.co.uk, not on a shared equipment or day-rate table.",
+    body: "CPD course fees are set by Even Better Training and vary by course. Current courses and prices live on evenbettertraining.co.uk.",
   },
   {
-    title: "Holidays and travel",
-    body: "Holiday costs depend on dates, group size, and the trip. We confirm supplier costs and our planning fee before you commit.",
+    title: "Business and products",
+    body: "Business support and product ranges are quoted to the organisation or household. We confirm the fee before you commit.",
   },
   {
-    title: "Care, business, staffing and utilities",
-    body: "Advisory, products, recruitment and switching support are quoted to the organisation or household. We do not publish a flat national price, because the work is not flat.",
+    title: "AI and software",
+    body: "AI and software projects are scoped to your brief. You get a written fee for the outcome — not an open-ended day rate by default.",
   },
 ] as const;

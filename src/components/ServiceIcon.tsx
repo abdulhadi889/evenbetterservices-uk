@@ -93,6 +93,7 @@ export function ServiceIcon({
           <path d="M4 10.5c2.5 1 5.5 1 8 0s5.5-1 8 0" />
         </svg>
       );
+    case "business":
     case "business-development":
       return (
         <svg {...common}>
