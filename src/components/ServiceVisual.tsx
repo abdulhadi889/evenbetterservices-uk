@@ -11,9 +11,14 @@ const images: Record<string, string> = {
   "mobile-apps": "/services/mobile-apps.jpg",
   "cloud-devops": "/services/cloud-devops.jpg",
   training: "/services/training.jpg",
-  business: "/services/business-development.jpg",
   "business-development": "/services/business-development.jpg",
+  holidays: "/services/holidays.jpg",
+  "care-homes": "/services/care-homes.jpg",
+  "business-products": "/services/business-products.jpg",
+  "business-services": "/services/business-services.jpg",
+  agency: "/services/agency.jpg",
   products: "/services/products.jpg",
+  utilities: "/services/utilities.jpg",
 };
 
 export function serviceImage(slug: string) {

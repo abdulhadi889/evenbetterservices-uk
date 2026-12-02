@@ -1,11 +1,12 @@
 import { Suspense } from "react";
-import { BrandPillars } from "@/components/BrandPillars";
 import { ContactForm } from "@/components/ContactForm";
 import { FadeIn } from "@/components/FadeIn";
 import { HeroStage } from "@/components/HeroStage";
 import { HomeIntro } from "@/components/HomeIntro";
-import { services } from "@/content/services";
+import { ProductsSection } from "@/components/ProductsSection";
+import { businesses } from "@/content/businesses";
 import { aboutCopy, homeIntro, site } from "@/content/site";
+import { studioDigitalProducts } from "@/content/studio";
 
 const contactFacts = [
   { label: "Location", value: site.location },
@@ -18,14 +19,10 @@ export default function HomePage() {
     <>
       <HeroStage />
 
-      <section id="services" className="section scroll-mt-20">
-        <div className="shell">
-          <BrandPillars />
-        </div>
-      </section>
-
       <div className="divider" />
       <HomeIntro paragraph={homeIntro.paragraphs[1]} />
+      <div className="divider" />
+      <ProductsSection />
 
       <section id="about" className="section">
         <div className="shell">
@@ -33,13 +30,13 @@ export default function HomePage() {
             <div>
               <p className="eyebrow">About us</p>
               <h2 className="display mt-4 text-4xl sm:text-5xl">
-                One trusted team. <span className="text-gradient">Clear brands.</span>
+                One trusted team. <span className="text-gradient">Many ways to help.</span>
               </h2>
               <div className="mt-8 grid grid-cols-3 gap-3">
                 {[
-                  [String(services.length), "Businesses"],
+                  [String(businesses.length), "Businesses"],
+                  [String(studioDigitalProducts.length), "Digital products"],
                   ["UK", "Wide support"],
-                  ["1", "Trusted team"],
                 ].map(([value, label]) => (
                   <div key={label} className="rounded-2xl border border-line bg-night/50 p-4 text-center">
                     <p className="text-gradient text-3xl font-extrabold">{value}</p>
@@ -65,8 +62,7 @@ export default function HomePage() {
               Let&apos;s make it <span className="text-gradient">even better.</span>
             </h2>
             <p className="lead mt-4 max-w-md">
-              Tell us which business you need help with — Training, Business, EBST or EBP — we would love to hear from
-              you.
+              Tell us about a digital product, a service you need, or anything else — we would love to hear from you.
             </p>
             <ul className="mt-8 space-y-3">
               {contactFacts.map((fact) => (

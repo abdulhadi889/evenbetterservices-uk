@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BusinessBoxes } from "@/components/BusinessBoxes";
 import { HeroRibbons } from "@/components/HeroRibbons";
 
 export function HeroStage() {
@@ -15,20 +16,25 @@ export function HeroStage() {
             <span className="text-gradient">Even better.</span>
           </h1>
           <p className="hero-lead">
-            Training, Business, EBST and EBP under one trusted team. Based in Greater Manchester. Serving the UK.
+            Training, business support, software and everyday products — four Even Better businesses, one
+            trusted team. Based in Greater Manchester. Serving the UK.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <a href="#services" className="btn btn-primary btn-lg">
-              Explore businesses
+              Our businesses
               <span className="arrow" aria-hidden>
                 →
               </span>
             </a>
-            <Link href="/contact" className="btn btn-outline btn-lg">
-              Talk to us
+            <Link href="/ai-services" className="btn btn-outline btn-lg">
+              Discover AI
             </Link>
           </div>
         </div>
+      </div>
+
+      <div id="services" className="hero-services shell scroll-mt-24" aria-label="Our businesses">
+        <BusinessBoxes />
       </div>
     </section>
   );

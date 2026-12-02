@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
-import { BrandPillars } from "@/components/BrandPillars";
+import { BusinessBoxes } from "@/components/BusinessBoxes";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
-import { services } from "@/content/services";
+import { businesses } from "@/content/businesses";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description: `Training, business growth, products and AI from Even Better Services. Contact ${site.email}.`,
+  title: "Our businesses",
+  description: `Even Better Training, Business, Studio and Products — four businesses from one trusted team. Contact ${site.email}.`,
 };
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow={`${services.length} businesses`}
-        title="Training. Business. EBST. EBP."
-        description="Three focused brands up top, with Even Better Products featured below — pick a brand to learn more."
+        eyebrow={`${businesses.length} businesses`}
+        title="Four businesses, one trusted team."
+        description="Training, business support, software and AI, and everyday products — pick the business that fits what you need."
       />
 
       <section className="section">
         <div className="shell">
-          <BrandPillars />
+          <BusinessBoxes />
         </div>
       </section>
 
@@ -29,9 +29,8 @@ export default function ServicesPage() {
         title="Not sure which business fits?"
         description="Tell us what you need — or ask a question and we will guide you."
         primaryLabel="Send a message"
-        primaryHref="/contact"
-        secondaryHref="/about"
-        secondaryLabel="About us"
+        secondaryHref="/digital-products"
+        secondaryLabel="Digital products"
       />
     </>
   );

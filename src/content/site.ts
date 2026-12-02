@@ -7,9 +7,9 @@ export const site = {
   phoneHref: "tel:+447719418000",
   location: "Greater Manchester, United Kingdom",
   tagline:
-    "Training, business growth, products and AI — based in the North West of England.",
+    "Software, AI and multi-service support based in the North West of England.",
   description:
-    "Even Better Services brings together Even Better Training, Even Better Business, EBST and EBP — supporting people and organisations across the United Kingdom.",
+    "Even Better Services delivers AI, machine learning, computer vision, embedded systems, web and mobile apps — alongside training, care advice, business growth, holidays, staffing and utilities across the United Kingdom.",
   sister: {
     label: "Even Better Training",
     href: "https://evenbettertraining.co.uk/",
@@ -37,17 +37,17 @@ export const nav = [
 export const homeIntro = {
   title: "Welcome to Even Better Services",
   paragraphs: [
-    "Your trusted partner for four focused businesses based in the North West of England — helping families, individuals and companies across the United Kingdom.",
-    "Even Better Training, Even Better Business, EBST and EBP sit under one team, so you get clear support without being passed between unrelated companies.",
-    "Open any business below to see how we can help you learn, grow, buy and build with confidence.",
+    "Your trusted partner for software, AI and multi-service support based in the North West of England — helping families, individuals and businesses across the United Kingdom.",
+    "From artificial intelligence, machine learning, computer vision and embedded systems to custom apps, training, care advice, business growth, holidays, staffing and utilities, we bring essential solutions together in one place.",
+    "Open any service below to see how we can help you build, grow and run with confidence.",
   ],
 } as const;
 
 export const aboutCopy = {
   title: "About Even Better Services",
   paragraphs: [
-    "Founded on the belief that everyone deserves better-quality, accessible support, Even Better Services brings Training, Business, EBST and EBP under one brand. We work with learners, growing companies, households and product teams across Greater Manchester and the rest of the UK — focusing on trust, value and clear delivery.",
-    "Whether you need CPD-accredited training, business growth support, everyday products or practical software and technology, we guide you every step of the way.",
+    "Founded on the belief that everyone deserves better-quality, accessible support, Even Better Services brings specialist services and modern software capability under one brand. We work with care providers, growing businesses, product teams and families across Greater Manchester and the rest of the UK — focusing on trust, compliance, value and clear delivery in everything we do.",
+    "Our team combines experience in regulated sectors such as supported accommodation and CPD-accredited training with practical engineering in AI, machine learning, computer vision, embedded systems, web and mobile products. Whether you need a digital product, business support or everyday services, we guide you every step of the way.",
   ],
 } as const;
 

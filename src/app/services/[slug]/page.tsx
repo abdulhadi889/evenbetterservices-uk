@@ -16,6 +16,7 @@ import {
   serviceShortName,
   serviceSlugs,
   services,
+  utilitiesRecommendation,
 } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -45,7 +46,9 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
   const service = getService(slug);
   if (!service) notFound();
 
-  const related = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const sameCategory = services.filter((s) => s.category === service.category && s.slug !== service.slug);
+  const related = sameCategory.slice(0, 3);
+  const isUtilities = service.slug === "utilities";
   const external = isExternalService(service);
   const externalHref = getServiceHref(service);
   const externalLabel = service.externalLabel ?? "Open external site";
@@ -55,7 +58,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
   return (
     <>
       <PageHero
-        eyebrow={service.category === "software" ? "AI & software" : "Business"}
+        eyebrow={isUtilities ? "Recommendation" : service.category === "software" ? "Software & AI" : "Everyday services"}
         title={service.name}
         description={service.short}
         compact
@@ -66,7 +69,9 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
               {externalLabel} ↗
             </Button>
           ) : (
-            <Button href={enquireHref}>Request this service</Button>
+            <Button href={enquireHref}>
+              {service.slug === "care-homes" ? "Make an enquiry" : "Request this service"}
+            </Button>
           )}
           {service.statusLabel ? (
             <span className="chip" style={accentStyle}>
@@ -110,10 +115,10 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
                   style={{ background: `linear-gradient(90deg, transparent, ${service.accent}, transparent)` }}
                 />
                 <p className="text-xs font-bold uppercase tracking-[0.16em]" style={{ color: service.accent }}>
-                  Outcomes
+                  {isUtilities ? "What you can look at" : "Outcomes"}
                 </p>
                 <ul className="mt-5 space-y-3">
-                  {service.outcomes.map((item) => (
+                  {(isUtilities ? utilitiesRecommendation.highlights : service.outcomes).map((item) => (
                     <li key={item} className="flex gap-3 text-sm leading-relaxed text-soft">
                       <span
                         className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full"
@@ -133,34 +138,99 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
                     <Button href={enquireHref}>Enquire</Button>
                   )}
                   <Button href="/services" variant="ghost">
-                    All businesses <span className="arrow">→</span>
+                    All services <span className="arrow">→</span>
                   </Button>
                 </div>
               </div>
             </FadeIn>
           </div>
 
-          <div className="mt-20">
-            <FadeIn>
-              <p className="eyebrow">Process</p>
-              <h2 className="display mt-4 text-3xl sm:text-4xl">How we deliver.</h2>
-            </FadeIn>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {phases.map((phase) => (
-                <article key={phase.n} className="card card-hover p-6" style={accentStyle}>
-                  <p className="text-3xl font-extrabold" style={{ color: service.accent }}>
-                    {phase.n}
+          {isUtilities ? (
+            <>
+              <div className="notice mt-16 !p-6 sm:!p-8">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">Important</p>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">
+                  {utilitiesRecommendation.disclaimer}
+                </p>
+              </div>
+
+              <div className="mt-16">
+                <FadeIn>
+                  <p className="eyebrow">UW packages</p>
+                  <h2 className="display mt-4 text-3xl sm:text-4xl">Services advertised by UW</h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+                    Through the recommended UW Partner page you can explore the packages UW currently advertises.
+                    Availability, pricing and eligibility are set by UW.
                   </p>
-                  <h3 className="mt-3 text-lg font-extrabold text-white">{phase.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{phase.copy}</p>
-                </article>
-              ))}
+                </FadeIn>
+                <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {utilitiesRecommendation.packages.map((item) => (
+                    <article key={item.name} className="card card-hover p-6" style={accentStyle}>
+                      <h3 className="text-xl font-extrabold text-white">{item.name}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{item.detail}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-16">
+                <FadeIn>
+                  <p className="eyebrow">How a quote works</p>
+                  <h2 className="display mt-4 text-3xl sm:text-4xl">Stress-free switching with UW</h2>
+                </FadeIn>
+                <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                  {utilitiesRecommendation.steps.map((step, index) => (
+                    <article key={step.title} className="card p-6">
+                      <p className="text-gradient text-3xl font-extrabold">{String(index + 1).padStart(2, "0")}</p>
+                      <h3 className="mt-3 text-lg font-extrabold text-white">{step.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{step.copy}</p>
+                    </article>
+                  ))}
+                </div>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button href={utilitiesRecommendation.signupUrl} external>
+                    Get a no-obligation UW quote ↗
+                  </Button>
+                  <Button href={`mailto:${site.email}?subject=UW%20Partner%20enquiry`} variant="secondary">
+                    Email about becoming a Partner
+                  </Button>
+                </div>
+              </div>
+
+              <div className="card mt-16 p-6 sm:p-8">
+                <p className="eyebrow is-violet">Become a UW Partner</p>
+                <h2 className="display mt-4 text-2xl sm:text-3xl">Interested in marketing utilities yourself?</h2>
+                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+                  {utilitiesRecommendation.partnerOpportunity}
+                </p>
+                <a href={`mailto:${site.email}?subject=UW%20Partner%20opportunity`} className="link mt-5 inline-flex font-semibold">
+                  {site.email}
+                </a>
+              </div>
+            </>
+          ) : (
+            <div className="mt-20">
+              <FadeIn>
+                <p className="eyebrow">Process</p>
+                <h2 className="display mt-4 text-3xl sm:text-4xl">How we deliver.</h2>
+              </FadeIn>
+              <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                {phases.map((phase) => (
+                  <article key={phase.n} className="card card-hover p-6" style={accentStyle}>
+                    <p className="text-3xl font-extrabold" style={{ color: service.accent }}>
+                      {phase.n}
+                    </p>
+                    <h3 className="mt-3 text-lg font-extrabold text-white">{phase.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{phase.copy}</p>
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {related.length ? (
             <div className="mt-20">
-              <h2 className="display text-2xl sm:text-3xl">Other businesses</h2>
+              <h2 className="display text-2xl sm:text-3xl">Related services</h2>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {related.map((item) => (
                   <ServiceNavLink
@@ -185,14 +255,24 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
       </section>
 
       <CtaBand
-        title={external ? "Continue on Even Better Training." : `Discuss ${service.name}.`}
-        description={
-          external ? "Training courses live at evenbettertraining.co.uk." : "We reply within one working day."
+        title={
+          isUtilities
+            ? "Ready for a no-obligation UW quote?"
+            : external
+              ? "Continue on Even Better Training."
+              : `Discuss ${service.name}.`
         }
-        primaryHref={external ? externalHref : enquireHref}
-        primaryLabel={external ? "Visit training site" : "Request this service"}
-        secondaryHref="/services"
-        secondaryLabel="All businesses"
+        description={
+          isUtilities
+            ? "Quotes and contracts are with UW. Use the Partner link, or email us if you want to explore becoming a Partner."
+            : external
+              ? "Training courses live at evenbettertraining.co.uk."
+              : "We reply within one working day."
+        }
+        primaryHref={isUtilities ? utilitiesRecommendation.signupUrl : external ? externalHref : enquireHref}
+        primaryLabel={isUtilities ? "Get a UW quote" : external ? "Visit training site" : "Request this service"}
+        secondaryHref={isUtilities ? `mailto:${site.email}?subject=UW%20Partner%20enquiry` : "/services"}
+        secondaryLabel={isUtilities ? "Email about Partnering" : "All services"}
       />
     </>
   );
