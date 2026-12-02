@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
-import { ServiceNavLink } from "@/components/ServiceNavLink";
 import { posts } from "@/content/blog";
-import { services } from "@/content/services";
+import { businesses } from "@/content/businesses";
 import { nav } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -41,13 +40,19 @@ export default function SitemapPage() {
             </ul>
           </div>
           <div className="card p-6 sm:p-7">
-            <h2 className={headingClass}>Services</h2>
+            <h2 className={headingClass}>Businesses</h2>
             <ul className="mt-5 space-y-3">
-              {services.map((service) => (
-                <li key={service.slug}>
-                  <ServiceNavLink className="footer-link" service={service}>
-                    {service.name}
-                  </ServiceNavLink>
+              {businesses.map((business) => (
+                <li key={business.code}>
+                  {business.external ? (
+                    <a className="footer-link" href={business.href} target="_blank" rel="noopener noreferrer">
+                      {business.name} ↗
+                    </a>
+                  ) : (
+                    <Link className="footer-link" href={business.href}>
+                      {business.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

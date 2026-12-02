@@ -4,8 +4,7 @@ import { FadeIn } from "@/components/FadeIn";
 import { HeroStage } from "@/components/HeroStage";
 import { HomeIntro } from "@/components/HomeIntro";
 import { ProductsSection } from "@/components/ProductsSection";
-import { ServiceCatalog } from "@/components/ServiceCatalog";
-import { services } from "@/content/services";
+import { businesses } from "@/content/businesses";
 import { aboutCopy, homeIntro, site } from "@/content/site";
 import { studioDigitalProducts } from "@/content/studio";
 
@@ -19,12 +18,6 @@ export default function HomePage() {
   return (
     <>
       <HeroStage />
-
-      <section id="services" className="section scroll-mt-20">
-        <div className="shell">
-          <ServiceCatalog />
-        </div>
-      </section>
 
       <div className="divider" />
       <HomeIntro paragraph={homeIntro.paragraphs[1]} />
@@ -41,7 +34,7 @@ export default function HomePage() {
               </h2>
               <div className="mt-8 grid grid-cols-3 gap-3">
                 {[
-                  [String(services.length), "Services"],
+                  [String(businesses.length), "Businesses"],
                   [String(studioDigitalProducts.length), "Digital products"],
                   ["UK", "Wide support"],
                 ].map(([value, label]) => (

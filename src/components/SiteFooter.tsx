@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/BrandLockup";
-import { serviceShortName, services } from "@/content/services";
+import { businesses } from "@/content/businesses";
 import { site } from "@/content/site";
-import { ServiceNavLink } from "@/components/ServiceNavLink";
 
 const explore = [
   { href: "/services", label: "Services" },
@@ -26,8 +25,6 @@ const social = [
   { href: site.social.instagram, label: "Instagram" },
   { href: site.social.linkedin, label: "LinkedIn" },
 ];
-
-const featuredServices = services.slice(0, 8);
 
 export function SiteFooter() {
   return (
@@ -76,13 +73,19 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Popular services</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Our businesses</p>
             <ul className="mt-5 space-y-3">
-              {featuredServices.map((service) => (
-                <li key={service.slug}>
-                  <ServiceNavLink service={service} className="footer-link">
-                    {serviceShortName(service)}
-                  </ServiceNavLink>
+              {businesses.map((business) => (
+                <li key={business.code}>
+                  {business.external ? (
+                    <a href={business.href} target="_blank" rel="noopener noreferrer" className="footer-link">
+                      {business.name} ↗
+                    </a>
+                  ) : (
+                    <Link href={business.href} className="footer-link">
+                      {business.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -5,14 +5,7 @@ import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandLockup } from "@/components/BrandLockup";
 import { ServiceLogo } from "@/components/ServiceIcon";
-import {
-  businessServices,
-  getServiceHref,
-  isExternalService,
-  serviceShortName,
-  softwareServices,
-  type Service,
-} from "@/content/services";
+import { type Business, businesses } from "@/content/businesses";
 
 const links = [
   { href: "/", label: "Home", match: "home" as const },
@@ -23,35 +16,37 @@ const links = [
 
 const servicesIndex = links.findIndex((item) => item.match === "services");
 
-function ServiceMenuLink({
-  service,
+function BusinessMenuLink({
+  business,
   className,
   onClick,
 }: {
-  service: Service;
+  business: Business;
   className: string;
   onClick?: () => void;
 }) {
-  const style = { "--accent": service.accent } as CSSProperties;
+  const style = { "--accent": business.accent } as CSSProperties;
   const content = (
     <>
-      <ServiceLogo slug={service.slug} accent={service.accent} size="sm" />
+      <ServiceLogo slug={business.icon} accent={business.accent} size="sm" />
       <span className="ebs-service-copy">
-        <span className="ebs-service-name">{serviceShortName(service)}</span>
-        <span className="ebs-service-short">{service.short}</span>
+        <span className="ebs-service-name">
+          {business.name} <span className="ebs-service-code">{business.code}</span>
+        </span>
+        <span className="ebs-service-short">{business.tagline}</span>
       </span>
     </>
   );
 
-  if (isExternalService(service)) {
+  if (business.external) {
     return (
       <a
-        href={getServiceHref(service)}
+        href={business.href}
         target="_blank"
         rel="noopener noreferrer"
         className={className}
         style={style}
-        title={service.name}
+        title={business.name}
         onClick={onClick}
       >
         {content}
@@ -60,7 +55,7 @@ function ServiceMenuLink({
   }
 
   return (
-    <Link href={getServiceHref(service)} className={className} style={style} title={service.name} onClick={onClick}>
+    <Link href={business.href} className={className} style={style} title={business.name} onClick={onClick}>
       {content}
     </Link>
   );
@@ -257,38 +252,20 @@ export function SiteHeader() {
         }}
       >
         <div className="ebs-services-panel-head">
-          <p>All services</p>
+          <p>Our businesses</p>
           <Link href="/services" onClick={() => setServicesOpen(false)}>
-            View all services →
+            View all →
           </Link>
         </div>
-        <div className="ebs-services-cols">
-          <section>
-            <h2>Software & AI</h2>
-            <div className="ebs-services-grid">
-              {softwareServices.map((service) => (
-                <ServiceMenuLink
-                  key={service.slug}
-                  service={service}
-                  className="ebs-service-link"
-                  onClick={() => setServicesOpen(false)}
-                />
-              ))}
-            </div>
-          </section>
-          <section>
-            <h2>Everyday services</h2>
-            <div className="ebs-services-grid">
-              {businessServices.map((service) => (
-                <ServiceMenuLink
-                  key={service.slug}
-                  service={service}
-                  className="ebs-service-link"
-                  onClick={() => setServicesOpen(false)}
-                />
-              ))}
-            </div>
-          </section>
+        <div className="ebs-services-grid is-businesses">
+          {businesses.map((business) => (
+            <BusinessMenuLink
+              key={business.code}
+              business={business}
+              className="ebs-service-link"
+              onClick={() => setServicesOpen(false)}
+            />
+          ))}
         </div>
       </div>
 
@@ -315,10 +292,10 @@ export function SiteHeader() {
                 </Link>
                 {featured ? (
                   <div className="ebs-drawer-services">
-                    {[...softwareServices, ...businessServices].map((service) => (
-                      <ServiceMenuLink
-                        key={service.slug}
-                        service={service}
+                    {businesses.map((business) => (
+                      <BusinessMenuLink
+                        key={business.code}
+                        business={business}
                         className="ebs-drawer-service"
                         onClick={() => setOpen(false)}
                       />
