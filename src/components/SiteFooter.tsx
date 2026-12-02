@@ -27,7 +27,7 @@ const social = [
   { href: site.social.linkedin, label: "LinkedIn" },
 ];
 
-const featuredServices = services.slice(0, 8);
+const featuredServices = services;
 
 export function SiteFooter() {
   return (
@@ -37,7 +37,7 @@ export function SiteFooter() {
           <div>
             <BrandLockup size={44} />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-              Software, AI and trusted everyday support — based in Greater Manchester, serving the whole UK.
+              Training, Business, EBST and EBP under one team. Based in Greater Manchester, serving the whole UK.
             </p>
             <a href={`mailto:${site.email}`} className="link mt-6 inline-block text-sm font-semibold">
               {site.email}
