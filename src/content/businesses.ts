@@ -1,4 +1,4 @@
-import { TRAINING_SITE_URL } from "@/content/services";
+import { PRODUCTS_STORE_URL, TRAINING_SITE_URL } from "@/content/services";
 import { STUDIO_URL } from "@/content/studio";
 
 export type Business = {
@@ -56,8 +56,6 @@ export const smallBusinesses: Business[] = [
   },
 ];
 
-export const SHOPIFY_STORE_URL = "https://0x63sa-61.myshopify.com/" as const;
-
 export const featuredBusiness: Business = {
   code: "EBP",
   name: "Even Better Products",
@@ -67,10 +65,10 @@ export const featuredBusiness: Business = {
   highlights: ["Household essentials", "Family-friendly goods", "Trusted suppliers", "Fair prices"],
   accent: "#f472b6",
   icon: "products",
-  href: SHOPIFY_STORE_URL,
-  ctaLabel: "Shop now",
+  href: PRODUCTS_STORE_URL,
+  ctaLabel: "Shop products",
   external: true,
-  secondary: { href: `${SHOPIFY_STORE_URL}collections/all`, label: "Browse catalogue", external: true },
+  secondary: { href: "/contact", label: "Ask about a product" },
 };
 
 export const businesses: Business[] = [...smallBusinesses, featuredBusiness];
