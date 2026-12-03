@@ -21,6 +21,9 @@ export type Service = {
 
 export const TRAINING_SITE_URL = "https://evenbettertraining.co.uk/" as const;
 
+/** Even Better Products Shopify storefront. */
+export const PRODUCTS_STORE_URL = "https://evenbetterbuy.com" as const;
+
 /** Independent UW Partner signup link — not an Even Better Services product. */
 export const UW_PARTNER_SIGNUP_URL = "https://uw.partners/saj.ali/join" as const;
 
@@ -327,7 +330,7 @@ export const services: Service[] = [
     name: "Even Better Products",
     short: "Everyday essentials and family-friendly goods at fair prices.",
     summary:
-      "A range of consumer-focused everyday essentials and family-friendly goods, selected for quality and fair pricing for households and individual customers.",
+      "A range of consumer-focused everyday essentials and family-friendly goods, selected for quality and fair pricing for households and individual customers. Shop the full range on our Even Better Products store.",
     outcomes: [
       "Everyday household essentials",
       "Family-friendly product selection",
@@ -336,6 +339,8 @@ export const services: Service[] = [
     idealFor: "Households and individual customers",
     accent: "#f472b6",
     category: "business",
+    externalHref: PRODUCTS_STORE_URL,
+    externalLabel: "Shop Even Better Products",
   },
   {
     slug: "utilities",

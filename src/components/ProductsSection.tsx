@@ -1,5 +1,6 @@
 import { FadeIn } from "@/components/FadeIn";
 import { ProductShowcase } from "@/components/ProductShowcase";
+import { PRODUCTS_STORE_URL } from "@/content/services";
 
 const blocks = [
   {
@@ -22,13 +23,21 @@ export function ProductsSection() {
   return (
     <section id="products" className="section section-glow">
       <div className="shell">
-        <FadeIn className="max-w-2xl">
-          <p className="eyebrow is-orange">Product ranges</p>
-          <h2 className="display mt-4 text-4xl sm:text-5xl">Household and business ranges that feel considered.</h2>
-          <p className="lead mt-4">
-            From family essentials to SME compliance packs — practical products connected to the services people
-            already trust us for.
-          </p>
+        <FadeIn className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow is-orange">Product ranges</p>
+            <h2 className="display mt-4 text-4xl sm:text-5xl">Household and business ranges that feel considered.</h2>
+            <p className="lead mt-4">
+              From family essentials to SME compliance packs — practical products connected to the services people
+              already trust us for.
+            </p>
+          </div>
+          <a href={PRODUCTS_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary shrink-0">
+            Visit the shop
+            <span className="arrow" aria-hidden>
+              ↗
+            </span>
+          </a>
         </FadeIn>
 
         {blocks.map((block) => (

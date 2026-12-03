@@ -1,4 +1,4 @@
-import { TRAINING_SITE_URL } from "@/content/services";
+import { PRODUCTS_STORE_URL, TRAINING_SITE_URL } from "@/content/services";
 import { STUDIO_URL } from "@/content/studio";
 
 export type Business = {
@@ -65,8 +65,9 @@ export const featuredBusiness: Business = {
   highlights: ["Household essentials", "Family-friendly goods", "Trusted suppliers", "Fair prices"],
   accent: "#f472b6",
   icon: "products",
-  href: "/services/products",
-  ctaLabel: "Explore products",
+  href: PRODUCTS_STORE_URL,
+  ctaLabel: "Shop products",
+  external: true,
   secondary: { href: "/contact", label: "Ask about a product" },
 };
 
