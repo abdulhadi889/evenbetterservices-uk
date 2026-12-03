@@ -1,0 +1,54 @@
+<section class="shell cart-layout">
+  <div>
+    <p class="eyebrow">Your cart</p>
+    <h1 class="display" style="font-size:clamp(1.7rem,3vw,2.5rem);margin:0.5rem 0 1.2rem">Ready to checkout?</h1>
+
+    {% if cart.item_count == 0 %}
+      <div class="empty-state">
+        <p>Your cart is empty.</p>
+        <p style="margin-top:1rem"><a class="btn btn-primary" href="{{ routes.all_products_collection_url }}">Continue shopping</a></p>
+      </div>
+    {% else %}
+      <form action="{{ routes.cart_url }}" method="post">
+        {% for item in cart.items %}
+          <div class="cart-line">
+            {% if item.image %}
+              {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.title | escape }}
+            {% endif %}
+            <div>
+              <a href="{{ item.url }}" style="font-weight:800">{{ item.product.title }}</a>
+              {% unless item.product.has_only_default_variant %}
+                <div class="product-card-meta">{{ item.variant.title }}</div>
+              {% endunless %}
+              <div class="product-card-meta" style="margin-top:0.4rem">Qty {{ item.quantity }}</div>
+            </div>
+            <div style="font-weight:800;color:var(--accent)">{{ item.final_line_price | money }}</div>
+          </div>
+        {% endfor %}
+      </form>
+    {% endif %}
+  </div>
+
+  {% if cart.item_count > 0 %}
+    <aside class="cart-summary">
+      <h2 style="margin:0 0 0.8rem;font-size:1.15rem">Order summary</h2>
+      <div style="display:flex;justify-content:space-between;margin-bottom:1rem">
+        <span>Subtotal</span>
+        <strong>{{ cart.total_price | money }}</strong>
+      </div>
+      <p class="product-card-meta">Taxes and shipping calculated at checkout.</p>
+      <form action="{{ routes.cart_url }}" method="post" style="margin-top:1rem">
+        <button class="btn btn-primary" type="submit" name="checkout" style="width:100%">Checkout</button>
+      </form>
+      <a class="btn btn-outline" href="{{ routes.all_products_collection_url }}" style="width:100%;margin-top:0.6rem">Keep shopping</a>
+    </aside>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [],
+  "templates": ["cart"]
+}
+{% endschema %}

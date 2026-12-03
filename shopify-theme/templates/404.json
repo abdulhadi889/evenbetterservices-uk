@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "404",
+        "heading": "Page not found.",
+        "text": "<p>That page does not exist. Head back to the shop and keep browsing.</p>",
+        "button_label": "Back to shop",
+        "button_link": "/collections/all"
+      }
+    }
+  },
+  "order": ["main"]
+}

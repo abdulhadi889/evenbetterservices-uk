@@ -1,0 +1,53 @@
+<section class="collection-banner">
+  <div class="shell">
+    <p class="eyebrow">Collection</p>
+    <h1 class="display" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-top:0.5rem">{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <p class="lead" style="margin-top:0.8rem">{{ collection.description | strip_html }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem">
+  <div class="shell">
+    {% paginate collection.products by 24 %}
+      {% if collection.products.size > 0 %}
+        <div class="product-grid">
+          {% for product in collection.products %}
+            <a class="product-card" href="{{ product.url }}">
+              <div class="product-card-media">
+                {% if product.featured_media %}
+                  {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300,500,800', sizes: '(min-width:1024px) 25vw, 50vw', alt: product.title | escape }}
+                {% endif %}
+              </div>
+              <div class="product-card-body">
+                <h2 class="product-card-title">{{ product.title }}</h2>
+                <div class="product-card-price">{{ product.price | money }}</div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+        {% if paginate.pages > 1 %}
+          <div style="margin-top:1.5rem;display:flex;gap:0.75rem;justify-content:center">
+            {% if paginate.previous %}
+              <a class="btn btn-outline" href="{{ paginate.previous.url }}">Previous</a>
+            {% endif %}
+            {% if paginate.next %}
+              <a class="btn btn-outline" href="{{ paginate.next.url }}">Next</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="empty-state">This collection has no products yet.</div>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection products",
+  "settings": [],
+  "templates": ["collection"]
+}
+{% endschema %}

@@ -1,0 +1,36 @@
+<footer class="ebp-footer">
+  <div class="shell ebp-footer-grid">
+    <div>
+      <h3>Even Better Products</h3>
+      <p>{{ settings.brand_tagline | default: 'Everyday essentials at fair prices.' }}</p>
+      <p style="margin-top:0.8rem">Part of <a href="https://evenbetterservices.uk" target="_blank" rel="noopener">Even Better Services</a></p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="{{ routes.all_products_collection_url }}">All products</a></li>
+        <li><a href="{{ routes.collections_url }}">Collections</a></li>
+        <li><a href="{{ routes.cart_url }}">Cart</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Help</h3>
+      <ul>
+        <li><a href="/pages/contact">Contact</a></li>
+        <li><a href="/policies/shipping-policy">Shipping</a></li>
+        <li><a href="/policies/refund-policy">Returns</a></li>
+        <li><a href="mailto:{{ shop.email }}">{{ shop.email }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="shell" style="margin-top:1.5rem;color:var(--muted);font-size:0.85rem">
+    © {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

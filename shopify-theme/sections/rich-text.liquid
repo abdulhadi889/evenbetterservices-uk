@@ -1,0 +1,37 @@
+<section class="section">
+  <div class="shell" style="max-width:48rem;text-align:center">
+    {% if section.settings.eyebrow != blank %}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      <h2 class="display" style="font-size:clamp(1.6rem,3vw,2.3rem);margin-top:0.6rem">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.text != blank %}
+      <div class="lead" style="margin:1rem auto 0">{{ section.settings.text }}</div>
+    {% endif %}
+    {% if section.settings.button_label != blank %}
+      <div style="margin-top:1.2rem">
+        <a class="btn btn-primary" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Even Better promise" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Clear products. Clear prices. No clutter." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>We keep the shopping experience simple so you can find quality everyday goods fast — and checkout with confidence.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Browse the shop" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}

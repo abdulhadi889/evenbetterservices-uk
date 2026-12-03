@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "title": "Trusted suppliers",
+            "text": "Quality you can count on"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "title": "Fast checkout",
+            "text": "Simple, mobile-first buy flow"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "title": "Family-friendly",
+            "text": "Picks for real homes"
+          }
+        },
+        "trust_4": {
+          "type": "trust",
+          "settings": {
+            "title": "Secure payments",
+            "text": "Shopify-protected checkout"
+          }
+        }
+      },
+      "block_order": ["trust_1", "trust_2", "trust_3", "trust_4"],
+      "settings": {
+        "eyebrow": "Even Better Products",
+        "heading": "Everyday essentials.",
+        "heading_accent": "Fair prices. Fast checkout.",
+        "text": "A cleaner shop for household favourites and family-friendly goods — selected for quality, value and an easy buy.",
+        "button_label": "Shop bestsellers",
+        "secondary_label": "About Even Better",
+        "secondary_link": "https://evenbetterservices.uk"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Bestsellers",
+        "heading": "Picks shoppers love.",
+        "products_to_show": 8,
+        "show_view_all": true
+      }
+    },
+    "promise": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "The Even Better promise",
+        "heading": "Clear products. Clear prices. No clutter.",
+        "text": "<p>We keep the shopping experience simple so you can find quality everyday goods fast — and checkout with confidence.</p>",
+        "button_label": "Browse the shop",
+        "button_link": "/collections/all"
+      }
+    }
+  },
+  "order": ["hero", "featured", "promise"]
+}
