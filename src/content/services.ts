@@ -22,7 +22,7 @@ export type Service = {
 export const TRAINING_SITE_URL = "https://evenbettertraining.co.uk/" as const;
 
 /** Even Better Products Shopify storefront. */
-export const PRODUCTS_STORE_URL = "https://zhzwv0-dq.myshopify.com" as const;
+export const PRODUCTS_STORE_URL = "https://0x63sa-61.myshopify.com/" as const;
 
 /** Independent UW Partner signup link — not an Even Better Services product. */
 export const UW_PARTNER_SIGNUP_URL = "https://uw.partners/saj.ali/join" as const;
