@@ -2,7 +2,7 @@ export const site = {
   name: "Even Better Services",
   domain: "evenbetterservices.uk",
   url: "https://evenbetterservices.uk",
-  email: "info@evenbetterservices.uk",
+  email: "hello@evenbettertraining.co.uk",
   phone: "07719 418000",
   phoneHref: "tel:+447719418000",
   location: "Greater Manchester, United Kingdom",

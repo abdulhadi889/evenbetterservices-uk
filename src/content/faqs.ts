@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
   {
     question: "How does a new enquiry start?",
     answer:
-      "Send the form, email info@evenbetterservices.uk, or call 07719 418000. Tell us which service you need. We reply within one working day with the next step, or a couple of questions if the brief needs them.",
+      "Send the form, email hello@evenbettertraining.co.uk, or call 07719 418000. Tell us which service you need. We reply within one working day with the next step, or a couple of questions if the brief needs them.",
   },
   {
     question: "Is Even Better Training the same company?",
